@@ -1,0 +1,36 @@
+# Development
+
+## 构建
+
+Xero 使用 CMake 配合 MinGW-w64 作为编译工具链。
+
+### 前置依赖
+
+| 类别 | 技术 | 版本 |
+| - | - | - |
+| 开发语言 | C++ | 23 |
+| 构建系统 | CMake | 3.15+ |
+| 编译工具 | MinGW-w64 | 16.1.0|
+
+## 编译与启动
+
+暂只提供 Visual Studio Code 环境的参考步骤。
+
+### 编译
+
+使用任务 ``CMake: Build`` 编译；
+
+使用任务 ``CMake: Clean Rebuild`` 清理并重编译；
+
+### 启动
+
+使用任务 ``Run Xero`` 启动；
+```json
+{
+    "label": "Run Xero",
+    "type": "shell",
+    "command": "./build/bin/xero.exe"
+}
+```
+
+编译后的程序输出到 `build/bin/xero.exe`。

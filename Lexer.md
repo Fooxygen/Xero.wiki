@@ -1,0 +1,41 @@
+# Lexer
+
+Lexer（词法分析器）是 Xero 工具链的第一阶段。它将源代码文本转换为 ``Token`` 流，供 Parser（语法分析器） 使用。
+
+## 工作方式
+
+Lexer 逐字符扫描源码，将字符序列组合成有意义的 Token。每个 ``Token`` 记录其所在的源码位置（行号和列号），用于精确的错误报告。
+
+## Token 类型体系
+
+Xero 的每个 ``Token`` 携带三个信息：
+
+- 类型；
+- 词素；
+- 源代码位置；
+
+Xero 的 ``Token`` 类型采用层级结构，便于灵活的模式匹配：
+
+```
+Undefined
+├── Unsemantic（标点）
+│   ├── Colon    (:)
+│   ├── Assign   (=)
+│   ├── Semicolon (;)
+│   ├── LParen   (()
+│   ├── RParen   ())
+│   ├── Dot      (.)
+│   ├── Comma    (,)
+│   └── Quote    (")
+├── Semantic（字面量）
+│   ├── Id       (标识符)
+│   ├── Number   (数字字面量)
+│   └── String   (字符串字面量)
+└── Operator（运算符）
+    ├── PlusOrMinus
+    │   ├── Plus  (+)
+    │   └── Minus (-)
+    └── StarOrSlash
+        ├── Star  (*)
+        └── Slash (/)
+```
