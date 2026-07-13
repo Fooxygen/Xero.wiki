@@ -1,5 +1,3 @@
-# Development
-
 ## 构建
 
 Xero 使用 CMake 配合 MinGW-w64 作为编译工具链。

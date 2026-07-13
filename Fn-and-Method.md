@@ -1,5 +1,3 @@
-# Fn and Method
-
 Xero 使用两个独立的注册表来管理可调用对象：
 
 - **FnTable**：管理独立函数；

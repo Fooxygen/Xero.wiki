@@ -1,5 +1,3 @@
-# Runtime
-
 Xero 的运行时是一个树遍历解释器，名为 Xengine。它接收 Parser 输出的 ``Ast``，通过递归访问每个节点直接执行。
 
 ## Xengine

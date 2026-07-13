@@ -1,5 +1,3 @@
-# Parser
-
 Parser（语法分析器）是 Xero 工具链的第二阶段。它消费 Lexer 产生的 ``Token`` 流，构建出 ``Ast`` 表达程序结构。
 
 ## Shift-Reduce 语法分析

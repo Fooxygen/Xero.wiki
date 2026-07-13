@@ -1,5 +1,3 @@
-# Language Specification
-
 ## 语法概览
 
 Xero 的一条独立语句以分号 ``;`` 结尾。
