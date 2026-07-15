@@ -7,7 +7,11 @@ Xero 使用自底向上的 Shift-Reduce 分析引擎。核心操作只有两个�
 - **Shift**：移入，即读取下一个 ``Token``，压入符号栈；
 - **Reduce**：规约，即匹配符号栈顶的特定模式，替换为更高层的 ``Ast`` 节点；
 
-Parser 逐个处理 ``Token``。每移入一个后，反复尝试应用规约规则直到无法再匹配。
+Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应用规约规则直到无法再匹配。
+
+### 花括号作用域
+
+遇到 ``{`` 时记录当前符号栈位置，遇到 ``}`` 时将该范围内所有符号归约为一个 ``BlockStmt`` 节点。
 
 ## 语法规则
 
@@ -19,7 +23,7 @@ Parser 逐个处理 ``Token``。每移入一个后，反复尝试应用规约规
 ### 已定义的规则
 
 | 模式 | 产生节点 | 说明 |
-|---|---|---|
+| - | - | - |
 | `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明 |
 | `IdExpr = Expr ;` | AssignStmt | 变量赋值 |
 | `Expr +|- Expr` | OperExpr | 加减法（带优先级检查） |
@@ -29,6 +33,10 @@ Parser 逐个处理 ``Token``。每移入一个后，反复尝试应用规约规
 | `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
 | `Id ( ArgList? )` | FnCallExpr | 函数调用（可选参数列表） |
 | `Expr . Id ( ArgList? )` | MethodCallExpr | 方法调用 |
+| `! Expr` | NotExpr | 逻辑非 |
+| `if ( Expr ) BlockStmt` | CondStmt | 条件语句 |
+| `CondStmt elif ( Expr ) BlockStmt` | CondStmt | 扩展条件分支 |
+| `CondStmt else BlockStmt` | CondStmt | 条件语句末支 |
 | `Expr , Expr` | ArgList | 构建参数列表 |
 | `ArgList , Expr` | ArgList | 扩展参数列表 |
 

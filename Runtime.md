@@ -9,17 +9,21 @@ Xero 的运行时是一个树遍历解释器，名为 Xengine。它接收 Parser
 每种 Ast 节点对应一种执行逻辑：
 
 | Ast 节点 | 执行方式 |
-|---|---|
+| - | - |
 | Program | 按顺序执行每个子节点 |
+| BoolConst | 创建持有布尔值的 ``Obj`` |
 | NumConst | 解析数字字符串，创建对应类型的 ``Obj`` |
 | StringConst | 创建持有字符串值的 ``Obj`` |
 | IdExpr | 按变量名查环境，返回值 |
 | OperExpr | 求值左右操作数，用类型函数指针应用运算符 |
 | NegExpr | 求值操作数，应用一元取负 |
+| NotExpr | 求值操作数，应用逻辑非 |
 | FnCallExpr | 求值每个参数，按函数名查 ``FnTable`` 并执行 |
 | MethodCallExpr | 求值目标和参数，按目标类型与方法名查 ``MethodTable`` 并执行 |
+| BlockStmt | 按顺序执行每个子节点 |
 | DeclStmt | 求值右侧表达式，声明变量到环境 |
 | AssignStmt | 求值右侧表达式，赋值到已有变量 |
+| CondStmt | 求值条件，若为 ``true`` 执行对应块，否则尝试子条件 |
 
 ## 环境
 

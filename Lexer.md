@@ -22,6 +22,8 @@ Undefined
 │   ├── Semicolon (;)
 │   ├── LParen   (()
 │   ├── RParen   ())
+│   ├── LBrace   ({)
+│   ├── RBrace   (})
 │   ├── Dot      (.)
 │   ├── Comma    (,)
 │   └── Quote    (")
@@ -29,11 +31,16 @@ Undefined
 │   ├── Id       (标识符)
 │   ├── Number   (数字字面量)
 │   └── String   (字符串字面量)
-└── Operator（运算符）
-    ├── PlusOrMinus
-    │   ├── Plus  (+)
-    │   └── Minus (-)
-    └── StarOrSlash
-        ├── Star  (*)
-        └── Slash (/)
+├── Operator（运算符）
+│   ├── PlusOrMinus
+│   │   ├── Plus  (+)
+│   │   └── Minus (-)
+│   ├── StarOrSlash
+│   │   ├── Star  (*)
+│   │   └── Slash (/)
+│   └── Not     (!)
+└── Keyword（关键字）
+    ├── If      (if)
+    ├── Elif    (elif)
+    └── Else    (else)
 ```
