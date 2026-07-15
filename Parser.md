@@ -30,6 +30,8 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `Expr *|/ Expr` | OperExpr | 乘除法 |
 | `- Expr` | NegExpr | 一元取负 |
 | `( Expr )` | Expr | 括号表达式 |
+| `Expr RelationOper Expr` | OperExpr | 关系运算（> < >= <= == !=） |
+| `Expr LogicalOper Expr` | OperExpr | 逻辑运算（&& \|\|）(注) |
 | `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
 | `Id ( ArgList? )` | FnCallExpr | 函数调用（可选参数列表） |
 | `Expr . Id ( ArgList? )` | MethodCallExpr | 方法调用 |

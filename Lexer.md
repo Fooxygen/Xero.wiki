@@ -31,14 +31,24 @@ Undefined
 │   ├── Id       (标识符)
 │   ├── Number   (数字字面量)
 │   └── String   (字符串字面量)
-├── Operator（运算符）
+├── ArithOper（算术运算符）
 │   ├── PlusOrMinus
 │   │   ├── Plus  (+)
 │   │   └── Minus (-)
-│   ├── StarOrSlash
-│   │   ├── Star  (*)
-│   │   └── Slash (/)
-│   └── Not     (!)
+│   └── StarOrSlash
+│       ├── Star  (*)
+│       └── Slash (/)
+├── RelationOper（关系运算符）
+│   ├── Gt    (>)
+│   ├── Lt    (<)
+│   ├── Ge    (>=)
+│   ├── Le    (<=)
+│   ├── Eq    (==)
+│   └── Neq   (!=)
+├── LogicalOper（逻辑运算符）
+│   ├── And   (&&)
+│   ├── Or    (||)
+│   └── Not   (!)
 └── Keyword（关键字）
     ├── If      (if)
     ├── Elif    (elif)
