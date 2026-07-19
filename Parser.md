@@ -26,19 +26,23 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | - | - | - |
 | `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明 |
 | `IdExpr = Expr ;` | AssignStmt | 变量赋值 |
-| `Expr +|- Expr` | OperExpr | 加减法（带优先级检查） |
-| `Expr *|/ Expr` | OperExpr | 乘除法 |
+| `Expr +\|- Expr` | OperExpr | 加减法（带优先级检查） |
+| `Expr *\|/ Expr` | OperExpr | 乘除法 |
 | `- Expr` | NegExpr | 一元取负 |
 | `( Expr )` | Expr | 括号表达式 |
-| `Expr RelationOper Expr` | OperExpr | 关系运算（> < >= <= == !=） |
-| `Expr LogicalOper Expr` | OperExpr | 逻辑运算（&& \|\|）(注) |
+| `Expr RelationOper Expr` | OperExpr | 关系运算 |
+| `Expr LogicalOper Expr` | OperExpr | 逻辑运算 |
 | `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
-| `Id ( ArgList? )` | FnCallExpr | 函数调用（可选参数列表） |
+| `Id ( ArgList? )` | FnCallExpr | 函数调用（零或无限多参数） |
 | `Expr . Id ( ArgList? )` | MethodCallExpr | 方法调用 |
 | `! Expr` | NotExpr | 逻辑非 |
 | `if ( Expr ) BlockStmt` | CondStmt | 条件语句 |
 | `CondStmt elif ( Expr ) BlockStmt` | CondStmt | 扩展条件分支 |
 | `CondStmt else BlockStmt` | CondStmt | 条件语句末支 |
+| `Expr .. Expr` | RangeExpr | `[)`左闭右开区间表达式 |
+| `Expr .. Expr .. Expr` | RangeExpr | `[)`左闭右开含步长区间表达式 |
+| `Expr .. Expr ..= Expr` | RangeExpr | `[]`双闭含步长区间表达式 |
+| `for ( Id In RangeExpr ) BlockStmt` | ForStmt | 迭代语句 |
 | `Expr , Expr` | ArgList | 构建参数列表 |
 | `ArgList , Expr` | ArgList | 扩展参数列表 |
 

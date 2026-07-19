@@ -15,23 +15,26 @@ Xero 的运行时是一个树遍历解释器，名为 Xengine。它接收 Parser
 | NumConst | 解析数字字符串，创建对应类型的 ``Obj`` |
 | StringConst | 创建持有字符串值的 ``Obj`` |
 | IdExpr | 按变量名查环境，返回值 |
-| OperExpr | 求值左右操作数，用类型函数指针应用运算符 |
+| OperExpr | 求值左右操作数，统一提升为公共类型后应用运算符 |
 | NegExpr | 求值操作数，应用一元取负 |
 | NotExpr | 求值操作数，应用逻辑非 |
 | FnCallExpr | 求值每个参数，按函数名查 ``FnTable`` 并执行 |
 | MethodCallExpr | 求值目标和参数，按目标类型与方法名查 ``MethodTable`` 并执行 |
 | BlockStmt | 按顺序执行每个子节点 |
-| DeclStmt | 求值右侧表达式，声明变量到环境 |
-| AssignStmt | 求值右侧表达式，赋值到已有变量 |
-| CondStmt | 求值条件，若为 ``true`` 执行对应块，否则尝试子条件 |
+| DeclStmt | 求值右侧表达式，自动转换为目标类型后声明变量 |
+| AssignStmt | 求值右侧表达式，自动转换为目标类型后赋值 |
+| CondStmt | 求值条件，若为 ``true`` 则执行对应块，否则尝试子条件 |
+| ForStmt | 遍历 RangeExpr 的每个值，声明迭代变量到当前作用域并执行块 |
 
 ## 环境
 
-`Env` 类使用 `unordered_map` 管理变量存储，将变量名映射到 `Obj`。提供三个操作：
+`Env` 类使用作用域栈管理变量存储，每个作用域是一个 `unordered_map`。
 
-- `Declare(name, obj)`：声明新变量；
-- `Assign(name, obj)`：更新已有变量；
-- `Get(name)`：获取变量值；
+- `ScopePush()`：新建一层作用域；
+- `ScopePop()`：退出当前作用域；
+- `Declare(name, obj)`：声明新变量到当前作用域；
+- `Assign(name, obj)`：更新已有变量（从内向外查找）；
+- `Get(name)`：获取变量值（从内向外查找）；
 
 ## 值对象
 

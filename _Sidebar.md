@@ -13,3 +13,4 @@
 - [运行时 Runtime](./Runtime)
 - [类型系统 Type](./Type)
 - [函数与方法 Fn-and-Method](./Fn-and-Method)
+- [日志系统 Log](./Log)

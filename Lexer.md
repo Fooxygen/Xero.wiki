@@ -25,6 +25,8 @@ Undefined
 │   ├── LBrace   ({)
 │   ├── RBrace   (})
 │   ├── Dot      (.)
+│   ├── DotDot   (..)
+│   ├── DotDotEq (..=)
 │   ├── Comma    (,)
 │   └── Quote    (")
 ├── Semantic（字面量）
@@ -52,5 +54,7 @@ Undefined
 └── Keyword（关键字）
     ├── If      (if)
     ├── Elif    (elif)
-    └── Else    (else)
+    ├── Else    (else)
+    ├── For     (for)
+    └── In      (in)
 ```

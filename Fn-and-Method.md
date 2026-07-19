@@ -12,12 +12,22 @@ Xero 使用两个独立的注册表来管理可调用对象：
 
 ## MethodTable
 
-`MethodTable` 将函数绑定到特定类型。一个方法由目标类型和方法名共同标识。
+`MethodTable` 将函数绑定到特定类型，使之成为方法。一个方法由目标类型和方法名共同标识。
 
 - `Set(type, name, fn)`：为指定类型注册方法；
 - `Get(type, name)`：按类型和方法名查找；
 
 ## 内建函数
+
+### type
+
+返回参数的类型名称，结果为 ``string``。
+
+```
+println(type(42));         # i32
+println(type(true));       # bool
+println(type("Xero"));     # string
+```
 
 ### print
 
