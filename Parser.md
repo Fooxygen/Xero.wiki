@@ -25,7 +25,7 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明 |
-| `IdExpr = Expr ;` | AssignStmt | 变量赋值 |
+| `Expr = Expr ;` | AssignStmt | 变量赋值（支持下标） |
 | `Expr +\|- Expr` | OperExpr | 加减法（带优先级检查） |
 | `Expr *\|/ Expr` | OperExpr | 乘除法 |
 | `- Expr` | NegExpr | 一元取负 |
@@ -36,6 +36,10 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `Id ( ArgList? )` | FnCallExpr | 函数调用（零或无限多参数） |
 | `Expr . Id ( ArgList? )` | MethodCallExpr | 方法调用 |
 | `! Expr` | NotExpr | 逻辑非 |
+| `Expr [ Expr ]` | PickExpr | 下标选择表达式 |
+| `Expr [ Expr .. Expr ]` | PickExpr | 左闭右开区间选择表达式 |
+| `Expr [ Expr .. Expr .. Expr ]` | PickExpr | 左闭右开含步长区间选择表达式 |
+| `Expr [ Expr .. Expr ..= Expr ]` | PickExpr | 双闭含步长区间选择表达式 |
 | `if ( Expr ) BlockStmt` | CondStmt | 条件语句 |
 | `CondStmt elif ( Expr ) BlockStmt` | CondStmt | 扩展条件分支 |
 | `CondStmt else BlockStmt` | CondStmt | 条件语句末支 |

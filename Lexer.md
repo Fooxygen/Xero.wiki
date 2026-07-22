@@ -24,6 +24,8 @@ Undefined
 │   ├── RParen   ())
 │   ├── LBrace   ({)
 │   ├── RBrace   (})
+│   ├── LBkt     ([)
+│   ├── RBkt     (])
 │   ├── Dot      (.)
 │   ├── DotDot   (..)
 │   ├── DotDotEq (..=)

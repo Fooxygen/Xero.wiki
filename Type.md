@@ -11,11 +11,15 @@ Xero 的类型系统采用注册式设计。类型在运行时启动时注册为
 | `isRef` | 是否为引用类型 |
 | `converts` | 可转换到的类型集合（自动推导） |
 | `destroy` | 值释放时调用的方法 |
+| `clone` | 深拷贝对象的方法 |
+| `assign` | 将值写入目标引用的方法 |
 | `to_string` | 将值转换为字符串表示的方法 |
 | `plus` / `minus` / `star` / `slash` | 算术运算方法 |
 | `neg` | 一元取负方法 |
 | `gt` / `lt` / `ge` / `le` / `eq` / `neq` | 关系运算方法 |
 | `and_` / `or_` / `not_` | 逻辑运算方法 |
+| ``at_clone`` / ``at_ref`` | 下标访问（返回拷贝 / 返回引用） |
+| ``slice_clone`` / ``slice_ref`` | 范围访问（返回拷贝列表 / 返回引用列表） |
 
 ## TypeTable
 

@@ -17,12 +17,13 @@ AstNode
 │   ├── RangeExpr        -- 范围表达式（起始 + 终点 + 可选步长）
 │   ├── NegExpr          -- 一元取负（包裹一个表达式）
 │   ├── NotExpr          -- 逻辑非（包裹一个表达式）
+│   ├── PickExpr         -- 选择表达式（目标 + 下标或范围）
 │   ├── FnCallExpr       -- 函数调用（被调函数 + 参数列表）
 │   └── MethodCallExpr   -- 方法调用（目标 + 被调函数 + 参数列表）
 ├── Stmt                 -- 语句基类
 │   ├── BlockStmt        -- 块语句，包裹一组子节点
 │   ├── DeclStmt         -- 变量声明（名称 + 值 + 类型标注）
-│   ├── AssignStmt       -- 变量赋值（名称 + 值）
+│   ├── AssignStmt       -- 变量赋值（目标 + 值，支持下标）
 │   ├── CondStmt         -- 条件语句（条件 + 块 + 子条件）
 │   └── ForStmt          -- 迭代语句（迭代变量 + 范围 + 块）
 └── ArgList              -- 参数列表容器
@@ -41,11 +42,12 @@ AstNode
 | RangeExpr | ``rangetype``, ``lexpr``, ``rexpr``, ``step_`` | 范围表达式（步长可选） | ``a..s..b`` |
 | NegExpr | ``expr`` | 一元取负表达式 | ``-x`` |
 | NotExpr | ``expr`` | 逻辑非表达式 | ``!x`` |
+| PickExpr | ``target``, ``pick`` | 下标或范围选择 | ``arr[0]``、``arr[0..2]`` |
 | FnCallExpr | ``callee``, ``arglist`` | 函数调用 | ``println(x)`` |
 | MethodCallExpr | ``target``, ``callee``, ``arglist`` | 方法调用 | ``str.len()`` |
 | BlockStmt | ``children`` | 块语句，按顺序执行子节点 |
 | DeclStmt | ``id``, ``value``, ``value_type`` | 带类型标注的变量声明 | ``x: i32 = 3`` |
-| AssignStmt | ``id``, ``value`` | 变量赋值 | ``x = 2`` |
+| AssignStmt | ``target_``, ``value_`` | 变量赋值（支持下标） | ``x = 2``、``arr[0] = 42`` |
 | CondStmt | ``cond``, ``block``, ``sub`` | 条件语句，可链接 elif / else | ``if () {} elif {} else {}`` |
 | ForStmt | ``iter``, ``data``, ``block`` | 迭代语句，遍历范围对象 | ``for (x in a..b) {}`` |
 | ArgList | ``args`` | 参数的有序列表 | ``a, b, c, ...`` |
