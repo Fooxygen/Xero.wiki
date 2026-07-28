@@ -43,13 +43,40 @@ print("hello", 42);
 
 ## 内建方法
 
-### string.len
+### string
 
-返回字符串长度，类型为 `i32`。
+| 方法 | 说明 |
+| - | - |
+| ``len`` | 返回字符串长度 |
+| ``clear`` | 清空字符串 |
 
 ```
 s: string = "Xero";
-len: i32 = s.len();     # len = 4
+println(s.len());     # 4
+s.clear();
+println(s);           # (空)
+```
+
+### array
+
+| 方法 | 说明 |
+| - | - |
+| ``len`` | 返回数组长度 |
+| ``clear`` | 清空数组 |
+| ``insert(i, v)`` | 在位置 ``i`` 插入元素 |
+| ``remove(i)`` | 移除位置 ``i`` 的元素 |
+| ``pushfront(v)`` | 在数组头部插入元素 |
+| ``popfront`` | 移除数组头部元素 |
+| ``pushback(v)`` | 在数组尾部追加元素 |
+| ``popback`` | 移除数组尾部元素 |
+
+```
+a: array = [10, 20, 30];
+println(a.len());            # 3
+a.pushback(40);
+println(a);                  # [10, 20, 30, 40]
+a.popfront();
+println(a);                  # [20, 30, 40]
 ```
 
 ## 调用解析流程

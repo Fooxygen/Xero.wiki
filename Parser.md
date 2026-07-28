@@ -33,13 +33,14 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `Expr RelationOper Expr` | OperExpr | 关系运算 |
 | `Expr LogicalOper Expr` | OperExpr | 逻辑运算 |
 | `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
-| `Id ( ArgList? )` | FnCallExpr | 函数调用（零或无限多参数） |
-| `Expr . Id ( ArgList? )` | MethodCallExpr | 方法调用 |
+| `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
+| `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用 |
 | `! Expr` | NotExpr | 逻辑非 |
 | `Expr [ Expr ]` | PickExpr | 下标选择表达式 |
 | `Expr [ Expr .. Expr ]` | PickExpr | 左闭右开区间选择表达式 |
 | `Expr [ Expr .. Expr .. Expr ]` | PickExpr | 左闭右开含步长区间选择表达式 |
 | `Expr [ Expr .. Expr ..= Expr ]` | PickExpr | 双闭含步长区间选择表达式 |
+| ``[ Exprs? ]`` | ArrayExpr | 数组字面量 |
 | `if ( Expr ) BlockStmt` | CondStmt | 条件语句 |
 | `CondStmt elif ( Expr ) BlockStmt` | CondStmt | 扩展条件分支 |
 | `CondStmt else BlockStmt` | CondStmt | 条件语句末支 |
@@ -47,8 +48,8 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `Expr .. Expr .. Expr` | RangeExpr | `[)`左闭右开含步长区间表达式 |
 | `Expr .. Expr ..= Expr` | RangeExpr | `[]`双闭含步长区间表达式 |
 | `for ( Id In RangeExpr ) BlockStmt` | ForStmt | 迭代语句 |
-| `Expr , Expr` | ArgList | 构建参数列表 |
-| `ArgList , Expr` | ArgList | 扩展参数列表 |
+| `Expr , Expr` | Exprs | 构建参数列表 |
+| `Exprs , Expr` | Exprs | 扩展参数列表 |
 
 ### 可选模式
 
