@@ -65,17 +65,17 @@ println(s);           # (空)
 | ``clear`` | 清空数组 |
 | ``insert(i, v)`` | 在位置 ``i`` 插入元素 |
 | ``remove(i)`` | 移除位置 ``i`` 的元素 |
-| ``pushfront(v)`` | 在数组头部插入元素 |
-| ``popfront`` | 移除数组头部元素 |
-| ``pushback(v)`` | 在数组尾部追加元素 |
-| ``popback`` | 移除数组尾部元素 |
+| ``push_front(v)`` | 在数组头部插入元素 |
+| ``pop_front`` | 移除数组头部元素 |
+| ``push_back(v)`` | 在数组尾部追加元素 |
+| ``pop_back`` | 移除数组尾部元素 |
 
 ```
 a: array = [10, 20, 30];
 println(a.len());            # 3
-a.pushback(40);
+a.push_back(40);
 println(a);                  # [10, 20, 30, 40]
-a.popfront();
+a.pop_front();
 println(a);                  # [20, 30, 40]
 ```
 

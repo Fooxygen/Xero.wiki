@@ -33,6 +33,7 @@ Xero 的类型系统采用注册式设计。类型在运行时启动时注册为
 | ``string`` | 0 | 是 | 算术(``+``) 关系(``==`` ``!=``) ``pick_`` 赋值 |
 | ``stringview`` | 0 | 是 | ``pick_`` 赋值 |
 | ``array`` | 0 | 是 | 算术(``+``) ``pick_`` 赋值 |
+| ``arrayview`` | 0 | 是 | ``pick_`` 赋值 |
 | ``range`` | 0 | 是 | |
 
 ## TypeTable
@@ -53,6 +54,7 @@ Xero 的类型系统采用注册式设计。类型在运行时启动时注册为
 | ``f32`` | ``f64`` |
 | ``char`` | ``string`` |
 | ``stringview`` | ``string`` |
+| ``arrayview`` | ``array`` |
 
 运算时 ``OperExpr`` 会先将两个操作数统一提升为公共类型，再执行运算。``DeclStmt`` 和 ``AssignStmt`` 也会自动转换右值类型以匹配左侧声明的类型。
 
