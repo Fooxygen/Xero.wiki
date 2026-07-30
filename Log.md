@@ -39,24 +39,21 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 ## ``Runtime``
 
-| 代码 | 说明 |
+| 代码 | 示例 |
 | - | - |
 | ``"program"`` | 程序开始执行 |
 | ``"program"`` | 程序完成执行 |
 | ``"division by zero"`` | 除零错误 |
-| ``"condition must be bool, not {}"`` | 条件语句的条件必须为 ``bool`` |
+| ``"condition must be bool, not {}"`` | 条件语句的条件必须为 ``bool``，而不是 ``i32`` |
+| ``"pick must be range, not {}"`` | 选择表达式参数类型必须为 ``range``，而不是 ``string`` |
 | ``"call not implemented for type"`` | 该类型未实现该方法 |
-| ``"incompatible types '{}' and '{}'"`` | 不兼容的类型，无法运算 |
-| ``"unsupported operator '{}' between '{}' and '{}'"`` | 不支持的运算符 |
-| ``"unsupported '{}' for '{}'"`` | 不支持对该类型执行该运算符 |
-| ``"invalid float format '{}'"`` | 无效的浮点数格式 |
-| ``"numeric overflow '{}'"`` | 数字溢出 |
-| ``"cannot assign type '{}' to type '{}'"`` | 无法赋值该类型到目标类型 |
-| ``"cannot assign source of different size to 'array'"`` | 数组赋值大小不匹配 |
+| ``"unsupported operator '{}' between '{}' and '{}'"`` | 不支持在 ``i32`` 和 ``char`` 中使用 ``Plus`` 运算符 |
+| ``"invalid float format '{}'"`` | 无效的浮点数格式 ``1.2.3`` |
+| ``"numeric overflow '{}'"`` | 数字溢出 ``9223372036854775808`` |
+| ``"cannot compatible type '{}' to type '{}'"`` | 无法兼容类型 ``i32`` 到类型 ``string`` |
 | ``"assignment with step in '[]' not allowed"`` | 不允许在当前选择表达式中使用步长 |
-| ``"pick must be range, not {}"`` | 选择表达式参数类型必须为 range |
-| ``"iterator type of range must be i32 or i64, not {}"`` | 范围表达式参数类型必须为 i32 或 i64 |
-| ``"failed to generate valid range iterator with '{}' and '{}'"`` | 范围表达式无法生成有效迭代器 |
-| ``"failed to generate valid range iterator with '{}', '{}' and '{}'"`` | 范围表达式无法生成有效迭代器（含步长） |
-| ``"unsupported 'for' statement"`` | 不支持的 for 语句形式 |
-| ``"undefined object '{}'"`` | 未定义的对象 |
+| ``"iterator type of range must be i32 or i64, not {}"`` | 范围表达式参数类型必须为 ``i32`` 或 ``i64``，而不是 ``string`` |
+| ``"failed to generate valid range iterator with '{}' and '{}'"`` | 范围表达式无法通过 ``i32`` 和 ``bool`` 生成有效迭代器 |
+| ``"failed to generate valid range iterator with '{}', '{}' and '{}'"`` | 范围表达式无法通过 ``i32`` 和 ``bool`` 生成有效含步长迭代器 |
+| ``"unsupported 'for' statement"`` | 不支持的 ``for`` 语句形式 |
+| ``"undefined object '{}'"`` | 未定义的对象 ``x`` |
