@@ -21,25 +21,15 @@ Xero 使用两个独立的注册表来管理可调用对象：
 
 ### type
 
-返回参数的类型名称，结果为 ``string``。
-
-```
-println(type(42));         # i32
-println(type(true));       # bool
-println(type("Xero"));     # string
-```
+返回参数的类型名称，其返回的对象类型为 ``string``。
 
 ### print
 
-将每个参数以空格分隔输出，最后不换行。
-
-```
-print("hello", 42);
-```
+调用每个参数的``to_string()``方法，以空格分隔输出，最后不换行。
 
 ### println
 
-与 `print` 相同，但输出末尾追加换行。
+与 ``print`` 相同，但输出末尾追加换行。
 
 ## 内建方法
 
@@ -49,13 +39,6 @@ print("hello", 42);
 | - | - |
 | ``len`` | 返回字符串长度 |
 | ``clear`` | 清空字符串 |
-
-```
-s: string = "Xero";
-println(s.len());     # 4
-s.clear();
-println(s);           # (空)
-```
 
 ### array
 
@@ -69,15 +52,6 @@ println(s);           # (空)
 | ``pop_front`` | 移除数组头部元素 |
 | ``push_back(v)`` | 在数组尾部追加元素 |
 | ``pop_back`` | 移除数组尾部元素 |
-
-```
-a: array = [10, 20, 30];
-println(a.len());            # 3
-a.push_back(40);
-println(a);                  # [10, 20, 30, 40]
-a.pop_front();
-println(a);                  # [20, 30, 40]
-```
 
 ## 调用解析流程
 
