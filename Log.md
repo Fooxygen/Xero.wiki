@@ -50,7 +50,7 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 | ``"unsupported operator '{}' between '{}' and '{}'"`` | 不支持在 ``i32`` 和 ``char`` 中使用 ``Plus`` 运算符 |
 | ``"invalid float format '{}'"`` | 无效的浮点数格式 ``1.2.3`` |
 | ``"numeric overflow '{}'"`` | 数字溢出 ``9223372036854775808`` |
-| ``"cannot compatible type '{}' to type '{}'"`` | 无法兼容类型 ``i32`` 到类型 ``string`` |
+| ``"cannot make type '{}' compatible with type '{}'"`` | 无法兼容类型 ``i32`` 到类型 ``string`` |
 | ``"assignment with step in '[]' not allowed"`` | 不允许在当前选择表达式中使用步长 |
 | ``"iterator type of range must be i32 or i64, not {}"`` | 范围表达式参数类型必须为 ``i32`` 或 ``i64``，而不是 ``string`` |
 | ``"failed to generate valid range iterator with '{}' and '{}'"`` | 范围表达式无法通过 ``i32`` 和 ``bool`` 生成有效迭代器 |
