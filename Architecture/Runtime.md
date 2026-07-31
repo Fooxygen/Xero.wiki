@@ -16,10 +16,7 @@ Xero 的运行时是一个树遍历解释器，名为 Xengine。它接收 Parser
 | CharConst | 创建持有字符值的 ``Obj`` |
 | StringConst | 创建持有字符串值的 ``Obj`` |
 | IdExpr | 按变量名查环境，返回值 |
-| OperExpr | 求值左右操作数，统一提升为公共类型后应用运算符 |
-| NegExpr | 求值操作数，应用一元取负 |
-| NotExpr | 求值操作数，应用逻辑非 |
-| PickExpr | 调用类型的 ``pick_`` 方法，返回元素引用或视图 |
+| OperExpr | 对左右操作数应用运算符 |
 | FnCallExpr | 求值每个参数，按函数名查 ``FnTable`` 并执行 |
 | MethodCallExpr | 求值目标和参数，按目标类型与方法名查 ``MethodTable`` 并执行 |
 | ArrayExpr | 创建持有数组的 ``Obj`` |

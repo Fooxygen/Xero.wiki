@@ -1,29 +1,24 @@
-<details open>
-<summary>概览</summary>
+- 概览
+  - [首页 Home](./Home)
+  - [开发指南 Development](./Overview/Development)
+  - [快速入门 Getting-Started](./Overview/Getting-Started)
 
-- [首页 Home](./Home)
-- [开发指南 Development](./Development)
-
-</details>
-
-<details open>
-<summary>快速入门</summary>
-
-- [快速入门 Getting-Started](./Getting-Started)
-
-</details>
-
-<details open>
-<summary>语言与实现</summary>
-
-- [语言规范 Language-Specification](./Language-Specification)
-- [词法分析 Lexer](./Lexer)
-- [语法分析 Parser](./Parser)
-- [抽象语法树 Ast](./Ast)
-- [运行时 Runtime](./Runtime)
-- [类型系统 Type](./Type)
-- [函数与方法 Fn-and-Method](./Fn-and-Method)
-- [语法高亮 Syntax-Highlighting](./Syntax-Highlighting)
-- [日志系统 Log](./Log)
-
-</details>
+- 架构
+  - [语言规范 Language-Specification](./Architecture/Language-Specification)
+  - [词法分析 Lexer](./Architecture/Lexer)
+  - [语法分析 Parser](./Architecture/Parser)
+  - [抽象语法树 Ast](./Architecture/Ast)
+  - [运行时 Runtime](./Architecture/Runtime)
+  - 类型
+    - [类型 Type](./Architecture/Type/Type)
+    - [布尔 bool](./Architecture/Type/Bool)
+    - [数值 numbers](./Architecture/Type/Numbers)
+    - [字符 char](./Architecture/Type/Char)
+    - [数组 array](./Architecture/Type/Array)
+    - [数组视图 arrayview](./Architecture/Type/Arrayview)
+    - [字符串 string](./Architecture/Type/String)
+    - [字符串视图 stringview](./Architecture/Type/Stringview)
+    - [范围 range](./Architecture/Type/Range)
+  - [函数与方法 Fn-and-Method](./Architecture/Fn-and-Method)
+  - [语法高亮 Syntax-Highlighting](./Architecture/Syntax-Highlighting)
+  - [日志系统 Log](./Architecture/Log)
