@@ -18,7 +18,6 @@ Xero 的 ``Token`` 类型采用层级结构，便于灵活的模式匹配：
 Undefined
 ├── Unsemantic（标点）
 │   ├── Colon    (:)
-│   ├── Assign   (=)
 │   ├── Semicolon (;)
 │   ├── LParen   (()
 │   ├── RParen   ())
@@ -30,18 +29,18 @@ Undefined
 │   ├── DotDot   (..)
 │   ├── DotDotEq (..=)
 │   ├── Comma    (,)
-│   └── Quote    (")
+│   ├── Quote    (")
+│   └── QuoteSingle (')
 ├── Semantic（字面量）
 │   ├── Id       (标识符)
 │   ├── Number   (数字字面量)
+│   ├── Char     (字符字面量)
 │   └── String   (字符串字面量)
 ├── ArithOper（算术运算符）
-│   ├── PlusOrMinus
-│   │   ├── Plus  (+)
-│   │   └── Minus (-)
-│   └── StarOrSlash
-│       ├── Star  (*)
-│       └── Slash (/)
+│   ├── Plus  (+)
+│   ├── Minus (-)
+│   ├── Star  (*)
+│   └── Slash (/)
 ├── RelationOper（关系运算符）
 │   ├── Gt    (>)
 │   ├── Lt    (<)
@@ -53,10 +52,18 @@ Undefined
 │   ├── And   (&&)
 │   ├── Or    (||)
 │   └── Not   (!)
+├── AssignOper（赋值运算符）
+│   ├── Assign      (=)
+│   ├── PlusAssign  (+=)
+│   └── MinusAssign (-=)
 └── Keyword（关键字）
-    ├── If      (if)
-    ├── Elif    (elif)
-    ├── Else    (else)
-    ├── For     (for)
-    └── In      (in)
+    ├── True     (true)
+    ├── False    (false)
+    ├── If       (if)
+    ├── Elif     (elif)
+    ├── Else     (else)
+    ├── For      (for)
+    ├── In       (in)
+    ├── Break    (break)
+    └── Continue (continue)
 ```

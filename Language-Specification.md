@@ -13,20 +13,29 @@ Xero 的一条独立语句通常以分号 ``;`` 结尾。
 
 ```
 id : type = expr;
+id : type;
 ```
 ```
 x: i32    = 1;
 s: string = "Hello World!";
+u: bool;
+n: i32    = 0;
 ```
+
+不带初始值的声明会创建该类型的空对象。
 
 #### 变量赋值
 
 ```
-id = expr;
+id =  expr;
+id += expr;
+id -= expr;
 ```
 ```
 x = 2;
 s = "Hello Xero!";
+n += 1;
+n -= 2;
 ```
 
 赋值左侧可以是任意可写的表达式，例如数组下标或范围：
@@ -57,6 +66,18 @@ expr.method(arg1, arg2, ...);
 ```
 s.len();
 println(s.len());
+```
+
+#### 表达式语句
+
+任何表达式都可以作为一条独立语句执行，写法是表达式后跟分号：
+
+```
+expr;
+```
+```
+s.len();
+println("Xero");
 ```
 
 #### 块语句
@@ -92,6 +113,20 @@ else {
 }
 ```
 
+主体可以是单条语句，此时可以省略花括号：
+
+```
+if   (cond) stmt
+elif (cond) stmt
+else        stmt
+```
+```
+if (x > 0) println("positive");
+else println("negative");
+```
+
+``else`` 只会紧跟最近的一个 ``if`` 系列语句块。
+
 #### 选择表达式
 
 选择表达式通过下标或范围访问容器中的元素。
@@ -118,6 +153,31 @@ for (i in 0..15)        { println(i); }
 for (i in 0..=15)       { println(i); }
 for (i in 0..3.2..5)    { println(i); }
 ```
+
+主体可以是单条语句，此时可以省略花括号：
+
+```
+for (id in range) stmt
+```
+```
+for (i in 0..15) println(i);
+```
+
+#### 循环控制
+
+在 ``for`` 循环体内可以使用 ``break`` 和 ``continue`` 控制循环流程：
+
+- ``break``：立即退出当前循环；
+- ``continue``：跳过本次迭代的剩余部分，直接进入下一次迭代；
+
+```
+for (i in 0..10) {
+    if (i == 5) break;
+    println(i);             # 0 1 2 3 4
+}
+```
+
+在循环外使用 ``break`` 或 ``continue`` 是非法的。
 
 ## 对象
 
@@ -193,8 +253,8 @@ Xero 内置以下类型：
 
 | 运算符 | 含义 |
 | - | - |
-| `&&` | 逻辑与 |
-| ``\|\|`` | 逻辑或 |
+| `&&` | 逻辑与（短路） |
+| ``\|\|`` | 逻辑或（短路） |
 | `!` | 逻辑非 |
 
 ### 容器

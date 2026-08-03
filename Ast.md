@@ -9,24 +9,23 @@ AstNode
 ├── Program              -- 根节点，继承自 BlockStmt
 ├── Expr                 -- 表达式基类
 │   ├── Const            -- 常量值基类
-│   │   ├── BoolConst    -- 布尔常量（true / false）
-│   │   ├── CharConst    -- 字符常量（单引号）
+│   │   ├── BoolConst    -- 布尔常量
+│   │   ├── CharConst    -- 字符常量
 │   │   ├── NumConst     -- 数字常量
 │   │   └── StringConst  -- 字符串常量
 │   ├── IdExpr           -- 变量引用
-│   ├── OperExpr         -- 二元运算
-│   ├── PickExpr         -- 选择表达式（目标 + 下标或范围）
-│   ├── RangeExpr        -- 范围表达式（起始 + 终点 + 步长）
-│   ├── NegExpr          -- 一元取负
-│   ├── NotExpr          -- 逻辑非
+│   ├── OperExpr         -- 运算表达式
+│   ├── RangeExpr        -- 范围表达式
 │   ├── FnCallExpr       -- 函数调用
 │   ├── MethodCallExpr   -- 方法调用
-│   └── ArrayExpr        -- 数组字面量 [expr, ...]
+│   └── ArrayExpr        -- 数组字面量
 ├── Stmt                 -- 语句基类
+│   ├── ExprStmt         -- 表达式语句
 │   ├── BlockStmt        -- 块语句
 │   ├── DeclStmt         -- 变量声明
-│   ├── AssignStmt       -- 变量赋值（支持下标）
+│   ├── AssignStmt       -- 变量赋值
 │   ├── CondStmt         -- 条件语句
+│   ├── LoopSignalStmt   -- 循环控制信号
 │   └── ForStmt          -- 迭代语句
 └── Exprs                -- 逗号分隔的表达式列表
 ```
@@ -41,18 +40,17 @@ AstNode
 | NumConst | ``value`` | 数字字面量 | ``42`` ``3.14`` |
 | StringConst | ``value`` | 字符串字面量 | ``"hello"`` |
 | IdExpr | ``value`` | 按名称引用变量 | ``x`` |
-| OperExpr | ``opertype`` ``lexpr`` ``rexpr`` | 二元运算 | ``x + y`` |
-| PickExpr | ``target`` ``pick`` | 下标或范围选择 | ``arr[0]`` ``arr[0..2]`` |
-| RangeExpr | ``rangetype`` ``lexpr`` ``rexpr`` ``step`` | 范围表达式 | ``0..3.2..5`` |
-| NegExpr | ``expr`` | 一元取负 | ``-x`` |
-| NotExpr | ``expr`` | 逻辑非 | ``!x`` |
+| OperExpr | ``opertype`` ``lexpr`` ``rexpr`` | 运算表达式 | ``x + y`` ``-x`` ``arr[0]`` |
+| RangeExpr | ``lexpr`` ``rexpr`` ``step`` ``isclosed`` | 范围表达式 | ``0..3.2..5`` |
 | FnCallExpr | ``callee`` ``arglist`` | 函数调用 | ``println(x)`` |
 | MethodCallExpr | ``target`` ``callee`` ``arglist`` | 方法调用 | ``str.len()`` |
 | ArrayExpr | ``exprs`` | 数组字面量 | ``[1, 2, 3]`` |
+| ExprStmt | ``expr`` | 以语句形式出现的表达式 | ``s.len();`` |
 | BlockStmt | ``children`` | 块语句 | |
 | DeclStmt | ``id`` ``value`` ``value_type`` | 带类型标注的变量声明 | ``x: i32 = 3`` |
-| AssignStmt | ``target`` ``value`` | 变量赋值（支持下标） | ``x = 2`` ``arr[0] = 42`` |
+| AssignStmt | ``target`` ``value`` | 变量赋值 | ``x = 2`` ``x += 1`` |
 | CondStmt | ``cond`` ``block`` ``sub`` | 条件语句 | ``if (x > 0) {} else {}`` |
+| LoopSignalStmt | ``status`` | 循环控制信号 | ``break;`` ``continue;`` |
 | ForStmt | ``iter`` ``data`` ``block`` | 迭代语句 | ``for (i in 0..5) {}`` |
 | Exprs | ``args`` | 逗号分隔的表达式列表 | ``a, b, c`` |
 
@@ -104,26 +102,28 @@ Program
                    └── [rexpr] IdExpr
                                └── [value] y
         └── [block] BlockStmt
-                    └── FnCallExpr
-                        └── [callee] IdExpr
-                                     └── [value] println
-                        └── [args] Exprs
-                                   └── OperExpr
-                                       └── [type] Plus
-                                       └── [lexpr] IdExpr
-                                                   └── [value] x
-                                       └── [rexpr] IdExpr
-                                                   └── [value] y
+                    └── ExprStmt
+                        └── [expr] FnCallExpr
+                                   └── [callee] IdExpr
+                                                └── [value] println
+                                   └── [args] Exprs
+                                              └── OperExpr
+                                                  └── [type] Plus
+                                                  └── [lexpr] IdExpr
+                                                              └── [value] x
+                                                  └── [rexpr] IdExpr
+                                                              └── [value] y
         └── [sub] CondStmt
                   └── [block] BlockStmt
-                              └── FnCallExpr
-                                  └── [callee] IdExpr
-                                               └── [value] println
-                                  └── [args] Exprs
-                                             └── OperExpr
-                                                 └── [type] Minus
-                                                 └── [lexpr] IdExpr
-                                                             └── [value] x
-                                                 └── [rexpr] IdExpr
-                                                             └── [value] y
+                              └── ExprStmt
+                                  └── [expr] FnCallExpr
+                                             └── [callee] IdExpr
+                                                          └── [value] println
+                                             └── [args] Exprs
+                                                        └── OperExpr
+                                                            └── [type] Minus
+                                                            └── [lexpr] IdExpr
+                                                                        └── [value] x
+                                                            └── [rexpr] IdExpr
+                                                                        └── [value] y
 ```

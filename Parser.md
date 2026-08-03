@@ -26,8 +26,11 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明 |
+| `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明（有初始值） |
+| `IdExpr : IdExpr ;` | DeclStmt | 变量声明（无初始值） |
 | `Expr = Expr ;` | AssignStmt | 变量赋值（支持下标） |
+| `Expr += Expr ;` | AssignStmt | 复合赋值（展开为 ``target = target + value``） |
+| `Expr -= Expr ;` | AssignStmt | 复合赋值（展开为 ``target = target - value``） |
 
 #### 表达式列表
 
@@ -40,13 +43,13 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `FnCallExpr ;` | FnCallExpr | 函数调用语句 |
-| `MethodCallExpr ;` | MethodCallExpr | 方法调用语句 |
 | `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
 | `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
 | `Expr . Id ( Expr )` | MethodCallExpr | 方法调用（单参数） |
 | `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
 | `( Expr )` | Expr | 括号表达式 |
+
+函数调用和方法调用作为独立语句时，会先归约为 ``ExprStmt`` 再参与执行。
 
 #### 运算符
 
@@ -54,13 +57,13 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Expr [ Expr ]` | OperExpr | 容器选择（``Pick``） |
-| `Expr *\|/ Expr` | OperExpr | 运算乘除（``Star`` / ``Slash``） |
-| `Expr +\|- Expr` | OperExpr | 运算加减（``Plus`` / ``Minus``，带优先级检查） |
-| `- Expr` | OperExpr | 运算一元取负（``Neg``） |
-| `! Expr` | OperExpr | 逻辑非（``Not``） |
-| `Expr RelationOper Expr` | OperExpr | 关系运算（``Gt`` / ``Lt`` / ``Ge`` / ``Le`` / ``Eq`` / ``Neq``） |
-| `Expr LogicalOper Expr` | OperExpr | 逻辑运算（``And`` / ``Or`` / ``Not``） |
+| `Expr [ Expr ]` | OperExpr | 二元容器选择（``Pick``） |
+| `Expr *\|/ Expr` | OperExpr | 二元运算乘除（``Star`` / ``Slash``） |
+| `Expr +\|- Expr` | OperExpr | 二元运算加减（``Plus`` / ``Minus``，带优先级检查） |
+| `- Expr` | OperExpr | 一元运算取负（``Neg``） |
+| `! Expr` | OperExpr | 一元逻辑非（``Not``） |
+| `Expr RelationOper Expr` | OperExpr | 二元关系运算（``Gt`` / ``Lt`` / ``Ge`` / ``Le`` / ``Eq`` / ``Neq``） |
+| `Expr LogicalOper Expr` | OperExpr | 二元逻辑运算（``And`` / ``Or``） |
 
 #### 数组
 
@@ -82,14 +85,46 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `if ( Expr ) BlockStmt` | CondStmt | 条件语句 |
-| `CondStmt elif ( Expr ) BlockStmt` | CondStmt | 扩展条件分支 |
-| `CondStmt else BlockStmt` | CondStmt | 条件语句末支 |
-| `for ( Id In Expr ) BlockStmt` | ForStmt | 迭代语句 |
+| `if ( Expr ) Stmt` | CondStmt | 条件语句 |
+| `if ( Expr ) Stmt elif ( Expr ) Stmt` | CondStmt | 条件语句（含 elif 分支） |
+| `if ( Expr ) Stmt else Stmt` | CondStmt | 条件语句（含 else 分支） |
+| `CondStmt elif ( Expr ) Stmt` | CondStmt | 扩展条件分支 |
+| `CondStmt else Stmt` | CondStmt | 条件语句末支 |
+
+#### 循环语句
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `for ( Id In Expr ) Stmt` | ForStmt | 迭代语句 |
+| `break ;` | LoopSignalStmt | 退出当前循环 |
+| `continue ;` | LoopSignalStmt | 跳过本次迭代 |
+
+``if`` 和 ``for`` 接受任意 ``Stmt``，当不是 ``BlockStmt`` 时会被包装为 ``BlockStmt``。
+
+#### 语句
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `Expr ;` | ExprStmt | 表达式语句 |
 
 ### 可选模式
 
 使用 `SymbolPattern::Opt()` 可以标记某个模式为可选。可选模式下，将根据符号栈状态决定是否消耗符号。
+
+### 延迟与准许规约
+
+每条规则可以附加前置（prefix）或后置（suffix）条件，控制规约的延迟：
+
+- **prefix_delay**：待规约序列之前的符号命中集合时，延迟规约；
+- **prefix_allow**：待规约序列之前的符号不在集合中时，延迟规约；
+- **suffix_delay**：下一个 ``Token`` 命中集合时，延迟规约；
+- **suffix_allow**：下一个 ``Token`` 不在集合中时，延迟规约。
+
+例如 ``( Expr )`` 拆括号规则在 ``if``/``elif``/``for`` 关键字之后会延迟规约，保留括号以构成结构作用。
+
+### Token 重写
+
+分析开始前，Parser 会先将 ``Token`` 流中的标识符重写为对应的关键字类型，使关键字更早地以正确的 ``TokenType`` 进入符号栈。
 
 ### 优先级处理
 
