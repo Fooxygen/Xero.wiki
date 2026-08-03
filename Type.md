@@ -14,7 +14,7 @@ Xero 的类型系统采用注册式设计。类型在运行时启动时注册为
 | ``destroy_`` | 释放数据 |
 | ``to_string_`` | 转换为字符串 |
 | ``assign_`` | 写入目标引用 |
-| ``plus_`` ``minus_`` ``star_`` ``slash_`` ``neg_`` | 算术运算 |
+| ``plus_`` ``minus_`` ``star_`` ``slash_`` ``neg_`` ``modt_`` ``modf_`` | 算术运算 |
 | ``gt_`` ``lt_`` ``ge_`` ``le_`` ``eq_`` ``neq_`` | 关系运算 |
 | ``and_`` ``or_`` ``not_`` | 逻辑运算 |
 | ``pick_`` | 选择 |
