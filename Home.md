@@ -17,23 +17,34 @@ Xero 的版本号遵循语义化版本规范，并附加通道标识。
 
 **示例程序**
 ```
-x: i32 = 1;
-y: i32 = -2;
-z: f32 = 3.14;
-s: string = "Hello";
-t: string = "Xero!";
+r: i32 = 3;
 
-x = x + y;
-z = y + z;
+for (x in -r..=r) {
+    s: i32 = r - abs(x);
+    
+    for (y in 0..s) print(' ');
+    print('O');
 
-println(x, y, z, s, t, (s + t).len());
+    if (x != 0) {
+        for (y in 0..(2 * r + 1 - 2 * s - 2)) print(' ');
+        print('O');
+    }
+
+    print('\n');
+}
 ```
 **示例结果**
 ```
--1 -2 1.140000 Hello Xero! 10
+O     O
+ O   O
+  O O
+   O
+  O O
+ O   O
+O     O
 ```
 
-这段代码展示了 Xero 的少量特性，如变量声明与类型标注、算术运算、函数调用，以及字符串操作和方法调用。
+这段代码最终在解释器里执行并输出了以 ``r`` 为半径的字母 ``X``。
 
 ## 相关链接
 
