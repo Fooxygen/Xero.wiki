@@ -6,27 +6,29 @@ Ast 节点使用 C++ 类继承组织，基类按功能类别划分：
 
 ```
 AstNode
-├── Program              -- 根节点，继承自 BlockStmt
+├── Program              -- 根节点，继承自 BlockExpr
 ├── Expr                 -- 表达式基类
 │   ├── Const            -- 常量值基类
 │   │   ├── BoolConst    -- 布尔常量
 │   │   ├── CharConst    -- 字符常量
 │   │   ├── NumConst     -- 数字常量
 │   │   └── StringConst  -- 字符串常量
+│   ├── BlockExpr        -- 块表达式
 │   ├── IdExpr           -- 变量引用
+│   ├── DeclExpr         -- 变量声明
 │   ├── OperExpr         -- 运算表达式
 │   ├── RangeExpr        -- 范围表达式
+│   ├── ArrayExpr        -- 数组字面量
 │   ├── FnCallExpr       -- 函数调用
 │   ├── MethodCallExpr   -- 方法调用
-│   └── ArrayExpr        -- 数组字面量
+│   └── FnExpr           -- 函数表达式
 ├── Stmt                 -- 语句基类
 │   ├── ExprStmt         -- 表达式语句
-│   ├── BlockStmt        -- 块语句
-│   ├── DeclStmt         -- 变量声明
 │   ├── AssignStmt       -- 变量赋值
 │   ├── CondStmt         -- 条件语句
 │   ├── LoopSignalStmt   -- 循环控制信号
-│   └── ForStmt          -- 迭代语句
+│   ├── ForStmt          -- 迭代语句
+│   └── ReturnSignalStmt -- 返回信号
 └── Exprs                -- 逗号分隔的表达式列表
 ```
 
@@ -34,24 +36,26 @@ AstNode
 
 | 节点类型 | 字段 | 说明 | 示例 |
 | - | - | - | - |
-| Program | ``children`` | Ast 根节点，继承 BlockStmt | |
+| Program | ``children`` | Ast 根节点，继承 BlockExpr | |
 | BoolConst | ``value`` | 布尔字面量 | ``true`` |
 | CharConst | ``value`` | 字符字面量 | ``'a'`` |
 | NumConst | ``value`` | 数字字面量 | ``42`` ``3.14`` |
 | StringConst | ``value`` | 字符串字面量 | ``"hello"`` |
+| BlockExpr | ``children`` | 块表达式，作为函数体、条件和迭代主体 | |
 | IdExpr | ``value`` | 按名称引用变量 | ``x`` |
+| DeclExpr | ``id`` ``bindtype`` ``value`` | 带类型标注的变量声明 | ``x: i32 = 3`` |
 | OperExpr | ``opertype`` ``lexpr`` ``rexpr`` | 运算表达式 | ``x + y`` ``-x`` ``arr[0]`` |
 | RangeExpr | ``lexpr`` ``rexpr`` ``step`` ``isclosed`` | 范围表达式 | ``0..3.2..5`` |
-| FnCallExpr | ``callee`` ``arglist`` | 函数调用 | ``println(x)`` |
-| MethodCallExpr | ``target`` ``callee`` ``arglist`` | 方法调用 | ``str.len()`` |
-| ArrayExpr | ``exprs`` | 数组字面量 | ``[1, 2, 3]`` |
+| ArrayExpr | ``elements`` | 数组字面量 | ``[1, 2, 3]`` |
+| FnCallExpr | ``callee`` ``args`` | 函数调用 | ``println(x)`` |
+| MethodCallExpr | ``target`` ``callee`` ``args`` | 方法调用 | ``str.len()`` |
+| FnExpr | ``name`` ``ret_type`` ``params`` ``block`` | 函数表达式 | ``fn (x: i32) {}`` |
 | ExprStmt | ``expr`` | 以语句形式出现的表达式 | ``s.len();`` |
-| BlockStmt | ``children`` | 块语句 | |
-| DeclStmt | ``id`` ``value`` ``value_type`` | 带类型标注的变量声明 | ``x: i32 = 3`` |
 | AssignStmt | ``target`` ``value`` | 变量赋值 | ``x = 2`` ``x += 1`` |
 | CondStmt | ``cond`` ``block`` ``sub`` | 条件语句 | ``if (x > 0) {} else {}`` |
-| LoopSignalStmt | ``status`` | 循环控制信号 | ``break;`` ``continue;`` |
+| LoopSignalStmt | ``signal`` | 循环控制信号 | ``break;`` ``continue;`` |
 | ForStmt | ``iter`` ``data`` ``block`` | 迭代语句 | ``for (i in 0..5) {}`` |
+| ReturnSignalStmt | ``value`` | 返回信号（``return`` 语句） | ``return x;`` |
 | Exprs | ``args`` | 逗号分隔的表达式列表 | ``a, b, c`` |
 
 ## 类型兼容
@@ -80,20 +84,18 @@ else {
 
 ```
 Program
-    └── DeclStmt
-        └── [id] IdExpr
-                 └── [value] x
-        └── [value] NumConst
-                    └── [value] 2
-        └── [type] IdExpr
-                   └── [value] i32
-    └── DeclStmt
-        └── [id] IdExpr
-                 └── [value] y
-        └── [value] NumConst
-                    └── [value] 3.14
-        └── [type] IdExpr
-                   └── [value] f32
+    └── ExprStmt
+        └── [expr] DeclExpr
+                   └── [id] x
+                   └── [bindtype] i32
+                   └── [value] NumConst
+                               └── [value] 2
+    └── ExprStmt
+        └── [expr] DeclExpr
+                   └── [id] y
+                   └── [bindtype] f32
+                   └── [value] NumConst
+                               └── [value] 3.14
     └── CondStmt
         └── [cond] OperExpr
                    └── [type] Lt
@@ -101,7 +103,7 @@ Program
                                └── [value] x
                    └── [rexpr] IdExpr
                                └── [value] y
-        └── [block] BlockStmt
+        └── [block] BlockExpr
                     └── ExprStmt
                         └── [expr] FnCallExpr
                                    └── [callee] IdExpr
@@ -114,7 +116,7 @@ Program
                                                   └── [rexpr] IdExpr
                                                               └── [value] y
         └── [sub] CondStmt
-                  └── [block] BlockStmt
+                  └── [block] BlockExpr
                               └── ExprStmt
                                   └── [expr] FnCallExpr
                                              └── [callee] IdExpr

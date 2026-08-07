@@ -30,7 +30,8 @@ Undefined
 │   ├── DotDotEq (..=)
 │   ├── Comma    (,)
 │   ├── Quote    (")
-│   └── QuoteSingle (')
+│   ├── QuoteSingle (')
+│   └── Arrow    (->)
 ├── Semantic（字面量）
 │   ├── Id       (标识符)
 │   ├── Number   (数字字面量)
@@ -57,7 +58,11 @@ Undefined
 ├── AssignOper（赋值运算符）
 │   ├── Assign      (=)
 │   ├── PlusAssign  (+=)
-│   └── MinusAssign (-=)
+│   ├── MinusAssign (-=)
+│   ├── StarAssign  (*=)
+│   ├── SlashAssign (/=)
+│   ├── ModTAssign  (%=)
+│   └── ModFAssign  (%%=)
 └── Keyword（关键字）
     ├── True     (true)
     ├── False    (false)
@@ -67,5 +72,7 @@ Undefined
     ├── For      (for)
     ├── In       (in)
     ├── Break    (break)
-    └── Continue (continue)
+    ├── Continue (continue)
+    ├── Return   (return)
+    └── Fn       (fn)
 ```

@@ -19,7 +19,7 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 ## ``Lexer``
 
-| 代码 | 说明 |
+| 信息 | 说明 |
 | - | - |
 | ``"output tokens"`` | 开始输出 Token |
 | ``"output tokens"`` | 完成输出 Token |
@@ -31,7 +31,7 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 ## ``Parser``
 
-| 代码 | 说明 |
+| 信息 | 说明 |
 | - | - |
 | ``"output ast"`` | 开始输出 Ast |
 | ``"output ast"`` | 完成输出 Ast |
@@ -39,7 +39,7 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 ## ``Runtime``
 
-| 代码 | 示例 |
+| 信息 | 示例 |
 | - | - |
 | ``"program"`` | 程序开始执行 |
 | ``"program"`` | 程序完成执行 |
@@ -57,3 +57,10 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 | ``"failed to generate valid range iterator with '{}', '{}' and '{}'"`` | 范围表达式无法通过 ``i32`` 和 ``bool`` 生成有效含步长迭代器 |
 | ``"unsupported 'for' statement"`` | 不支持的 ``for`` 语句形式 |
 | ``"undefined object '{}'"`` | 未定义的对象 ``x`` |
+| ``"undefined function '{}'"`` | 未定义的函数 ``foo`` |
+| ``"missing return in function"`` | 声明了返回类型但函数缺少 ``return`` |
+| ``"cannot call '{}()' with mismatched argument count"`` | 实参数量与形参数量不匹配 |
+| ``"invalid expression at arguments[{}]"`` | 形参不是合法的 ``id: type`` 声明 |
+| ``"call empty function"`` | 调用空的函数对象 |
+| ``"'{}' outside of loop"`` | 在循环外使用 ``break`` |
+| ``"'{}' outside of function"`` | 在函数外使用 ``return`` |

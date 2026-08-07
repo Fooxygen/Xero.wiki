@@ -9,10 +9,6 @@ Xero 使用自底向上的 Shift-Reduce 分析引擎。核心操作只有两个�
 
 Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应用规约规则直到无法再匹配。
 
-### 花括号作用域
-
-遇到 ``{`` 时记录当前符号栈位置，遇到 ``}`` 时将该范围内所有符号归约为一个 ``BlockStmt`` 节点。
-
 ## 语法规则
 
 语法规则在 `rule.cpp` 中定义。每条规则包含：
@@ -26,11 +22,11 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `IdExpr : IdExpr = Expr ;` | DeclStmt | 变量声明（有初始值） |
-| `IdExpr : IdExpr ;` | DeclStmt | 变量声明（无初始值） |
-| `Expr = Expr ;` | AssignStmt | 变量赋值（支持下标） |
-| `Expr += Expr ;` | AssignStmt | 复合赋值（展开为 ``target = target + value``） |
-| `Expr -= Expr ;` | AssignStmt | 复合赋值（展开为 ``target = target - value``） |
+| `IdExpr : IdExpr` | DeclExpr | 变量声明（无初始值） |
+| `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
+| `Expr AssignOper Expr ;` | AssignStmt | 变量赋值与复合赋值 |
+
+复合赋值会展开为 ``target = target op value`` 形式的 ``AssignStmt``。
 
 #### 表达式列表
 
@@ -43,13 +39,19 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Id ( Expr )` | FnCallExpr | 函数调用（单参数） |
 | `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
-| `Expr . Id ( Expr )` | MethodCallExpr | 方法调用（单参数） |
 | `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
 | `( Expr )` | Expr | 括号表达式 |
 
 函数调用和方法调用作为独立语句时，会先归约为 ``ExprStmt`` 再参与执行。
+
+#### 函数
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `fn Id? ( Exprs? ) -> Id BlockExpr` | FnExpr | 函数表达式（声明返回类型） |
+| `fn Id? ( Exprs? ) BlockExpr` | FnExpr | 函数表达式（返回类型缺省为 ``none``） |
+| `return Expr? ;` | ReturnSignalStmt | 返回语句 |
 
 #### 运算符
 
@@ -60,7 +62,7 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `Expr [ Expr ]` | OperExpr | 二元容器选择（``Pick``） |
 | `Expr *\|/ Expr` | OperExpr | 二元运算乘除（``Star`` / ``Slash``） |
 | `Expr %\|%% Expr` | OperExpr | 二元运算取模（``ModT`` / ``ModF``） |
-| `Expr +\|- Expr` | OperExpr | 二元运算加减（``Plus`` / ``Minus``，带优先级检查） |
+| `Expr +\|- Expr` | OperExpr | 二元运算加减（``Plus`` / ``Minus``） |
 | `- Expr` | OperExpr | 一元运算取负（``Neg``） |
 | `! Expr` | OperExpr | 一元逻辑非（``Not``） |
 | `Expr RelationOper Expr` | OperExpr | 二元关系运算（``Gt`` / ``Lt`` / ``Ge`` / ``Le`` / ``Eq`` / ``Neq``） |
@@ -100,7 +102,7 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | `break ;` | LoopSignalStmt | 退出当前循环 |
 | `continue ;` | LoopSignalStmt | 跳过本次迭代 |
 
-``if`` 和 ``for`` 接受任意 ``Stmt``，当不是 ``BlockStmt`` 时会被包装为 ``BlockStmt``。
+``if`` 和 ``for`` 接受任意 ``Stmt`` 或 ``BlockExpr``，当不是 ``BlockExpr`` 时会被包装为 ``BlockExpr``。
 
 #### 语句
 
