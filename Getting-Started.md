@@ -33,13 +33,13 @@ println(x, y, x + y);
 
 ```
 Xero 2026.0.0 Nightly (...)
-[lexer] output tokens
+[lexer] 🔵 output tokens
 ...
-[parser] output ast
+[parser] 🔵 output ast
 ...
-[rt][start] program
+[rt] 🔵 program
 1 2 3
-[rt][finish] program
+[rt] 🟢 program
 ```
 
 ## 源代码执行流程
