@@ -17,30 +17,37 @@ Xero 使用 CMake 配合 MinGW-w64 作为编译工具链。
 
 ### 编译
 
+Debug 与 Release 使用不同的 CMake 配置：
+
+- **Debug**：输出到 `build-debug/`；
+- **Release**：输出到 `build-release/`；
+
 使用任务 ``CMake: Build`` 编译；
 
 使用任务 ``CMake: Clean Rebuild`` 清理并重编译；
 
 ### 启动
 
-使用任务 ``Run Xero`` 启动；
+Release 版本使用任务 ``Run Xero`` 启动；
 ```json
 {
     "label": "Run Xero",
     "type": "shell",
-    "command": "${workspaceFolder}/build/bin/xero.exe",
+    "command": "${workspaceFolder}/build-release/bin/xero.exe",
     "args": ["example/main.xe"]
 }
 ```
 
-调试时可使用 ``Debug Xero`` 任务，额外输出 Token 流与抽象语法树：
+需要输出 Token 流与抽象语法树时使用 ``Run Xero with options``：
 ```json
 {
-    "label": "Debug Xero",
+    "label": "Run Xero with options",
     "type": "shell",
-    "command": "${workspaceFolder}/build/bin/xero.exe",
+    "command": "${workspaceFolder}/build-release/bin/xero.exe",
     "args": ["example/main.xe", "--ast", "--tok"]
 }
 ```
 
-编译后的程序输出到 `build/bin/xero.exe`。
+Debug 版本对应 ``Debug Xero`` 与 ``Debug Xero with options`` 任务，可执行文件位于 `build-debug/bin/xero.exe`。
+
+编译后的程序输出到 `build-release/bin/xero.exe`（Release）或 `build-debug/bin/xero.exe`（Debug）。

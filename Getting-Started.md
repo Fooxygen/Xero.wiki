@@ -1,8 +1,8 @@
-本指南将带你完成 Xero 的构建并运行第一个程序。
+本指南将带你完成 Xero 的构建并运行第一个程序（以 Release 模式为例）。
 
 ## 构建项目
 
-按照 [Development](./Development) 中的步骤编译 Xero。构建完成后可执行文件位于 `build/bin/xero.exe`。
+按照 [Development](./Development) 中的步骤编译 Xero。构建完成后可执行文件位于 ``build-release/bin/xero.exe``。
 
 ## 编写第一个程序
 
@@ -20,7 +20,7 @@ println(x, y, x + y);
 运行 Xero 时以命令行参数传入源代码文件路径：
 
 ```
-./build/bin/xero.exe <path> [options]
+./build-release/bin/xero.exe <path> [options]
 ```
 
 默认只执行程序并输出 Runtime 结果。可通过选项输出调试信息：
