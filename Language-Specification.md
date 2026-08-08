@@ -154,6 +154,8 @@ for (i in 0..15) println(i);
 
 ### 循环控制
 
+#### for 语句
+
 在 ``for`` 循环体内可以使用 ``break`` 和 ``continue`` 控制循环流程：
 
 - ``break``：立即退出当前循环；
@@ -167,6 +169,21 @@ for (i in 0..10) {
 ```
 
 在循环外使用 ``break`` 或 ``continue`` 是非法的。
+
+#### while 语句
+
+使用 ``while`` 执行循环，条件为真时反复执行主体。条件必须为 ``bool``：
+
+```
+while (cond) { ... }
+while (cond) stmt
+```
+```
+i: i32 = 0;
+while (i < 5) {
+    println(i); i += 1;
+}                           # 0 1 2 3 4
+```
 
 ### 函数及函数表达式
 

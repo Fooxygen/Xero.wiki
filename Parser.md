@@ -99,6 +99,7 @@ Parser 逐个处理 ``Token``。每移入一个 ``Token`` 后，反复尝试应�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `for ( Id In Expr ) Stmt` | ForStmt | 迭代语句 |
+| `while ( Expr ) Stmt` | WhileStmt | 迭代语句 |
 | `break ;` | LoopSignalStmt | 退出当前循环 |
 | `continue ;` | LoopSignalStmt | 跳过本次迭代 |
 

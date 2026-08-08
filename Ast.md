@@ -27,8 +27,9 @@ AstNode
 │   ├── AssignStmt       -- 变量赋值
 │   ├── CondStmt         -- 条件语句
 │   ├── LoopSignalStmt   -- 循环控制信号
+│   ├── ReturnSignalStmt -- 返回信号
 │   ├── ForStmt          -- 迭代语句
-│   └── ReturnSignalStmt -- 返回信号
+│   └── WhileStmt        -- 迭代语句
 └── Exprs                -- 逗号分隔的表达式列表
 ```
 
@@ -54,8 +55,9 @@ AstNode
 | AssignStmt | ``target`` ``value`` | 变量赋值 | ``x = 2`` ``x += 1`` |
 | CondStmt | ``cond`` ``block`` ``sub`` | 条件语句 | ``if (x > 0) {} else {}`` |
 | LoopSignalStmt | ``signal`` | 循环控制信号 | ``break;`` ``continue;`` |
-| ForStmt | ``iter`` ``data`` ``block`` | 迭代语句 | ``for (i in 0..5) {}`` |
 | ReturnSignalStmt | ``value`` | 返回信号（``return`` 语句） | ``return x;`` |
+| ForStmt | ``iter`` ``data`` ``block`` | 迭代语句 | ``for (i in 0..5) {}`` |
+| WhileStmt | ``cond`` ``block`` | 迭代语句 | ``while (x < 5) {}`` |
 | Exprs | ``args`` | 逗号分隔的表达式列表 | ``a, b, c`` |
 
 ## 类型兼容

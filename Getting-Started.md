@@ -17,30 +17,16 @@ println(x, y, x + y);
 
 ## 运行
 
-启动 Xero 并输入 Xero 源代码文件的路径：
+运行 Xero 时以命令行参数传入源代码文件路径：
 
 ```
-./build/bin/xero.exe
+./build/bin/xero.exe <path> [options]
 ```
 
-程序会依次输出三部分内容：
+默认只执行程序并输出 Runtime 结果。可通过选项输出调试信息：
 
-- Lexer 生成的 ``Token`` 流；
-- Parser 生成的抽象语法树；
-- Runtime 执行的结果；
-
-### 预期输出
-
-```
-Xero 2026.0.0 Nightly (...)
-[lexer] 🔵 output tokens
-...
-[parser] 🔵 output ast
-...
-[rt] 🔵 program
-1 2 3
-[rt] 🟢 program
-```
+- ``-t`` / ``--tok``：输出 Lexer 生成的 ``Token`` 流；
+- ``-a`` / ``--ast``：输出 Parser 生成的抽象语法树；
 
 ## 源代码执行流程
 

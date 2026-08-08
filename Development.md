@@ -28,7 +28,18 @@ Xero 使用 CMake 配合 MinGW-w64 作为编译工具链。
 {
     "label": "Run Xero",
     "type": "shell",
-    "command": "./build/bin/xero.exe"
+    "command": "${workspaceFolder}/build/bin/xero.exe",
+    "args": ["example/main.xe"]
+}
+```
+
+调试时可使用 ``Debug Xero`` 任务，额外输出 Token 流与抽象语法树：
+```json
+{
+    "label": "Debug Xero",
+    "type": "shell",
+    "command": "${workspaceFolder}/build/bin/xero.exe",
+    "args": ["example/main.xe", "--ast", "--tok"]
 }
 ```
 

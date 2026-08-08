@@ -21,8 +21,8 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 | 分类 | 信息 | 说明 |
 | - | - | - |
-| 🔵 | ``"output tokens"`` | 开始输出 Token |
-| 🟢 | ``"output tokens"`` | 完成输出 Token |
+| 🔵 | ``"output tokens"`` | 开始输出 Token 流 |
+| 🟢 | ``"output tokens"`` | 完成输出 Token 流 |
 | 🚨 | ``"invalid token"`` | 无效的 Token |
 | 🚨 | ``"unclosed double quotes of string"`` | 字符串未闭合 |
 | 🚨 | ``"unclosed single quotes of char"`` | 字符字面量未闭合 |
@@ -41,8 +41,6 @@ Xero 的日志系统使用 `log.hpp` 中的 ``Log`` 类及其子类输出运行�
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
-| 🔵 | ``"program"`` | 程序开始执行 |
-| 🟢 | ``"program"`` | 程序完成执行 |
 | 🚨 | ``"division by zero"`` | 除零错误 |
 | 🚨 | ``"invalid float format '{}'"`` | 无效的浮点数格式 ``1.2.3`` |
 | 🚨 | ``"numeric overflow '{}'"`` | 数字溢出 ``9223372036854775808`` |
