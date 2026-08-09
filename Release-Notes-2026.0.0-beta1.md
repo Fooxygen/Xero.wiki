@@ -1,7 +1,7 @@
 ## 2026.0.0 Beta 1
 
 > [!NOTE]
-> 查看在 [Github 上的原文](https://github.com/Fooxygen/Xero/releases/tag/2026.0.0-beta1)
+> 查看在 [Github 上的原始文档](https://github.com/Fooxygen/Xero/releases/tag/2026.0.0-beta1)
 
 > [!WARNING] 
 > Beta 版本用于功能预览与反馈收集，可能包含未完成的功能与已知缺陷。本文档描述的语法与行为可能随后续 Beta 版本调整，请以最新版本的发行说明为准。

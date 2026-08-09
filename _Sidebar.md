@@ -2,7 +2,7 @@
   - [首页 Home](./Home)
   - [开发指南 Development](./Development)
   - [快速入门 Getting-Started](./Getting-Started)
-  - [版本发行日志 Release-Notes](./Release-Notes.md)
+  - [版本发行日志 Release-Notes](./Release-Notes)
 
 - 架构
   - [语言规范 Language-Specification](./Language-Specification)
