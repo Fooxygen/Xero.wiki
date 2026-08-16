@@ -8,7 +8,7 @@
 
 2026.0.0 Beta 1 是 Xero 的首个公开版本，也是 2026.0.0 的首个 Beta 版本，发布于 **2026 年 8 月 9 日**。此次发布首次公开了 Xero 的语言能力与工具链，包括静态类型系统、完整的运算符与表达式、范围与数组切片、条件与循环控制、函数与方法、内置函数，以及命令行调试输出与 VS Code 语法高亮。
 
-| 发行阶段 | 版本迭代 | 发行时间 | 归属版本 | 下载 |
+| 发行阶段 | 迭代序号 | 发行时间 | 归属版本 | 下载 |
 | - | - | - | - | - |
 | Beta | 1 | 2026 年 8 月 9 日 | 2026.0.0 | Windows x64 [(.zip)](https://github.com/Fooxygen/Xero/releases/download/2026.0.0-beta1/xero-windows-x64.zip) [(.tar.gz)](https://github.com/Fooxygen/Xero/releases/download/2026.0.0-beta1/xero-windows-x64.tar.gz) |
 

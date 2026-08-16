@@ -8,7 +8,7 @@
 
 2026.0.0 Beta 2 是 Xero 的第二个公开 Beta 版本，发布于 **2026 年 8 月 16 日**。此次发布对工具链内部架构进行了部分重构：类型系统被拆分为语义层与解释层，使语义分析与运行时解释相互独立；同时错误报告支持行列定位，显著改善了调试体验，并修复了若干已知问题。
 
-| 发行阶段 | 版本迭代 | 发行时间 | 归属版本 | 下载 |
+| 发行阶段 | 迭代序号 | 发行时间 | 归属版本 | 下载 |
 | - | - | - | - | - |
 | Beta | 2 | 2026 年 8 月 16 日 | 2026.0.0 | Windows x64 [(.zip)](https://github.com/Fooxygen/Xero/releases/download/2026.0.0-beta2/xero-windows-x64.zip) [(.tar.gz)](https://github.com/Fooxygen/Xero/releases/download/2026.0.0-beta2/xero-windows-x64.tar.gz) |
 
