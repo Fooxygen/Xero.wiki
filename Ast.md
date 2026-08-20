@@ -6,59 +6,70 @@ Ast 节点使用 C++ 类继承组织，基类按功能类别划分：
 
 ```
 AstNode
-├── Program              -- 根节点，继承自 BlockExpr
-├── Expr                 -- 表达式基类
-│   ├── Const            -- 常量值基类
-│   │   ├── BoolConst    -- 布尔常量
-│   │   ├── CharConst    -- 字符常量
-│   │   ├── NumConst     -- 数字常量
-│   │   └── StringConst  -- 字符串常量
-│   ├── BlockExpr        -- 块表达式
-│   ├── IdExpr           -- 变量引用
-│   ├── DeclExpr         -- 变量声明
-│   ├── OperExpr         -- 运算表达式
-│   ├── RangeExpr        -- 范围表达式
-│   ├── ArrayExpr        -- 数组字面量
-│   ├── FnCallExpr       -- 函数调用
-│   ├── MethodCallExpr   -- 方法调用
-│   └── FnExpr           -- 函数表达式
-├── Stmt                 -- 语句基类
-│   ├── ExprStmt         -- 表达式语句
-│   ├── AssignStmt       -- 变量赋值
-│   ├── CondStmt         -- 条件语句
-│   ├── LoopSignalStmt   -- 循环控制信号
-│   ├── ReturnSignalStmt -- 返回信号
-│   ├── ForStmt          -- 迭代语句
-│   └── WhileStmt        -- 迭代语句
-└── Exprs                -- 逗号分隔的表达式列表
+├── Program              (根节点)
+├── Expr                 (表达式基类)
+│   ├── Const            (常量值基类)
+│   │   ├── BoolConst    (布尔常量)
+│   │   ├── CharConst    (字符常量)
+│   │   ├── NumConst     (数字常量)
+│   │   └── StringConst  (字符串常量)
+│   ├── BlockExpr        (块表达式)
+│   ├── IdExpr           (变量引用)
+│   ├── TypeExpr         (类型表达式)
+│   ├── DeclExpr         (变量声明)
+│   ├── OperExpr         (运算表达式)
+│   ├── RangeExpr        (范围表达式)
+│   ├── ArrayExpr        (数组字面量)
+│   ├── FnCallExpr       (函数调用)
+│   ├── MethodCallExpr   (方法调用)
+│   └── FnExpr           (函数表达式)
+├── Stmt                 (语句基类)
+│   ├── ExprStmt         (表达式语句)
+│   ├── AssignStmt       (变量赋值)
+│   ├── CondStmt         (条件语句)
+│   ├── LoopSignalStmt   (循环控制信号)
+│   ├── ReturnSignalStmt (返回信号)
+│   ├── ForStmt          (迭代语句)
+│   └── WhileStmt        (迭代语句)
+└── Exprs                (逗号分隔的表达式列表)
 ```
 
 ## 节点说明
 
 | 节点类型 | 字段 | 说明 | 示例 |
 | - | - | - | - |
-| Program | ``children`` | Ast 根节点，继承 BlockExpr | |
-| BoolConst | ``value`` | 布尔字面量 | ``true`` |
-| CharConst | ``value`` | 字符字面量 | ``'a'`` |
-| NumConst | ``value`` | 数字字面量 | ``42`` ``3.14`` |
-| StringConst | ``value`` | 字符串字面量 | ``"hello"`` |
-| BlockExpr | ``children`` | 块表达式，作为函数体、条件和迭代主体 | |
-| IdExpr | ``value`` | 按名称引用变量 | ``x`` |
-| DeclExpr | ``id`` ``bindtype`` ``value`` | 带类型标注的变量声明 | ``x: i32 = 3`` |
-| OperExpr | ``opertype`` ``lexpr`` ``rexpr`` | 运算表达式 | ``x + y`` ``-x`` ``arr[0]`` |
-| RangeExpr | ``lexpr`` ``rexpr`` ``step`` ``isclosed`` | 范围表达式 | ``0..3.2..5`` |
-| ArrayExpr | ``elements`` | 数组字面量 | ``[1, 2, 3]`` |
-| FnCallExpr | ``callee`` ``args`` | 函数调用 | ``println(x)`` |
-| MethodCallExpr | ``target`` ``callee`` ``args`` | 方法调用 | ``str.len()`` |
-| FnExpr | ``name`` ``ret_type`` ``params`` ``block`` | 函数表达式 | ``fn (x: i32) {}`` |
-| ExprStmt | ``expr`` | 以语句形式出现的表达式 | ``s.len();`` |
-| AssignStmt | ``target`` ``value`` | 变量赋值 | ``x = 2`` ``x += 1`` |
-| CondStmt | ``cond`` ``block`` ``sub`` | 条件语句 | ``if (x > 0) {} else {}`` |
-| LoopSignalStmt | ``signal`` | 循环控制信号 | ``break;`` ``continue;`` |
-| ReturnSignalStmt | ``value`` | 返回信号（``return`` 语句） | ``return x;`` |
-| ForStmt | ``iter`` ``data`` ``block`` | 迭代语句 | ``for (i in 0..5) {}`` |
-| WhileStmt | ``cond`` ``block`` | 迭代语句 | ``while (x < 5) {}`` |
-| Exprs | ``args`` | 逗号分隔的表达式列表 | ``a, b, c`` |
+| Program | `children` | 根节点 | |
+| BoolConst | `value` | 布尔字面量 | `true` |
+| CharConst | `value` | 字符字面量 | `'a'` |
+| NumConst | `value` | 数字字面量 | `42` `3.14` |
+| StringConst | `value` | 字符串字面量 | `"hello"` |
+| BlockExpr | `children` | 块表达式，作为函数体、条件和迭代主体 | |
+| IdExpr | `value` | 按名称引用变量 | `x` |
+| TypeExpr | `base` `params` | 类型表达式 | `array[=i32=]` |
+| DeclExpr | `id` `bindtype` `value` | 带类型标注的变量声明 | `x: i32 = 3` |
+| OperExpr | `opertype` `lexpr` `rexpr` | 运算表达式 | `x + y` `-x` `arr[0]` |
+| RangeExpr | `lexpr` `rexpr` `step` `isclosed` | 范围表达式 | `0..3.2..5` |
+| ArrayExpr | `elements` | 数组字面量 | `[1, 2, 3]` |
+| FnCallExpr | `callee` `args` | 函数调用 | `println(x)` |
+| MethodCallExpr | `target` `callee` `args` | 方法调用 | `str.len()` |
+| FnExpr | `name` `ret_type` `params` `block` | 函数表达式 | `fn (x: i32) {}` |
+| ExprStmt | `expr` | 以语句形式出现的表达式 | `s.len();` |
+| AssignStmt | `target` `value` | 变量赋值 | `x = 2` `x += 1` |
+| CondStmt | `cond` `block` `sub` | 条件语句 | `if (x > 0) {} else {}` |
+| LoopSignalStmt | `signal` | 循环控制信号 | `break;` `continue;` |
+| ReturnSignalStmt | `value` | 返回信号（`return` 语句） | `return x;` |
+| ForStmt | `iter` `data` `block` | 迭代语句 | `for (i in 0..5) {}` |
+| WhileStmt | `cond` `block` | 迭代语句 | `while (x < 5) {}` |
+| Exprs | `args` | 逗号分隔的表达式列表 | `a, b, c` |
+
+## 语义信息
+
+每个 `Ast` 节点携带由 Sema 语义分析填充的信息：
+
+- `resolved_type_`：表达式解析出的最终类型；
+- `loc_`：节点在源代码中的行列位置；
+
+`resolved_type_` 由 Sema 在遍历时填充，Runtime 执行时直接复用。
 
 ## 类型兼容
 
@@ -89,13 +100,15 @@ Program
     └── ExprStmt
         └── [expr] DeclExpr
                    └── [id] x
-                   └── [bindtype] i32
+                   └── [bind_type] TypeExpr
+                                   └── [base] i32
                    └── [value] NumConst
                                └── [value] 2
     └── ExprStmt
         └── [expr] DeclExpr
                    └── [id] y
-                   └── [bindtype] f32
+                   └── [bind_type] TypeExpr
+                                   └── [base] f32
                    └── [value] NumConst
                                └── [value] 3.14
     └── CondStmt

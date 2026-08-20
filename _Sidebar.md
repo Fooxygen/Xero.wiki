@@ -9,6 +9,7 @@
   - [词法分析 Lexer](./Lexer)
   - [语法分析 Parser](./Parser)
   - [抽象语法树 Ast](./Ast)
+  - [语义分析 Sema](./Sema)
   - [运行时 Runtime](./Runtime)
   - 类型
     - [类型 Type](./Type)
