@@ -13,4 +13,4 @@
 | 2026.0.0 Beta 2 | [2026.0.0-beta2](./Release-Notes-2026.0.0-beta2) | 2026-08-16 |
 | 2026.0.0 Beta 1 | [2026.0.0-beta1](./Release-Notes-2026.0.0-beta1) | 2026-08-09 |
 
-## Nightly
+## Snapshot
