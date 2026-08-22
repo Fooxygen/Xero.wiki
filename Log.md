@@ -31,6 +31,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"unclosed double quotes of string"` | 字符串字面量未闭合 |
 | 🚨 | `"unclosed single quotes of char"` | 字符字面量未闭合 |
 | 🚨 | `"unknown escape '{}'"` | 未知的转义序列 |
+| 🚨 | `"char literal must contain exactly one character"` | 字符字面量只能包含 1 个字符 |
 | 🚧 | `"undefined print name for TokenType"` | 有 TokenType 未定义打印名称 |
 
 ## `Parser`
