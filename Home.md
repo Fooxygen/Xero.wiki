@@ -22,6 +22,11 @@ Xero 的版本号遵循语义化版本规范，并附加通道标识。
 
 **示例程序**
 ```
+fn abs(x: i32) -> i32 {
+    if (x < 0) return -x;
+    return x;
+}
+
 r: i32 = 3;
 
 for (x in -r..=r) {
