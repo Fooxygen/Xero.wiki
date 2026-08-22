@@ -53,9 +53,9 @@ a: bool = "abc" == "abc";       # true
 b: bool = "abc" != "xyz";       # true
 ```
 
-## 访问
+## 选择
 
-与 ``array`` 一致，使用 ``[]`` 访问元素。因为元素类型固定为 ``char``，单个下标返回 ``char``：
+与 ``array`` 一致，使用 ``[]`` 选择元素。因为元素类型固定为 ``char``，单个下标返回 ``char``：
 
 ```
 s: string = "Hello";

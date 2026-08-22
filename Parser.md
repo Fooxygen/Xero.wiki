@@ -133,7 +133,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Expr [ Expr ]` | OperExpr | 二元容器选择（``Pick``） |
+| `Expr [ Expr ]` | OperExpr | 二元选择运算（``Pick``） |
 | `Expr <*, /> Expr` | OperExpr | 二元运算乘除（``Star`` / ``Slash``） |
 | `Expr <%, %%> Expr` | OperExpr | 二元运算取模（``ModT`` / ``ModF``） |
 | `Expr <+, -> Expr` | OperExpr | 二元运算加减（``Plus`` / ``Minus``） |
@@ -153,10 +153,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Expr .. Expr` | RangeExpr | `[)` 左闭右开区间表达式 |
-| `Expr ..= Expr` | RangeExpr | `[]` 双闭区间表达式 |
-| `Expr .. Expr .. Expr` | RangeExpr | `[)` 左闭右开含步长区间表达式 |
-| `Expr .. Expr ..= Expr` | RangeExpr | `[]` 双闭含步长区间表达式 |
+| `Expr .. Expr` | RangeExpr | `[)` 左闭右开范围表达式 |
+| `Expr ..= Expr` | RangeExpr | `[]` 双闭范围表达式 |
+| `Expr .. Expr .. Expr` | RangeExpr | `[)` 左闭右开含步长范围表达式 |
+| `Expr .. Expr ..= Expr` | RangeExpr | `[]` 双闭含步长范围表达式 |
 
 #### 逻辑语句
 

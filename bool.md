@@ -14,31 +14,31 @@ c: bool = false;
 ``bool`` 支持关系运算和逻辑运算：
 
 ```
-x: bool = true == false;        # false
-y: bool = true != false;        # true
-z: bool = !true;                # false
+x: bool = true == false;            # false
+y: bool = true != false;            # true
+z: bool = !true;                    # false
 ```
 
 ### 关系
 
 ```
-a: bool = true > false;         # true
-b: bool = true < false;         # false
-c: bool = false <= false;       # true
+a: bool = true > false;             # true
+b: bool = true < false;             # false
+c: bool = false <= false;           # true
 ```
 
 ### 逻辑
 
 ```
-a: bool = true && false;        # false
-b: bool = true || false;        # true
-c: bool = !(true && false);     # true
+a: bool = true && false;            # false
+b: bool = true || false;            # true
+c: bool = !(true && false);         # true
 ```
 
-支持短路求值。当左侧结果已能决定整个表达式的值时，右侧不再求值。
+支持短路求值：
 
 ```
-x: bool = false && (10 / 0 == 0);   # 右侧不会执行，避免除零错误
+x: bool = false && (10 / 0 == 0);   # 右侧表达式不会执行，避免除零错误
 ```
 
 ### 优先级
@@ -46,7 +46,7 @@ x: bool = false && (10 / 0 == 0);   # 右侧不会执行，避免除零错误
 逻辑运算符的优先级低于关系运算符：
 
 ```
-x: bool = 1 < 2 && 3 > 2;       # true && true = true
+x: bool = 1 < 2 && 3 > 2;           # true && true = true
 ```
 
 ## 条件判断
@@ -61,7 +61,3 @@ else {
     println("b is false");
 }
 ```
-
-## 方法
-
-``bool`` 没有内建方法。

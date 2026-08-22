@@ -34,6 +34,7 @@ Sema 在编译期回答"这个名字是什么、这个表达式是什么类型"�
 | `DeclExpr` | 绑定类型 |
 | `OperExpr` | 算术为公共类型，关系与逻辑为 `bool` |
 | `ArrayExpr` | `array[=T=]`（由元素类型推断） |
+| `RangeExpr` | `range[=T=]`（由左右边界类型推断迭代器类型） |
 | `FnCallExpr` | 函数返回类型 |
 | `FnExpr` | `function` |
 | `NumConst` | `i32` / `i64` / `f32` / `f64`（字面量推断） |
@@ -43,6 +44,7 @@ Sema 在编译期回答"这个名字是什么、这个表达式是什么类型"�
 
 - `CondStmt` / `WhileStmt`：条件必须为 `bool`；
 - `FnCallExpr`：实参数量与类型需匹配函数签名（定长段 + 变参段）；
+- `RangeExpr`：左右边界类型需兼容，步长类型需与边界类型兼容；
 - 同一作用域内重复声明同名变量或函数会报错；
 - ...
 

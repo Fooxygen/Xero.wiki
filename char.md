@@ -47,7 +47,3 @@ s: string = c;                  # "A"
 s: string = "Xero";
 c: char = s[0];                 # 'X'
 ```
-
-## 方法
-
-``char`` 没有内建方法。
