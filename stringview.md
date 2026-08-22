@@ -2,7 +2,7 @@
 
 ## 产生
 
-``stringview`` 由字符串的选择表达式产生，不能从字面量直接创建：
+``stringview`` 由字符串的选择运算符产生，不能从字面量直接创建：
 
 ```
 s: string = "Hello Xero";

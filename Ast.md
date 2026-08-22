@@ -48,7 +48,7 @@ AstNode
 | TypeExpr | `base` `params` | 类型表达式 | `array[=i32=]` |
 | DeclExpr | `id` `bindtype` `value` | 带类型标注的变量声明 | `x: i32 = 3` |
 | OperExpr | `opertype` `lexpr` `rexpr` | 运算表达式 | `x + y` `-x` `arr[0]` |
-| RangeExpr | `lexpr` `rexpr` `step` `isclosed` | 范围表达式 | `0..3.2..5` |
+| RangeExpr | `lexpr` `rexpr` `step` `isclosed` `iter_type` | 范围表达式 | `0..3.2..5` |
 | ArrayExpr | `elements` | 数组字面量 | `[1, 2, 3]` |
 | FnCallExpr | `callee` `args` | 函数调用 | `println(x)` |
 | MethodCallExpr | `target` `callee` `args` | 方法调用 | `str.len()` |

@@ -37,23 +37,25 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
+| 🔵 | `"output ast"` | 开始输出 Ast |
+| 🟢 | `"output ast"` | 完成输出 Ast |
 | 🚨 | `"invalid rule pattern index"` | 无效的规则模式索引 |
 | 🚨 | `"reduce failed with '{}' symbols unprocessed"` | 规约失败，存在 5 个未能规约的符号 |
 | 🚨 | `"unclosed brace"` | 花括号未闭合 |
-
 
 ## `Sema`
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
 | 🚨 | `"empty declared name"` | 空的声明名称 |
-| 🚨 | `"duplicate definition of '{}' in this scope"` | 在当前作用域内重复定义符号 `x` |
+| 🚨 | `"duplicate definition of '{}' in same scope"` | 在当前作用域内重复定义符号 `x` |
 | 🚨 | `"undefined symbol '{}'"` | 未定义符号 `symbol` |
 | 🚨 | `"undefined type '{}'"` | 未定义类型 `name` |
 | 🚨 | `"undefined identifier '{}'"` | 未定义标识符 `name` |
 | 🚨 | `"undefined function '{}'"` | 未定义函数 `get` |
 | 🚨 | `"undefined method '{}' on type '{}'"` | 未定义于类型 `string` 上的方法 `minus` |
 | 🚨 | `"existing type '{}'"` | 已定义类型 `i32` |
+| 🚨 | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `char` |
 | 🚨 | `"type '{}' expects {} type parameter(s), got {}"` | 类型 `array` 期望 `1` 个参数，取得 `2` 个参数 |
 | 🚨 | `"function '{}' expects {} type parameter(s), got {}"` | 函数 `add` 期望 `(i32, i32)`，取得 `(f64, string)` |
 | 🚨 | `"'{}' must be '{}', not '{}'"` | 选择运算符参数必须为 `range`，而不是 `bool` |
@@ -62,7 +64,6 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"invalid base type '{}'"` | 无效的基础类型 `array[=i32=]` |
 | 🚨 | `"numeric overflow '{}'"` | 数字 `3.9999999999999999999999999999999999` 溢出 |
 
-
 ## `Runtime`
 
 | 分类 | 信息 | 示例 |
@@ -70,7 +71,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"division by zero"` | 除零错误 |
 | 🚨 | `"array index out of bounds"` | 数组越界 |
 | 🚨 | `"empty declared name"` | 空的声明名称 |
-| 🚨 | `"duplicate definition of '{}' in this scope"` | 在当前作用域内重复定义符号 `x` |
+| 🚨 | `"duplicate definition of '{}' in same scope"` | 在当前作用域内重复定义符号 `x` |
 | 🚨 | `"undefined obj '{}'"` | 未定义对象 `a` |
 | 🚨 | `"undefined function '{}'"` | 未定义函数 `call` |
 | 🚨 | `"undefined method '{}' on type '{}'"` | 未定义于类型 `string` 上的方法 `minus` |
@@ -81,7 +82,6 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"unsupported operator '{}' between '{}' and '{}'"` | 不支持运算符 `add` 应用于 `i32` 和 `string` 之间 |
 | 🚨 | `"'{}' must be '{}', not '{}'"` | 选择运算符参数必须为 `range`，而不是 `bool` |
 | 🚨 | `"assignment with step in '[]' not allowed"` | 选择运算符中不允许使用步长 |
-| 🚨 | `"failed to generate valid range iterator with '{}', '{}' and '{}'"` | 无法生成有效含步长迭代器 |
 | 🚨 | `"missing return in function"` | 函数声明了返回类型但缺少 `return` |
 | 🚨 | `"'break' outside of loop"` | 在循环外使用 `break` |
 | 🚨 | `"'continue' outside of loop"` | 在循环外使用 `continue` |
