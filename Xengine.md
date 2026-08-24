@@ -1,6 +1,6 @@
 # 解释器
 
-解释器（Xengine）即 `rt::Xengine`，是 Xero 工具链的后端之一，位于**运行时（Runtime）**模块中。它直接遍历经过语义分析（Sema）处理后的 `Ast` 并执行，用于快速预览语言功能。
+解释器（Xengine）负责直接遍历 `Ast` 并执行，用于快速预览语言功能。
 
 ## Xengine
 
@@ -19,7 +19,7 @@ Xengine 是解释器的核心实现类。它持有执行环境，并为每种 `A
 
 ### 类型实现
 
-类型定义由 Sema 提供，运算实现由 `rt::TypeImpl` 承载。`TypeImplTable::Set` 将实现绑定到对应类型，运算时通过 `type->impl()` 调用。
+类型定义由 Sema 提供，运算实现由 `xengine::TypeImpl` 承载。`TypeImplTable::Set` 将实现绑定到对应类型，运算时通过 `type->impl()` 调用。
 
 ### Function
 
