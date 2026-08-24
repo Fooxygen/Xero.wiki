@@ -19,7 +19,9 @@ y: bool = true != false;            # true
 z: bool = !true;                    # false
 ```
 
-### 关系运算符
+### 关系
+
+使用关系运算符 `==` `!=` `<` `>` `<=` `>=`，比较两个布尔值，结果仍为 `bool`。
 
 ```
 a: bool = true > false;             # true
@@ -27,7 +29,9 @@ b: bool = true < false;             # false
 c: bool = false <= false;           # true
 ```
 
-### 逻辑运算符
+### 逻辑
+
+使用逻辑运算符 `&&` `||` `!`，进行逻辑运算。
 
 ```
 a: bool = true && false;            # false
