@@ -24,7 +24,7 @@ Xero 使用符号表与方法表管理可调用对象：
 
 ## Function 类型
 
-``function`` 是 Xero 的可调用类型，其值由函数表达式 ``FnExpr`` 构造：
+`function` 是 Xero 的可调用类型，其值由函数表达式 `FnExpr` 构造：
 
 ```
 say: function = fn (str: string) {
@@ -45,7 +45,7 @@ println(plus(1, 2));
 
 打印函数对象时，输出其签名 `name(params) -> ret_type`；空函数对象输出 `<empty function>`；内置函数输出 `<native function>`。
 
-## 内建函数
+## 内置函数
 
 内置函数在 Sema 阶段注册到全局作用域：
 
@@ -68,11 +68,11 @@ println(plus(1, 2));
 1. **Sema 编译期**：按名称查符号表，得到函数签名，检查实参与签名匹配，确定返回类型；
 2. **Xengine 解释器**：求值实参；按函数实现类型执行——Native 调用 C++ 指针，Lang 声明形参并执行函数体；
 
-函数体中的 ``return`` 抛出 ``ReturnSignal`` 信号，由调用处捕获并作为返回值。
+函数体中的 `return` 抛出 `ReturnSignal` 信号，由调用处捕获并作为返回值。
 
-方法调用的流程：先求 ``target`` 并确定其类型，然后在 ``MethodTable`` 中查找。
+方法调用的流程：先求 `target` 并确定其类型，然后在 `MethodTable` 中查找。
 
 > [!NOTE]
-> 在 2026.0.0 Release 及之前的版本中，存储在 ``function`` 类型变量中的函数，调用时不会在编译期对实参与签名进行静态检查，返回类型将由解释器在运行时确定。
+> 在 2026.0.0 Release 及之前的版本中，存储在 `function` 类型变量中的函数，调用时不会在编译期对实参与签名进行静态检查，返回类型将由解释器在运行时确定。
 > 
 > 该功能计划仍然可能有所变化。

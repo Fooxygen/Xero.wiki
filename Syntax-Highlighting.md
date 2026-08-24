@@ -12,7 +12,7 @@ editors/xero-vscode-ext/
 
 ## 安装
 
-复制 ``editors/xero-vscode-ext/`` 到 VS Code 的扩展目录。
+复制 `editors/xero-vscode-ext/` 到 VS Code 的扩展目录。
 
 扩展目录通常位于：
 
@@ -20,4 +20,4 @@ editors/xero-vscode-ext/
 C:\Program Files\Microsoft VS Code\<版本号>\resources\app\extensions
 ```
 
-你可能需要将主文件夹从 ``xero-vscode-ext`` 更名为 ``xero``。
+你可能需要将主文件夹从 `xero-vscode-ext` 更名为 `xero`。

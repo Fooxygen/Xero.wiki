@@ -117,7 +117,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
 | `( Expr )` | Expr | 括号表达式 |
 
-函数调用和方法调用作为独立语句时，会先归约为 ``ExprStmt`` 再参与执行。
+函数调用和方法调用作为独立语句时，会先归约为 `ExprStmt` 再参与执行。
 
 #### 函数
 
@@ -129,25 +129,25 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 #### 运算符
 
-运算符统一归约为 ``OperExpr`` 节点，通过 ``OperType`` 区分具体运算：
+运算符统一归约为 `OperExpr` 节点，通过 `OperType` 区分具体运算：
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Expr [ Expr ]` | OperExpr | 二元选择运算（``Pick``） |
-| `Expr <*, /> Expr` | OperExpr | 二元运算乘除（``Star`` / ``Slash``） |
-| `Expr <%, %%> Expr` | OperExpr | 二元运算取模（``ModT`` / ``ModF``） |
-| `Expr <+, -> Expr` | OperExpr | 二元运算加减（``Plus`` / ``Minus``） |
-| `- Expr` | OperExpr | 一元运算取负（``Neg``） |
-| `! Expr` | OperExpr | 一元逻辑非（``Not``） |
-| `Expr <RelationOper> Expr` | OperExpr | 二元关系运算（``Gt`` / ``Lt`` / ``Ge`` / ``Le`` / ``Eq`` / ``Neq``） |
-| `Expr <LogicalOper> Expr` | OperExpr | 二元逻辑运算（``And`` / ``Or``） |
+| `Expr [ Expr ]` | OperExpr | 二元选择运算（`Pick`） |
+| `Expr <*, /> Expr` | OperExpr | 二元运算乘除（`Star` / `Slash`） |
+| `Expr <%, %%> Expr` | OperExpr | 二元运算取模（`ModT` / `ModF`） |
+| `Expr <+, -> Expr` | OperExpr | 二元运算加减（`Plus` / `Minus`） |
+| `- Expr` | OperExpr | 一元运算取负（`Neg`） |
+| `! Expr` | OperExpr | 一元逻辑非（`Not`） |
+| `Expr <RelationOper> Expr` | OperExpr | 二元关系运算（`Gt` / `Lt` / `Ge` / `Le` / `Eq` / `Neq`） |
+| `Expr <LogicalOper> Expr` | OperExpr | 二元逻辑运算（`And` / `Or`） |
 
 #### 数组
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| ``[ Expr ]`` | ArrayExpr | 数组字面量（单元素） |
-| ``[ Exprs? ]`` | ArrayExpr | 数组字面量（零或无限多元素） |
+| `[ Expr ]` | ArrayExpr | 数组字面量（单元素） |
+| `[ Exprs? ]` | ArrayExpr | 数组字面量（零或无限多元素） |
 
 #### 范围
 
@@ -177,7 +177,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `break ;` | LoopSignalStmt | 退出当前循环 |
 | `continue ;` | LoopSignalStmt | 跳过本次迭代 |
 
-``if`` 和 ``for`` 接受任意 ``Stmt`` 或 ``BlockExpr``，当不是 ``BlockExpr`` 时会被包装为 ``BlockExpr``。
+`if` 和 `for` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
 
 #### 语句
 
