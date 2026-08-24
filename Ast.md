@@ -69,7 +69,7 @@ AstNode
 - `resolved_type_`：表达式解析出的最终类型；
 - `loc_`：节点在源代码中的行列位置；
 
-`resolved_type_` 由 Sema 在遍历时填充，Runtime 执行时直接复用。
+`resolved_type_` 由 Sema 在遍历时填充，解释器执行时直接复用。
 
 ## 类型兼容
 
