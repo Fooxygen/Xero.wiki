@@ -65,6 +65,16 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"invalid base type '{}'"` | 无效的基础类型 `array[=i32=]` |
 | 🚨 | `"numeric overflow '{}'"` | 数字 `3.9999999999999999999999999999999999` 溢出 |
 
+## `Xcompiler`
+
+| 分类 | 信息 | 示例 |
+| - | - | - |
+| 🚨 | `"failed to open file '{}'"` | 打开文件失败 `build/main/obj/main.o` |
+| 🚨 | `"failed to lookup target: {}"` | 查找目标平台失败 |
+| 🚨 | `"failed to generate object code"` | 目标代码生成失败 |
+| 🚨 | `"failed to find g++"` | 找不到 `g++` 链接器 |
+| 🚨 | `"failed to link object file"` | 链接目标文件失败 |
+
 ## `Xengine`
 
 | 分类 | 信息 | 示例 |

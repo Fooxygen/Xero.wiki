@@ -25,17 +25,7 @@ println(x, y, x + y);
 
 默认使用 Xengine 解释器执行程序。可通过选项选择执行方式或输出调试信息：
 
-- `-t` / `--tok`：输出 Lexer 生成的 `Token` 流；
-- `-a` / `--ast`：输出 Parser 生成的抽象语法树；
-- `--comp` / `-cp`：使用编译器生成 LLVM IR；
-- `--xeng` / `-xe`：使用解释器执行（默认）；
-
-## 源代码执行流程
-
-- **Lexer 词法分析**：读取源代码文件，生成 `Token` 流；
-- **Parser 语法分析**：消费 `Token` 流，构建 `Ast`；
-- **Sema 语义分析**：遍历 `Ast`，进行编译期检查；
-- **Compiler 编译器**：与 LLVM 配合生成 LLVM IR，中间文件，链接生成可执行文件；
-- **Xengine 解释器**：递归遍历 `Ast` 并执行；
-
-每个阶段都可以通过调试输出独立观察。
+- `-t` / `--tok`：输出 Lexer 词法解析生成的 `Token` 流；
+- `-a` / `--ast`：输出 Parser 语法解析生成的抽象语法树；
+- `--comp` / `-cp`：使用 Xcompiler 编译器生成 LLVM IR、优化、目标代码并链接为可执行文件；
+- `--xeng` / `-xe`：使用 Xengine 解释器执行（默认）；
