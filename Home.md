@@ -1,3 +1,5 @@
+<img src="images/brand_xero.png" style="margin=0">
+
 # 欢迎来到 Xero
 
 Xero 是一门正在孵化中的静态类型编程语言。工具链包含词法分析、语法分析、语义分析，并提供**编译器**与**解释器**两种执行后端。

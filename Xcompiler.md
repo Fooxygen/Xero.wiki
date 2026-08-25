@@ -1,3 +1,5 @@
+<img src="images/brand_xcompiler.png" style="margin=0">
+
 # 编译器
 
 编译器（Xcompiler）负责将经过 Sema 解析的 `Ast` 编译为可执行程序。它基于 LLVM 构建，承担 IR 生成、IR 优化、目标代码生成与链接四个阶段。
