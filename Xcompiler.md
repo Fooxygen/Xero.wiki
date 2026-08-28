@@ -31,7 +31,7 @@
 
 ## 变量表 `VarTable`
 
-Xcompiler 侧同样有 `VarTable`，但结构不同于 Sema 侧。它以作用域栈组织，记录**变量名 → LLVM 内存槽位（`llvm::Value*`）**的映射：
+Xcompiler 侧同样有 `VarTable`，但结构不同于 Sema 侧。它以作用域栈组织，记录**变量名 -> LLVM 内存槽位（`llvm::Value*`）**的映射：
 
 - `ScopePush()` / `ScopePop()`：进入 / 退出作用域；
 - `Declare(name, value)`：声明变量到当前作用域；
@@ -46,7 +46,7 @@ Xcompiler 侧同样有 `VarTable`，但结构不同于 Sema 侧。它以作用�
 | `FnImpl` | 函数实现的抽象基类 |
 | `NativeFnImpl` | 实现为回调 `std::function`，用于生成 LLVM 指令（内置函数、类型方法） |
 | `LangFnImpl` | 实现为 `llvm::Function*`，通过 LLVM `call` 指令调用（自定义函数） |
-| `FnImplTable` | 全局函数实现表，`FnSign` → `FnImpl` |
+| `FnImplTable` | 全局函数实现表，`FnSign` -> `FnImpl` |
 
 `FnCallExpr` 生成 IR 时，通过 `callee_fnsign_` 查 `FnImplTable`：`NativeFnImpl` 执行其回调；`LangFnImpl` 生成 `CreateCall`。
 
@@ -54,7 +54,7 @@ Xcompiler 侧同样有 `VarTable`，但结构不同于 Sema 侧。它以作用�
 
 类型定义由 Sema 层提供，运算实现由 Xcompiler 层 `TypeImpl` 承载。`TypeImplTable` 维护 `sema::Type` ↔ `TypeImpl` 的双向映射。
 
-`TypeImpl` 持有 `methods_`：`FnSign` → `FnImpl`，即把类型的方法签名链接到唯一实现：
+`TypeImpl` 持有 `methods_`：`FnSign` -> `FnImpl`，即把类型的方法签名链接到唯一实现：
 
 - `MethodAdd(name, impl, sign)`：按名称与签名从 Sema 方法表解析签名并登记实现；
 - `MethodGet(sign)`：取方法实现，未注册报错；

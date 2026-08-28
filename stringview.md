@@ -1,4 +1,4 @@
-`stringview` 是 Xero 的字符串视图类型，用于表达对字符串某个范围的引用。它不持有数据，而是指向原字符串的一段，属于引用类型。
+`stringview` 是 Xero 的字符串视图类型，用于表达对字符串某个范围的引用，即指向原字符串的一段。
 
 ## 产生
 
@@ -54,6 +54,9 @@ v: stringview = s[1..3];
 println(v.len());               # 3
 t: string = v.to_string();
 ```
+
+> [!NOTE]
+> 这些方法由已废除的 Xengine 实现，将在 Xcompiler 逐步补全。
 
 ## 类型转换
 

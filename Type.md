@@ -89,13 +89,7 @@ Xero 的类型系统采用注册式设计，并分为**语义层**与**编译生
 
 ## 类型转换
 
-隐式转换以标有 `FnModifier.hasCast_` 的 `cast` 方法形式注册，`TypeTable::CastRecompute()` 将之计算为转换边（`casts_` 集合）。
-
-| 源类型 | 目标类型 |
-| - | - |
-| `i32` | `i64` `f32` `f64` |
-| `i64` | `f32` `f64` |
-| `f32` | `f64` |
+隐式转换以标有 `FnModifier.hasCast_` 的 `cast` 方法形式注册。`TypeTable::CastRecompute()` 遍历各类型方法表，把这些转换方法计算为转换边，写入类型的 `casts_` 集合与 `casts_fnsign_`（目标类型 -> 转换方法签名）。具体可转换路径由各类型专篇（如 [Numbers](./Numbers)）描述。
 
 ## 公共类型
 

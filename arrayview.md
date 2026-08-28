@@ -1,4 +1,4 @@
-`arrayview` 是 Xero 的数组视图类型，用于表达对数组某个范围的引用。它不持有数据，而是指向原数组的一段。
+`arrayview` 是 Xero 的数组视图类型，用于表达对数组某个范围的引用，即指向原数组的一段。
 
 ## 产生
 
@@ -58,6 +58,9 @@ v: arrayview = a[1..3];
 println(v.len());               # 2
 t: array[=i32=] = v.to_array();
 ```
+
+> [!NOTE]
+> 这些方法由已废除的 Xengine 实现，将在 Xcompiler 逐步补全。
 
 ## 类型转换
 
