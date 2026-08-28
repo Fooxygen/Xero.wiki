@@ -48,21 +48,22 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
-| 🚨 | `"empty declared name"` | 空的声明名称 |
-| 🚨 | `"duplicate definition of '{}' in same scope"` | 在当前作用域内重复定义符号 `x` |
+| 🚨 | `"empty variable declared name"` | 变量声明名称为空 |
+| 🚨 | `"redefinition of '{}' in same scope"` | 在当前作用域内重复定义变量 `x` |
 | 🚨 | `"undefined symbol '{}'"` | 未定义符号 `symbol` |
-| 🚨 | `"undefined type '{}'"` | 未定义类型 `name` |
 | 🚨 | `"undefined identifier '{}'"` | 未定义标识符 `name` |
 | 🚨 | `"undefined function '{}'"` | 未定义函数 `get` |
-| 🚨 | `"undefined method '{}' on type '{}'"` | 未定义于类型 `string` 上的方法 `minus` |
+| 🚨 | `"undefined overload {} for function '{}'"` | 函数 `add` 未定义签名 `(i32, i32)` 的重载 |
 | 🚨 | `"existing type '{}'"` | 已定义类型 `i32` |
-| 🚨 | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `char` |
-| 🚨 | `"type '{}' expects {} type parameter(s), got {}"` | 类型 `array` 期望 `1` 个参数，取得 `2` 个参数 |
-| 🚨 | `"function '{}' expects {} type parameter(s), got {}"` | 函数 `add` 期望 `(i32, i32)`，取得 `(f64, string)` |
-| 🚨 | `"'{}' must be '{}', not '{}'"` | 选择运算符参数必须为 `range`，而不是 `bool` |
-| 🚨 | `"invalid type parameter '{}'"` | 无效的类型参数 `Exprs` |
-| 🚨 | `"invalid float format '{}'"` | 无效的浮点数格式 `3.14.15926` |
+| 🚨 | `"undefined type '{}'"` | 未定义类型 `name` |
 | 🚨 | `"invalid base type '{}'"` | 无效的基础类型 `array[=i32=]` |
+| 🚨 | `"type '{}' expects {} type parameter(s), got {}"` | 类型 `array` 期望 `1` 个参数，取得 `2` 个参数 |
+| 🚨 | `"invalid type parameter '{}'"` | 无效的类型参数 `Exprs` |
+| 🚨 | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `char` |
+| 🚨 | `"'left bound type of range' must be compatible with 'right bound type of range'"` | 范围的左右边界类型不兼容 |
+| 🚨 | `"'step type of range' must be compatible with 'boundary type of range'"` | 范围的步长类型与边界类型不兼容 |
+| 🚨 | `"'condition' must be 'bool', not '{}'"` | 条件必须是 `bool`，而不是 `i32` |
+| 🚨 | `"invalid float format '{}'"` | 无效的浮点数格式 `3.14.15926` |
 | 🚨 | `"numeric overflow '{}'"` | 数字 `3.9999999999999999999999999999999999` 溢出 |
 
 ## `Xcompiler`
@@ -74,27 +75,14 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"failed to generate object code"` | 目标代码生成失败 |
 | 🚨 | `"failed to find g++"` | 找不到 `g++` 链接器 |
 | 🚨 | `"failed to link object file"` | 链接目标文件失败 |
-
-## `Xengine`
-
-| 分类 | 信息 | 示例 |
-| - | - | - |
-| 🚨 | `"division by zero"` | 除零错误 |
-| 🚨 | `"array index out of bounds"` | 数组越界 |
-| 🚨 | `"empty declared name"` | 空的声明名称 |
-| 🚨 | `"duplicate definition of '{}' in same scope"` | 在当前作用域内重复定义符号 `x` |
-| 🚨 | `"undefined obj '{}'"` | 未定义对象 `a` |
-| 🚨 | `"undefined function '{}'"` | 未定义函数 `call` |
-| 🚨 | `"undefined method '{}' on type '{}'"` | 未定义于类型 `string` 上的方法 `minus` |
-| 🚨 | `"existing type '{}'"` | 已定义类型 `i32` |
-| 🚨 | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `char` |
-| 🚨 | `"cannot make empty value for type '{}'"` | 无法创建类型 `arrayview` 的空值 |
-| 🚨 | `"cannot assign to '{}'"` | 不能对空的数组视图赋值 |
-| 🚨 | `"unsupported operator '{}' between '{}' and '{}'"` | 不支持运算符 `add` 应用于 `i32` 和 `string` 之间 |
-| 🚨 | `"'{}' must be '{}', not '{}'"` | 选择运算符参数必须为 `range`，而不是 `bool` |
-| 🚨 | `"assignment with step in '[]' not allowed"` | 选择运算符中不允许使用步长 |
-| 🚨 | `"missing return in function"` | 函数声明了返回类型但缺少 `return` |
-| 🚨 | `"'break' outside of loop"` | 在循环外使用 `break` |
-| 🚨 | `"'continue' outside of loop"` | 在循环外使用 `continue` |
-| 🚨 | `"'return' outside of function"` | 在函数外使用 `return` |
-| 🚨 | `"unsupported '{}' in '{}' statement"` | 不支持在 `for` 语句上使用 `char` |
+| 🚨 | `"undefined type '{}'"` | 未定义类型 `char` |
+| 🚨 | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `string` |
+| 🚨 | `"undefined function '{}'"` | 未定义函数 `foo` |
+| 🚨 | `"undefined variable '{}'"` | 未定义变量 `x` |
+| 🚨 | `"undefined implementation on type '{}'"` | 类型 `array` 未绑定实现 |
+| 🚨 | `"undefined type on implementation '{}'"` | 实现 `i32` 未关联语义类型 |
+| 🚨 | `"redefinition implementation of method {} for type '{}'"` | 类型 `i32` 重复注册方法实现 `plus` |
+| 🚨 | `"undefined implementation of method {} for type '{}'"` | 类型 `i32` 未注册方法 `plus` 的实现 |
+| 🚨 | `"cannot cast type from '{}' to '{}'"` | 无法从 `i64` 转换为 `i32` |
+| 🚨 | `"redefinition implementation of function, signature is {}"` | 重复注册签名 `(i32, i32)` 的函数实现 |
+| 🚨 | `"undefined implementation {} of function"` | 未注册签名 `(i32, i32)` 的函数实现 |

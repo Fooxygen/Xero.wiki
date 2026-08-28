@@ -64,12 +64,19 @@ AstNode
 
 ## 语义信息
 
-每个 `Ast` 节点携带由 Sema 语义分析填充的信息：
+### 统一信息
 
 - `resolved_type_`：表达式解析出的最终类型；
 - `loc_`：节点在源代码中的行列位置；
 
-`resolved_type_` 由 Sema 在遍历时填充，解释器执行时直接复用。
+### 部分节点额外信息
+
+| 节点 | 额外信息 |
+| - | - |
+| `FnCallExpr` / `MethodCallExpr` | `callee_fnsign_`：解析出的被调函数/方法签名 |
+| `FnExpr` | `fnsign_`：函数签名、`ret_resolved_type_`：返回类型 |
+| `RangeExpr` | `iter_type_`：迭代器类型 |
+| `ArrayExpr` | `elem_type_`：元素类型 |
 
 ## 类型兼容
 

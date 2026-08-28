@@ -12,7 +12,6 @@
   - [抽象语法树 Ast](./Ast)
   - [语义分析 Sema](./Sema)
   - [编译器 Xcompiler](./Xcompiler)
-  - [解释器 Xengine](./Xengine)
   - 类型
     - [类型 Type](./Type)
     - [布尔 bool](./bool)
@@ -26,3 +25,6 @@
   - [函数与方法 Fn-and-Method](./Fn-and-Method)
   - [语法高亮 Syntax-Highlighting](./Syntax-Highlighting)
   - [日志系统 Log](./Log)
+
+- 已废除的特性
+  - [解释器 Xengine](./Xengine)

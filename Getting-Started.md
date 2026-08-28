@@ -23,9 +23,7 @@ println(x, y, x + y);
 ./build-release/bin/xero.exe <path> [options]
 ```
 
-默认使用 Xengine 解释器执行程序。可通过选项选择执行方式或输出调试信息：
+程序将完整执行 `Lexer -> Parser -> Sema -> Xcompiler` 编译管线并链接生成可执行文件。可通过选项输出调试信息：
 
 - `-t` / `--tok`：输出 Lexer 词法解析生成的 `Token` 流；
 - `-a` / `--ast`：输出 Parser 语法解析生成的抽象语法树；
-- `--comp` / `-cp`：使用 Xcompiler 编译器生成 LLVM IR、优化、目标代码并链接为可执行文件；
-- `--xeng` / `-xe`：使用 Xengine 解释器执行（默认）；

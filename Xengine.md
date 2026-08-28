@@ -1,8 +1,13 @@
 <img src="images/brand_xengine.png" style="margin=0">
 
-# 解释器
+# 解释器（已废除）
 
-解释器（Xengine）负责直接遍历 `Ast` 并执行，用于快速预览语言功能。
+> [!WARNING]
+> **Xengine 已废除。** 自 **2026.1.0 Snapshot** 起，Xengine 解释器不再编译与维护，Xcompiler 编译器成为唯一的执行后端。
+>
+> 下方所述功能曾在 Xengine 中实现，相关能力将在 Xcompiler 中逐步补全，故予以保留以作参考。
+
+解释器（Xengine）曾负责直接遍历 `Ast` 并执行，用于快速预览语言功能。
 
 ## Xengine
 
