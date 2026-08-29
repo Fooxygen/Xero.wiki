@@ -8,11 +8,11 @@ Ast 节点使用 C++ 类继承组织，基类按功能类别划分：
 AstNode
 ├── Program              (根节点)
 ├── Expr                 (表达式基类)
-│   ├── Const            (常量值基类)
-│   │   ├── BoolConst    (布尔常量)
-│   │   ├── CharConst    (字符常量)
-│   │   ├── NumConst     (数字常量)
-│   │   └── StringConst  (字符串常量)
+│   ├── Const            (字面量值基类)
+│   │   ├── BoolConst    (布尔字面量)
+│   │   ├── CharConst    (字符字面量)
+│   │   ├── NumConst     (数字字面量)
+│   │   └── StringConst  (字符串字面量)
 │   ├── BlockExpr        (块表达式)
 │   ├── IdExpr           (变量引用)
 │   ├── TypeExpr         (类型表达式)
@@ -29,8 +29,8 @@ AstNode
 │   ├── CondStmt         (条件语句)
 │   ├── LoopSignalStmt   (循环控制信号)
 │   ├── ReturnSignalStmt (返回信号)
-│   ├── ForStmt          (迭代语句)
-│   └── WhileStmt        (迭代语句)
+│   ├── ForStmt          (遍历语句)
+│   └── WhileStmt        (遍历语句)
 └── Exprs                (逗号分隔的表达式列表)
 ```
 
@@ -38,49 +38,53 @@ AstNode
 
 | 节点类型 | 字段 | 说明 | 示例 |
 | - | - | - | - |
-| Program | `children` | 根节点 | |
-| BoolConst | `value` | 布尔字面量 | `true` |
-| CharConst | `value` | 字符字面量 | `'a'` |
-| NumConst | `value` `resolved_value` | 数字字面量，及解析后的数值（整型/浮点联合） | `42` `3.14` |
-| StringConst | `value` | 字符串字面量 | `"hello"` |
-| BlockExpr | `children` | 块表达式，作为函数体、条件和迭代主体 | |
-| IdExpr | `name` | 按名称引用变量 | `x` |
-| TypeExpr | `basic_type` `params` | 类型表达式 | `array[=i32=]` |
-| DeclExpr | `id` `bind_type` `value` | 带类型标注的变量声明 | `x: i32 = 3` |
-| OperExpr | `oper_type` `lexpr` `rexpr` | 运算表达式 | `x + y` `-x` `arr[0]` |
-| RangeExpr | `lexpr` `rexpr` `step` `is_closed` `iter_type` | 范围表达式 | `0..3.2..5` |
-| ArrayExpr | `elems` `elem_type` | 数组字面量，及推断的元素类型 | `[1, 2, 3]` |
-| FnCallExpr | `callee` `args` `callee_fnsign` | 函数调用，及解析出的签名 | `println(x)` |
-| MethodCallExpr | `target` `callee` `args` `callee_fnsign` | 方法调用，及解析出的签名 | `str.len()` |
-| FnExpr | `name` `ret_type` `params` `block` `ret_resolved_type` `fnsign` | 函数表达式，及返回类型与签名 | `fn (x: i32) {}` |
-| ExprStmt | `expr` | 以语句形式出现的表达式 | `s.len();` |
-| AssignStmt | `target` `value` | 变量赋值 | `x = 2` `x += 1` |
-| CondStmt | `cond` `block` `sub` | 条件语句 | `if (x > 0) {} else {}` |
-| LoopSignalStmt | `signal` | 循环控制信号 | `break;` `continue;` |
-| ReturnSignalStmt | `value` | 返回信号（`return` 语句） | `return x;` |
-| ForStmt | `iter` `data` `block` | 迭代语句 | `for (i in 0..5) {}` |
-| WhileStmt | `cond` `block` | 迭代语句 | `while (x < 5) {}` |
-| Exprs | `exprs` | 逗号分隔的表达式列表 | `a, b, c` |
+| Program | children | 根节点 | |
+| BoolConst | value | 布尔字面量 | true |
+| CharConst | value | 字符字面量 | 'a' |
+| NumConst | value, resolved_value | 数字字面量，及解析后的数值（整型/浮点联合） | 42, 3.14 |
+| StringConst | value | 字符串字面量 | "hello" |
+| BlockExpr | children | 块表达式，作为函数体、条件和遍历主体 | |
+| IdExpr | name | 按名称引用变量 | x |
+| TypeExpr | basic_type, params | 类型表达式 | array[=i32=] |
+| DeclExpr | id, bind_type, value | 带类型标注的变量声明 | x: i32 = 3 |
+| OperExpr | oper_type, lexpr, rexpr | 运算表达式 | x + y, -x, arr[0] |
+| RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
+| ArrayExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
+| FnCallExpr | callee, args, callee_fnsign | 函数调用，及解析出的签名 | println(x) |
+| MethodCallExpr | target, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
+| FnExpr | name, ret_type, params, block, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
+| ExprStmt | expr | 以语句形式出现的表达式 | s.len(); |
+| AssignStmt | target, value | 变量赋值 | x = 2, x += 1 |
+| CondStmt | cond, block, sub | 条件语句 | if (x > 0) {} else {} |
+| LoopSignalStmt | signal | 循环控制信号 | break;, continue; |
+| ReturnSignalStmt | value | 返回信号（return 语句） | return x; |
+| ForStmt | iter, data, block | 遍历语句 | for (i in 0..5) {} |
+| WhileStmt | cond, block | 遍历语句 | while (x < 5) {} |
+| Exprs | exprs | 逗号分隔的表达式列表 | a, b, c |
 
 ## 语义信息
 
+每个 Ast 节点都携带一些由**后续的 Sema 阶段**填充的信息（详见 [Sema](./Sema)）：
+
 ### 统一信息
 
-- `resolved_type_`：表达式解析出的最终类型；
-- `loc_`：节点在源代码中的行列位置；
+- resolved_type：表达式解析出的最终类型；
+- loc：节点在源代码中的行列位置；
 
 ### 部分节点额外信息
 
 | 节点 | 额外信息 |
 | - | - |
-| `FnCallExpr` / `MethodCallExpr` | `callee_fnsign_`：解析出的被调函数/方法签名 |
-| `FnExpr` | `fnsign_`：函数签名、`ret_resolved_type_`：返回类型 |
-| `RangeExpr` | `iter_type_`：迭代器类型 |
-| `ArrayExpr` | `elem_type_`：元素类型 |
+| FnCallExpr / MethodCallExpr | callee_fnsign：解析出的被调函数/方法签名 |
+| FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
+| RangeExpr | iter_type：迭代器类型 |
+| ArrayExpr | elem_type：元素类型 |
+
+本节只说明这些字段的存在；它们如何被填充，由 Sema 阶段完成。
 
 ## 类型兼容
 
-Ast 节点通过 `isAstTypeCompatible()` 支持层级类型判断。这使得 Parser 的模式匹配可以使用宽泛的类别匹配，同时保留具体的节点类型信息。
+Ast 节点通过 isAstTypeCompatible 支持层级类型判断。这使得 Parser 的模式匹配可以使用宽泛的类别匹配，同时保留具体的节点类型信息。
 
 ## 可视化输出
 

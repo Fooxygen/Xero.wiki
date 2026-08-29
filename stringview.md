@@ -31,7 +31,7 @@ c: char = v[0];                 # 'e'
 a: bool = s[1..3] == s[1..3];   # true
 ```
 
-## 迭代
+## 遍历
 
 `stringview` 可以与 `for` 结合遍历：
 

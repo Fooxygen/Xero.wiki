@@ -172,10 +172,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `for ( Id In Expr ) Stmt` | ForStmt | 迭代语句 |
-| `while ( Expr ) Stmt` | WhileStmt | 迭代语句 |
+| `for ( Id In Expr ) Stmt` | ForStmt | 遍历语句 |
+| `while ( Expr ) Stmt` | WhileStmt | 遍历语句 |
 | `break ;` | LoopSignalStmt | 退出当前循环 |
-| `continue ;` | LoopSignalStmt | 跳过本次迭代 |
+| `continue ;` | LoopSignalStmt | 跳过本次遍历 |
 
 `if` 和 `for` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
 

@@ -66,7 +66,7 @@ v: stringview = s[1..3];        # "ell"
 - 单个下标 `s[i]` 返回 `char`
 - 范围 `s[l..r]` 返回 `stringview`
 
-## 迭代
+## 遍历
 
 `string` 可以与 `for` 结合遍历：
 

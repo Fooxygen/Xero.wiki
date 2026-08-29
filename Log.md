@@ -40,7 +40,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | 🔵 | `"output ast"` | 开始输出 Ast |
 | 🟢 | `"output ast"` | 完成输出 Ast |
-| 🚨 | `"invalid rule pattern index"` | 无效的规则模式索引 |
+| 🚨 | `"invalid rule pattern index"` | 无效的规则模式下标 |
 | 🚨 | `"reduce failed with '{}' symbols unprocessed"` | 规约失败，存在 5 个未能规约的符号 |
 | 🚨 | `"unclosed brace"` | 花括号未闭合 |
 
