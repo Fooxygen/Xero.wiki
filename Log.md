@@ -53,7 +53,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | 🚨 | `"undefined variable '{}'"` | 未定义变量 `i` |
 | 🚨 | `"undefined identifier '{}'"` | 未定义标识符 `name` |
 | 🚨 | `"undefined function '{}'"` | 未定义函数 `get` |
-| 🚨 | `"undefined overload {} for function '{}'"` | 函数 `add` 未定义签名 `(i32, i32)` 的重载 |
+| 🚨 | `"undefined signature {} for function '{}'"` | 函数 `add` 未定义签名 `(i32, i32)` |
 | 🚨 | `"undefined type '{}'"` | 未定义类型 `name` |
 | 🚨 | `"redefinition of type '{}'"` | 重定义类型 `i32` |
 | 🚨 | `"invalid basic type '{}'"` | 无效的基础类型 `array[=i32=]` |
