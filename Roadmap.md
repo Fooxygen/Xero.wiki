@@ -19,11 +19,13 @@ Wiki 正不断更新，现有内容可能较为割裂。
 
 ## 尚未对齐的大致功能
 
-| 功能 | 现状 |
+| 类别 | 功能 |
 | - | - |
-| 分支语句 | 未实现 |
-| 循环语句及控制流 | 未实现 |
-| range | 未实现 |
-| array 和 arrayview | 未实现 |
-| string 和 stringview | 未实现 |
-| function（类型）| 未实现 |
+| 语法 | `for` 和 `while` 循环语句 |
+| 语法 | `break` 和 `continue` 控制流 |
+| 类型 | `range` |
+| 类型 | `array`, `arrayview` |
+| 类型 | `string`, `stringview` |
+| 类型 | `function` |
+| 运算符 | `[ ]` |
+| 表达式 | `1..2` |
