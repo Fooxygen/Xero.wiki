@@ -7,6 +7,7 @@
 
 - 语言
   - [语言规范 Language-Specification](./Language-Specification)
+  - [命名规范 Naming-Specification](./Naming-Specification)
   - 类型
     - [类型系统 Type](./Type)
     - [布尔 bool](./bool)
@@ -25,11 +26,8 @@
   - [抽象语法树 Ast](./Ast)
   - [语义分析 Sema](./Sema)
   - [编译器 Xcompiler](./Xcompiler)
-
-- 内部机制
-  - [类型系统 Type](./Type)
-  - [语法高亮 Syntax-Highlighting](./Syntax-Highlighting)
   - [日志系统 Log](./Log)
+  - [语法高亮 Syntax-Highlighting](./Syntax-Highlighting)
 
 - 已废除的特性
   - [解释器 Xengine](./Xengine)
