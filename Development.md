@@ -1,6 +1,6 @@
 ## 构建
 
-Xero 使用 CMake 配合 MinGW-w64 作为编译工具链。
+Xero 使用 CMake 配合 MinGW-w64 进行编译。
 
 ### 前置依赖
 

@@ -15,4 +15,4 @@ Xero 曾同时维护 **Xengine 解释器** 与 **Xcompiler 编译器** 两条路
 
 自 **2026.1.0 Snapshot** 起，**Xengine 解释器已废除**，不再编译与维护，Xcompiler 编译器成为唯一的执行后端。曾由 Xengine 实现的功能，将在 Xcompiler 中逐步补全。
 
-Wiki 正不断更新，现有内容可能较为割裂，部分功能属于 Xengine 但 Xcompiler 暂未能实现的。
+Wiki 正不断更新，现有内容可能较为割裂。

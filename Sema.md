@@ -6,21 +6,19 @@ Sema 在编译期回答"这个名字是什么、这个表达式是什么类型"�
 
 - **符号收集**：将变量声明到 `VarTable`，将函数签名声明到 `FnTable`；
 - **类型推断**：为每个表达式节点填充 `resolved_type_`；
-- **签名解析**：函数/方法调用按实参类型解析到具体 `FnSign`，填充 `callee_fnsign_`；
-- **编译期检查**：条件必须为 `bool`、实参与签名匹配、同一作用域重复声明报错等；
+- **签名解析**：函数和方法调用按实参类型解析到具体 `FnSign`，填充 `callee_fnsign_`；
+- **编译期检查**：如条件必须为 `bool`、实参与签名匹配、同一作用域重复声明报错等；
 
 经由语义分析后，Xcompiler 直接复用解析出的类型与签名信息，聚焦于 IR 生成。
 
 ## Sema 与 Analyzer
 
-`Sema` 是门面类，持有唯一的 `Analyzer` 成员：
+`Sema` 类是词法分析总入口，持有 `Analyzer` 成员：
 
 | 类 | 职责 |
 | - | - |
-| `Sema` | 入口，负责 `TypeTable::Init()` 建立类型系统，随后调用 `Analyzer::Exec(root)` |
-| `Analyzer` | 真正的语义分析器，持有 `VarTable` 与 `FnTable`，为每种 `Ast` 节点提供 `Exec()` 重载 |
-
-`Analyzer::fn_table()` 向外部（Xcompiler）暴露函数表。
+| `Sema` | 入口，负责建立类型系统，随后调用 `Analyzer` 遍历 Ast |
+| `Analyzer` | 语义分析器，持有 `VarTable` 与 `FnTable`，为每种 `Ast` 节点提供 `Exec()` 重载 |
 
 ## 变量表 `VarTable`
 
@@ -30,14 +28,18 @@ Sema 在编译期回答"这个名字是什么、这个表达式是什么类型"�
 - `Lookup(name)`：查找变量，未找到报错；
 - `LookupTry(name)`：查找变量，未找到返回 `nullptr`；
 
+## 函数表 `FnTable`
+
+除了方法，以及声明在变量内的函数，所有的函数都会被记录在函数表中。
+
 ## 函数签名体系
 
-`FnTable` 是全局函数表，按名称索引到 `Fn`；`Fn` 持有该名称的全部重载签名 `FnSign`。
+`FnTable` 按名称索引到 `Fn` 函数；`Fn` 持有该名称的全部重载签名 `FnSign`。
 
 | 类 | 说明 |
 | - | - |
-| `FnSign` | 函数签名：返回类型、定长参数、可选变参、修饰符 |
-| `FnModifier` | 签名修饰符，当前标记该签名是否为隐式转换（`hasCast_`） |
+| `FnSign` | 函数签名，记录返回类型、定长参数、可选变参、修饰符 |
+| `FnModifier` | 函数修饰符，如是否声明为转换方法 |
 | `Fn` | 某一名称的函数，持有一组重载签名 |
 | `FnTable` | 全局函数表，`Add` 注册、`Lookup` 查找 |
 
