@@ -1,3 +1,5 @@
+<img src="images/brand_xcompiler.png" style="margin=0">
+
 # 编译器
 
 编译器（Xcompiler）是 Xero 唯一的执行后端，基于 LLVM 构建。
