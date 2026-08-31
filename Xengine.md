@@ -1,4 +1,4 @@
-<img src="images/brand_xengine.png" style="margin=0">
+<img src="https://cdn.jsdelivr.net/gh/Fooxygen/Xero@main/docs/images/brand_xengine.png" style="margin=0">
 
 # 解释器
 

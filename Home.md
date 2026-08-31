@@ -1,4 +1,4 @@
-<img src="images/brand_xero.png" style="margin=0">
+<img src="https://cdn.jsdelivr.net/gh/Fooxygen/Xero@main/docs/images/brand_xero.png" style="margin=0">
 
 # 欢迎来到 Xero
 
