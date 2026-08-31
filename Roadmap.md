@@ -21,11 +21,7 @@ Wiki 正不断更新，现有内容可能较为割裂。
 
 | 类别 | 功能 |
 | - | - |
-| 语法 | `for` 和 `while` 循环语句 |
-| 语法 | `break` 和 `continue` 控制流 |
-| 类型 | `range` |
 | 类型 | `array`, `arrayview` |
 | 类型 | `string`, `stringview` |
 | 类型 | `function` |
 | 运算符 | `[ ]` |
-| 表达式 | `1..2` |
