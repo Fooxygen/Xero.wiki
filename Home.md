@@ -31,21 +31,38 @@ Xero 的版本号遵循语义化版本规范，并附加通道标识。
 
 **示例程序**
 ```
-fn add(x: i32, y: i32) -> i32 {
-    return x + y;
+fn abs(x: i32) -> i32 {
+    if (x < 0) return -x;
+    return x;
 }
 
 fn main() {
-    x: i32  = 3;
-    y: bool = true;
-    z: f64  = 3.14;
-    println(x, y, z, add(1, 2));
-    return 0;
+    r: i32 = 3;
+
+    for (x in -r..=r) {
+        s: i32 = r - abs(x);
+        
+        for (y in 0..s) print(' ');
+        print('O');
+
+        if (x != 0) {
+            for (y in 0..(2 * r + 1 - 2 * s - 2)) print(' ');
+            print('O');
+        }
+
+        print('\n');
+    }
 }
 ```
 **示例结果**
 ```
-3 true 3.140000 3
+O     O
+ O   O
+  O O
+   O
+  O O
+ O   O
+O     O
 ```
 
 ## 相关链接
