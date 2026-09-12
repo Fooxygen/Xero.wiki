@@ -42,7 +42,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 // └─ fn id?(exprs?) -> <id, typeexpr> blockexpr -> fnexpr
 {
     RuleAdd(
-        PATS{
+        PATS_INIT{
             TT::Fn,
             SymbolPattern::Opt(AT::IdExpr),
             TT::LParen,
@@ -52,17 +52,18 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
             SymbolPattern({ AT::IdExpr, AT::TypeExpr }),
             AT::BlockExpr
         },
-        [](std::vector<Symbol>& symbols, auto) -> ASTNODE {
+        [](SS& symbols, auto) -> ASTNODE {
             std::string name = "";
             if (!Rule::isOptPatternEmpty(2))
-                name = Rule::Move<IdExpr>(symbols, 2)->value_;
+                name = Rule::Move<IdExpr>(symbols, 2)->name_;
 
             if (Rule::is(symbols, 7, AT::IdExpr)) {
                 return std::make_unique<FnExpr>(
                     name,
                     std::make_unique<TypeExpr>(
-                        Rule::Move<IdExpr>(symbols, 7)->value_,
-                        nullptr
+                        Rule::Move<IdExpr>(symbols, 7)->name_,
+                        nullptr,
+                        false
                     ),
                     Pack2Exprs(symbols, 4),
                     Rule::Move<BlockExpr>(symbols, 8)
@@ -97,6 +98,8 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `IdExpr [= Exprs? =]` | TypeExpr | 参数化类型表达式 |
+| `IdExpr &` | TypeExpr | 引用类型表达式 |
+| `IdExpr [= Exprs? =] &` | TypeExpr | 参数化引用类型表达式 |
 | `IdExpr : IdExpr` | DeclExpr | 变量声明（无初始值） |
 | `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
 | `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
@@ -141,6 +144,12 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `! Expr` | OperExpr | 一元逻辑非（`Not`） |
 | `Expr <RelationOper> Expr` | OperExpr | 二元关系运算（`Gt` / `Lt` / `Ge` / `Le` / `Eq` / `Neq`） |
 | `Expr <LogicalOper> Expr` | OperExpr | 二元逻辑运算（`And` / `Or`） |
+
+#### 引用
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `& Expr` | RefExpr | 对变量取得引用 |
 
 #### 数组
 

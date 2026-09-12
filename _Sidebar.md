@@ -10,6 +10,7 @@
   - [命名规范 Naming-Specification](./Naming-Specification)
   - 类型
     - [类型系统 Type](./Type)
+    - [内存管理 Memory](./Memory)
     - [布尔 bool](./bool)
     - [数值 Numbers](./Numbers)
     - [字符 char](./char)

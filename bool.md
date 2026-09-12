@@ -21,12 +21,11 @@ z: bool = !true;                    # false
 
 ### 关系
 
-使用关系运算符 `==` `!=` `<` `>` `<=` `>=`，比较两个布尔值，结果仍为 `bool`。
+使用关系运算符 `==` `!=`，比较两个布尔值，结果仍为 `bool`。
 
 ```
-a: bool = true > false;             # true
-b: bool = true < false;             # false
-c: bool = false <= false;           # true
+a: bool = true == true;             # true
+b: bool = true != false;            # true
 ```
 
 ### 逻辑
@@ -68,4 +67,5 @@ else {
 
 ## 方法
 
-`bool` 没有内置方法。
+- **逻辑方法**：`@and`、`@or`、`@not`；
+- **关系方法**：`@eq`、`@neq`；

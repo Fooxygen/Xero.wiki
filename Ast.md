@@ -15,6 +15,7 @@ AstNode
 │   │   └── StringConst  (字符串字面量)
 │   ├── BlockExpr        (块表达式)
 │   ├── IdExpr           (变量引用)
+│   ├── RefExpr          (引用表达式)
 │   ├── TypeExpr         (类型表达式)
 │   ├── DeclExpr         (变量声明)
 │   ├── OperExpr         (运算表达式)
@@ -44,8 +45,9 @@ AstNode
 | NumConst | value, resolved_value | 数字字面量，及解析后的数值（整型/浮点联合） | 42, 3.14 |
 | StringConst | value | 字符串字面量 | "hello" |
 | BlockExpr | children | 块表达式，作为函数体、条件和遍历主体 | |
-| IdExpr | name | 按名称引用变量 | x |
-| TypeExpr | basic_type, params | 类型表达式 | array[=i32=] |
+| IdExpr | name, isReferred | 按名称引用变量 | x |
+| RefExpr | target | 对变量取得引用 | &x |
+| TypeExpr | basic_type, params, isReferred | 类型表达式 | array[=i32=] |
 | DeclExpr | id, bind_type, value | 带类型标注的变量声明 | x: i32 = 3 |
 | OperExpr | oper_type, lexpr, rexpr | 运算表达式 | x + y, -x, arr[0] |
 | RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
@@ -75,6 +77,7 @@ AstNode
 
 | 节点 | 额外信息 |
 | - | - |
+| IdExpr / TypeExpr | isReferred：是否为引用类型；IdExpr 引用变量时，resolved_type 为被引用类型 |
 | FnCallExpr / MethodCallExpr | callee_fnsign：解析出的被调函数/方法签名 |
 | FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
 | RangeExpr | iter_type：迭代器类型 |

@@ -1,4 +1,4 @@
-`char` 是 Xero 的字符类型，用于表达单个字符，占 4 字节。
+`char` 是 Xero 的字符类型，用于表达单个字符，占 4 字节。`char` 存储字符的 Unicode 码点，源码中的字符字面量按 UTF-8 编码解析，因此支持多字节字符。
 
 ## 字面量
 
@@ -7,7 +7,7 @@
 ```
 c1: char = 'a';
 c2: char = 'X';
-c3: char = '0';
+c3: char = '中';                # 多字节字符
 ```
 
 支持转义序列：
@@ -28,7 +28,7 @@ c4: char = '\'';                # 单引号
 ```
 a: bool = 'a' == 'a';           # true
 b: bool = 'a' != 'b';           # true
-c: bool = 'a' < 'b';            # true（按 ASCII 编码顺序）
+c: bool = 'a' < 'b';            # true（按 Unicode 码点顺序）
 d: bool = 'z' > 'A';            # true
 ```
 
@@ -52,4 +52,4 @@ s: string = c;                  # "A"
 
 ## 方法
 
-`char` 没有内置方法。
+- **关系方法**：`@gt`、`@lt`、`@ge`、`@le`、`@eq`、`@neq`；
