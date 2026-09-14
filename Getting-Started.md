@@ -25,7 +25,7 @@ fn main() {
 ./build-release/bin/xero.exe <path> [options]
 ```
 
-程序将完整执行 `Lexer -> Parser -> Sema -> Xcompiler` 编译管线并链接生成可执行文件。可通过选项输出调试信息：
+可通过选项输出调试信息：
 
-- `-t` / `--tok`：输出 Lexer 词法解析生成的 `Token` 流；
-- `-a` / `--ast`：输出 Parser 语法解析生成的抽象语法树；
+- `--tok` / `-t`：输出 Lexer 词法解析生成的 `Token` 流；
+- `--ast` / `-a`：输出 Parser 语法解析生成的抽象语法树；
