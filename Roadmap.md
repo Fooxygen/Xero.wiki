@@ -22,6 +22,6 @@ Wiki 正不断更新，现有内容可能较为割裂。
 | 类别 | 功能 |
 | - | - |
 | 类型 | `arrayview` |
-| 类型 | `string`, `stringview` |
+| 类型 | `stringview` |
 | 类型 | `function` |
 | 运算符 | `[ ]` |
