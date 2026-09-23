@@ -32,7 +32,7 @@
 
 #### 修饰符
 
-`FnModifier` 修饰符用于标记签名的特殊用途，当前仅有 `Cast` 标记，表示该签名是一个类型转换方法。
+`FnModifier` 修饰符用于标记签名的特殊用途，当前仅有 `Cast` 标记，表示该签名是一个类型转换方法；因类特性尚未实现，暂时无法在源码中手动写出该标记。
 
 #### 重载
 
@@ -52,11 +52,19 @@
 | 类 | 释义 | 说明 |
 | - | - | - |
 | FnImpl | 函数/方法实现的抽象基类 | |
-| NativeFnImpl | 原生实现 | 以回调生成 LLVM 指令，用于内置函数与类型方法 |
-| LangFnImpl | 语言实现 | 指向一个已编译好的函数，调用时生成 call 指令 |
+| NativeFnImpl | 原生实现 | 以 `std::function` 回调生成 LLVM 指令，用于内置函数与类型方法 |
+| LangFnImpl | 语言实现 | 以 `llvm::Function*` 指向一个已编译好的函数，调用时生成 call 指令 |
 | FnImplTable | 全局函数实现表 | 按签名取实现 |
 
 方法的实现不注册在全局表中，而是注册在对应类型的 TypeImpl 里，由 TypeImpl 把方法签名链接到唯一实现（详见 [类型系统](./Type)）。
+
+#### 值与引用
+
+实现层需区分值语义与引用语义：
+
+- 实参统一抽象为 `Arg`：引用类型的 `val` 是地址，反之是值；表达式的引用信息由 `resolved_type` 保留，再用 `ReferenceUnwrap()` 褪去。
+- 调用方必须可作为引用写入，临时值（如 `3.plus(2)`）由 `ValMaterialize` 开辟临时内存、实体化为引用。
+- 辅助函数：`IdResolve` 取标识符地址、`ValMaterialize` 开辟内存、`ExprLoad` 从表达式取值、`ArgRefMake` / `ArgLoad` / `ArgAddr` 在值与引用间转换 `Arg`。
 
 ## 注册函数与方法
 
