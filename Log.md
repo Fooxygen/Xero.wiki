@@ -31,7 +31,9 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"unclosed single quotes of char"` | 字符字面量未闭合 |
 | `[err]` | `"unknown escape '{}'"` | 未知的转义序列 |
 | `[err]` | `"unclosed double quotes of string"` | 字符串字面量未闭合 |
-| `[err]` | `"invalid"` / `"invalid utf8 first char"` | UTF-8 编解码失败 |
+| `[err]` | `"invalid utf8 leading byte 0x{:02x}"` | UTF-8 首字节非法 |
+| `[err]` | `"invalid unicode codepoint U+{:X}"` | UTF-8 码点越界 |
+| `[err]` | `"invalid utf8 sequence"` | UTF-8 字节序列非法 |
 | `[warn]` | `"undefined print name for TokenType"` | 有 TokenType 未定义打印名称 |
 
 ## `Parser`
@@ -54,6 +56,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"undefined signature {} for function '{}'"` | 函数 `add` 未定义签名 `(i32, i32)` |
 | `[err]` | `"undefined signature {} for method '{}'"` | 方法 `len` 未定义签名 `(i32)` |
 | `[err]` | `"undefined type '{}'"` | 未定义类型 `name` |
+| `[err]` | `"unresolved binding type '{}'"` | 未解析绑定类型 `T` |
 | `[err]` | `"redefinition of type '{}'"` | 重定义类型 `i32` |
 | `[err]` | `"invalid basic type '{}'"` | 无效的基础类型 `array[=i32=]` |
 | `[err]` | `"invalid type parameter '{}'"` | 无效的参数化类型的参数 `i32` |
@@ -90,3 +93,4 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"redefinition implementation of method {} for type '{}', signature is {}"` | 类型 `i32` 重复注册方法实现 `@minus`，签名是 `(i32, i32)` |
 | `[err]` | `"undefined implementation of function '{}', signature it attempts to obtain is {}"` | 未注册签名 `(i32, i32)` 的函数实现 |
 | `[err]` | `"cannot cast type from '{}' to '{}'"` | 无法从 `i64` 转换为 `i32` |
+| `[err]` | `"'break' or 'continue' outside of loop"` | `break` 或 `countinue` 不能位于循环外 |

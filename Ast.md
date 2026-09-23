@@ -6,14 +6,14 @@ Ast 节点使用 C++ 类继承组织，基类按功能类别划分：
 
 ```
 AstNode
-├── Program              (根节点)
 ├── Expr                 (表达式基类)
 │   ├── Const            (字面量值基类)
+│   │   ├── NumConst     (数字字面量)
 │   │   ├── BoolConst    (布尔字面量)
 │   │   ├── CharConst    (字符字面量)
-│   │   ├── NumConst     (数字字面量)
 │   │   └── StringConst  (字符串字面量)
 │   ├── BlockExpr        (块表达式)
+│   │   └── Program      (根节点)
 │   ├── IdExpr           (变量引用)
 │   ├── RefExpr          (引用表达式)
 │   ├── TypeExpr         (类型表达式)
@@ -31,7 +31,7 @@ AstNode
 │   ├── LoopSignalStmt   (循环控制信号)
 │   ├── ReturnSignalStmt (返回信号)
 │   ├── ForStmt          (遍历语句)
-│   └── WhileStmt        (遍历语句)
+│   └── WhileStmt        (循环语句)
 └── Exprs                (逗号分隔的表达式列表)
 ```
 
@@ -41,11 +41,11 @@ AstNode
 | - | - | - | - |
 | Program | children | 根节点 | |
 | BoolConst | value | 布尔字面量 | true |
-| CharConst | value | 字符字面量 | 'a' |
+| CharConst | codepoint, format | 字符字面量 | 'a' |
 | NumConst | value, resolved_value | 数字字面量，及解析后的数值（整型/浮点联合） | 42, 3.14 |
 | StringConst | value | 字符串字面量 | "hello" |
 | BlockExpr | children | 块表达式，作为函数体、条件和遍历主体 | |
-| IdExpr | name, isReferred | 按名称引用变量 | x |
+| IdExpr | name | 按名称引用变量 | x |
 | RefExpr | target | 对变量取得引用 | &x |
 | TypeExpr | basic_type, params, isReferred | 类型表达式 | array[=i32=] |
 | DeclExpr | id, bind_type, value | 带类型标注的变量声明 | x: i32 = 3 |
@@ -53,15 +53,15 @@ AstNode
 | RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
 | ArrayExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
 | FnCallExpr | callee, args, callee_fnsign | 函数调用，及解析出的签名 | println(x) |
-| MethodCallExpr | target, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
-| FnExpr | name, ret_type, params, block, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
+| MethodCallExpr | caller, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
+| FnExpr | name, return_type, params, body, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
 | ExprStmt | expr | 以语句形式出现的表达式 | s.len(); |
 | AssignStmt | target, value | 变量赋值 | x = 2, x += 1 |
-| CondStmt | cond, block, sub | 条件语句 | if (x > 0) {} else {} |
+| CondStmt | cond, then, next | 条件语句 | if (x > 0) {} else {} |
 | LoopSignalStmt | signal | 循环控制信号 | break;, continue; |
 | ReturnSignalStmt | value | 返回信号（return 语句） | return x; |
-| ForStmt | iter, data, block | 遍历语句 | for (i in 0..5) {} |
-| WhileStmt | cond, block | 遍历语句 | while (x < 5) {} |
+| ForStmt | iter, data, body | 遍历语句 | for (i in 0..5) {} |
+| WhileStmt | cond, body | 循环语句 | while (x < 5) {} |
 | Exprs | exprs | 逗号分隔的表达式列表 | a, b, c |
 
 ## 语义信息
@@ -77,7 +77,7 @@ AstNode
 
 | 节点 | 额外信息 |
 | - | - |
-| IdExpr / TypeExpr | isReferred：是否为引用类型；IdExpr 引用变量时，resolved_type 为被引用类型 |
+| TypeExpr | is_referred：是否为引用类型 |
 | FnCallExpr / MethodCallExpr | callee_fnsign：解析出的被调函数/方法签名 |
 | FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
 | RangeExpr | iter_type：迭代器类型 |
@@ -115,46 +115,48 @@ Program
         └── [expr] DeclExpr
                    └── [id] x
                    └── [bind_type] TypeExpr
-                                   └── [base] i32
+                                   └── [basic_type] i32
+                                   └── [isReferred] false
                    └── [value] NumConst
                                └── [value] 2
     └── ExprStmt
         └── [expr] DeclExpr
                    └── [id] y
                    └── [bind_type] TypeExpr
-                                   └── [base] f32
+                                   └── [basic_type] f32
+                                   └── [isReferred] false
                    └── [value] NumConst
                                └── [value] 3.14
     └── CondStmt
         └── [cond] OperExpr
                    └── [type] Lt
                    └── [lexpr] IdExpr
-                               └── [value] x
+                               └── [name] x
                    └── [rexpr] IdExpr
-                               └── [value] y
-        └── [block] BlockExpr
-                    └── ExprStmt
-                        └── [expr] FnCallExpr
-                                   └── [callee] IdExpr
-                                                └── [value] println
-                                   └── [args] Exprs
-                                              └── OperExpr
-                                                  └── [type] Plus
-                                                  └── [lexpr] IdExpr
-                                                              └── [value] x
-                                                  └── [rexpr] IdExpr
-                                                              └── [value] y
-        └── [sub] CondStmt
-                  └── [block] BlockExpr
+                               └── [name] y
+        └── [then] BlockExpr
+                   └── ExprStmt
+                       └── [expr] FnCallExpr
+                                  └── [callee] IdExpr
+                                               └── [name] println
+                                  └── [args] Exprs
+                                             └── OperExpr
+                                                 └── [type] Plus
+                                                 └── [lexpr] IdExpr
+                                                             └── [name] x
+                                                 └── [rexpr] IdExpr
+                                                             └── [name] y
+        └── [next] CondStmt
+                   └── [then] BlockExpr
                               └── ExprStmt
                                   └── [expr] FnCallExpr
                                              └── [callee] IdExpr
-                                                          └── [value] println
+                                                          └── [name] println
                                              └── [args] Exprs
                                                         └── OperExpr
                                                             └── [type] Minus
                                                             └── [lexpr] IdExpr
-                                                                        └── [value] x
+                                                                        └── [name] x
                                                             └── [rexpr] IdExpr
-                                                                        └── [value] y
+                                                                        └── [name] y
 ```

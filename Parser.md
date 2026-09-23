@@ -4,8 +4,8 @@ Parser（语法分析器）是 Xero 工具链的第二阶段。它消费 Lexer �
 
 Xero 使用自底向上的 Shift-Reduce 分析引擎。核心操作只有两个：
 
-- **Shift**：移入，即读取下一个 `Token`，压入符号栈；
-- **Reduce**：规约，即匹配符号栈顶的特定模式，替换为更高层的 `Ast` 节点；
+- **Shift**：移入，即读取下一个 `Token`，压入符号栈；遇到 `{` / `}` 时会折叠块作用域，把其中的符号包成 `BlockExpr`；
+- **Reduce**：规约，即匹配符号栈后缀的特定模式，替换为更高层的 `Ast` 节点；
 
 Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用规约规则直到无法再匹配。
 
@@ -29,12 +29,14 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 单独书写这两种 Type 时，会自动构造 SymbolPattern，被定义为单个匹配 Symbol；而使用 SymbolPattern({}) 构造的是必选多选一匹配 Symbol；使用 SymbolPattern::Opt({}) 构造的是可选多选一匹配 Symbol。
 
 #### Reduce
-这里的 Lambda 函数提供当前的 Symbols 栈，auto 处也可写为 `Token::Type token_next`，在某些规则中被用于超前检查下一个即将入栈的 Symbol。
+这里的 Lambda 函数提供下一个即将入栈的 `Token` 类型，在某些规则中被用于超前检查。
 
 以下方法的数字参数 `x` 都表示 Symbol 在当前规则的位置，第 1 个 Symbol 的位置是 1.
-- `Rule::isOptPatternEmpty(symbols, x);`：检查 Symbol 是否填充；
-- `Rule::Move<AstNode>(symbols, x)`：将 Symbol 以类型 AstNode 提取；
-- `Rule::GetTokenType(symbols, x);`：获取与 Symbol 的 TokenType；
+- `IsOptPatternEmpty(x)`：检查 Symbol 是否填充；
+- `Move<AstNode>(x)`：将 Symbol 以类型 AstNode 提取；
+- `PatternTokenTypeGet(x)`：获取 Symbol 的 TokenType；
+
+以上均为 `Parser` 的成员方法，直接在规则回调中调用。
 
 当返回值涉及非 AstNode 类型时（如 nullptr），应该手动标记返回类型 `-> ASTNODE`.
 
@@ -52,29 +54,29 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
             SymbolPattern({ AT::IdExpr, AT::TypeExpr }),
             AT::BlockExpr
         },
-        [](SS& symbols, auto) -> ASTNODE {
+        [this](auto) -> ASTNODE {
             std::string name = "";
-            if (!Rule::isOptPatternEmpty(2))
-                name = Rule::Move<IdExpr>(symbols, 2)->name_;
+            if (!IsOptPatternEmpty(2))
+                name = Move<IdExpr>(2)->name_;
 
-            if (Rule::is(symbols, 7, AT::IdExpr)) {
+            if (IsPattern(7, AT::IdExpr)) {
                 return std::make_unique<FnExpr>(
                     name,
                     std::make_unique<TypeExpr>(
-                        Rule::Move<IdExpr>(symbols, 7)->name_,
+                        Move<IdExpr>(7)->name_,
                         nullptr,
                         false
                     ),
-                    Pack2Exprs(symbols, 4),
-                    Rule::Move<BlockExpr>(symbols, 8)
+                    Pack2Exprs(*this, 4),
+                    Move<BlockExpr>(8)
                 );
             }
-            if (Rule::is(symbols, 7, AT::TypeExpr)) {
+            if (IsPattern(7, AT::TypeExpr)) {
                 return std::make_unique<FnExpr>(
                     name,
-                    Rule::Move<TypeExpr>(symbols, 7),
-                    Pack2Exprs(symbols, 4),
-                    Rule::Move<BlockExpr>(symbols, 8)
+                    Move<TypeExpr>(7),
+                    Pack2Exprs(*this, 4),
+                    Move<BlockExpr>(8)
                 );
             }
 
@@ -118,7 +120,6 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | - | - | - |
 | `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
 | `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
-| `( Expr )` | Expr | 括号表达式 |
 
 函数调用和方法调用作为独立语句时，会先归约为 `ExprStmt` 再参与执行。
 
@@ -129,6 +130,12 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `fn Id? ( Exprs? ) -> <Id, TypeExpr> BlockExpr` | FnExpr | 函数表达式（声明返回类型） |
 | `fn Id? ( Exprs? ) BlockExpr` | FnExpr | 函数表达式（缺省返回类型） |
 | `return Expr? ;` | ReturnSignalStmt | 返回语句 |
+
+#### 表达式
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `( Expr )` | Expr | 括号表达式 |
 
 #### 运算符
 
@@ -145,6 +152,8 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `Expr <RelationOper> Expr` | OperExpr | 二元关系运算（`Gt` / `Lt` / `Ge` / `Le` / `Eq` / `Neq`） |
 | `Expr <LogicalOper> Expr` | OperExpr | 二元逻辑运算（`And` / `Or`） |
 
+上表按运算符分类列举；实际实现中，所有二元运算由一条规则统一匹配，一元 `-` / `!` 由另一条规则匹配，再依运算符选择 `OperType`。
+
 #### 引用
 
 | 模式 | 产生节点 | 说明 |
@@ -155,7 +164,6 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `[ Expr ]` | ArrayExpr | 数组字面量（单元素） |
 | `[ Exprs? ]` | ArrayExpr | 数组字面量（零或无限多元素） |
 
 #### 范围
@@ -182,11 +190,11 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `for ( Id In Expr ) Stmt` | ForStmt | 遍历语句 |
-| `while ( Expr ) Stmt` | WhileStmt | 遍历语句 |
+| `while ( Expr ) Stmt` | WhileStmt | 条件循环语句 |
 | `break ;` | LoopSignalStmt | 退出当前循环 |
 | `continue ;` | LoopSignalStmt | 跳过本次遍历 |
 
-`if` 和 `for` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
+`if`、`elif`、`else`、`for`、`while` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
 
 #### 语句
 
@@ -211,13 +219,21 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 - **suffix_delay**：下一个 `Token` 命中集合时，延迟规约；
 - **suffix_allow**：下一个 `Token` 不在集合中时，延迟规约。
 
-例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for` 关键字之后会延迟规约，保留括号以构成结构作用。
+例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for`/`while` 关键字之后会延迟规约，保留括号以构成结构作用；此外在下一个 `Token` 为 `{` 或 `->` 时也会延迟。
 
 一元运算符（`-` `!`）在前一个符号是表达式时会延迟规约，避免 `x - y` 被错误解析为 `x -y`。
 
 ### Token 重写
 
 分析开始前，Parser 会先将 `Token` 流中的标识符重写为对应的关键字类型，使关键字更早地以正确的 `TokenType` 进入符号栈。
+
+### Token 转 Symbol
+
+Shift 时，字面量类 `Token` 会被转换为对应的 `Ast` 节点：`Id` → `IdExpr`、`true`/`false` → `BoolConst`、`Number` → `NumConst`、`Char` → `CharConst`、`String` → `StringConst`；其余 `Token` 保持原样。
+
+### 收尾
+
+处理完所有 `Token` 后，Parser 把符号栈中剩余的 `Ast` 节点折叠为 `Program`；若存在无法规约的符号则报错。
 
 ## 模式匹配
 

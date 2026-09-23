@@ -6,17 +6,15 @@
 
 ```
 s: string = "Hello Xero";
-v: stringview = s[1..3];        # "ell"
+v: stringview = s[1..3];        # "el"
 w: stringview = s[6..10];       # "Xero"
 ```
-
-范围使用 `..`（不含上限）或 `..=`（含上限）。
 
 ## 运算
 
 ### 选择
 
-使用选择运算符 `[]`，在视图上选择元素。
+使用选择运算符 `[]`，在视图上选择元素，单个下标返回 `char` 的引用 `char&` 。
 
 ```
 v: stringview = s[1..3];
@@ -47,16 +45,12 @@ for (x in v) {
 | 方法 | 说明 |
 | - | - |
 | `len` | 返回视图长度 |
-| `to_string` | 转换为 `string` |
 
 ```
 v: stringview = s[1..3];
-println(v.len());               # 3
-t: string = v.to_string();
+println(v.len());               # 2
+t: string = v;                  # "el"
 ```
-
-> [!NOTE]
-> 这些方法由已废除的 Xengine 实现，将在 Xcompiler 逐步补全。
 
 ## 类型转换
 

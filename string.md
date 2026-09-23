@@ -55,16 +55,16 @@ b: bool = "abc" != "xyz";       # true
 
 ### 选择
 
-使用选择运算符 `[]`，选择元素。因为元素类型固定为 `char`，单个下标返回 `char`。
+使用选择运算符 `[]`，选择元素。因为元素类型固定为 `char`，单个下标返回 `char` 的引用（`char&`）。
 
 ```
 s: string = "Hello";
 c: char = s[0];                 # 'H'
-v: stringview = s[1..3];        # "ell"
+v: stringview = s[1..3];        # "el"
 ```
 
-- 单个下标 `s[i]` 返回 `char`
-- 范围 `s[l..r]` 返回 `stringview`
+- 单个下标 `s[i]` 返回 `char` 的引用 `char&`；
+- 范围 `s[l..r]` 返回 `stringview`；
 
 ## 遍历
 
@@ -90,9 +90,6 @@ println(s.len());               # 5
 s.clear();
 println(s);                     # (空)
 ```
-
-> [!NOTE]
-> 这些方法由已废除的 Xengine 实现，将在 Xcompiler 逐步补全。
 
 ## 类型转换
 
