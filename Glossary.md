@@ -154,3 +154,27 @@
 | 语义类型 | Resolved Type | `resolved_type_` |
 | 类型兼容 | Type Compatibility | `IsAstTypeCompatible` |
 | 可视化输出 | Visualized Output | `AstNode::Print` |
+
+### 语义分析 Sema
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 语义分析 | Semantic Analysis | `sema::Analyzer` |
+| 语义分析器 | Analyzer | `sema::Analyzer` |
+| 变量表 | Variable Table | `sema::VarTable` |
+| 内置函数注册 | Builtin Function Registration | `Analyzer::BuiltinFnRegister` |
+| 类型推断 | Type Inference | `Analyzer::Exec` |
+| 签名查找 | Signature Lookup | `Fn::SignLookup` |
+
+### 编译器 Xcompiler
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 编译器 | Xcompiler | `xcompiler::Xcompiler` |
+| 后端 | Backend | `xcompiler::Backend` |
+| 中间表示 | Intermediate Representation | `llvm::Module` |
+| IR 生成 | IR Generation | `IRGen::Exec` |
+| IR 输出 | IR Output | `Backend::IROutput` |
+| IR 优化 | IR Optimization | `Optimizer::Run` |
+| 目标代码 | Object Code | `Backend::ObjectCodeOutput` |
+| 链接 | Link | `Xcompiler::Run` |
