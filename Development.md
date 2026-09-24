@@ -1,6 +1,4 @@
-## 构建
-
-Xero 使用 CMake 配合 MinGW-w64 进行编译。
+## 依赖
 
 ### 构建技术
 
@@ -22,7 +20,7 @@ Xero 使用 CMake 配合 MinGW-w64 进行编译。
 
 Debug 与 Release 使用不同的 CMake 配置，分别输出到 `build-debug/` 与 `build-release/`。
 
-以下任务均以 `example/main.xe` 作为源代码文件，编译成功后自动启动生成的程序。你可以参照这些任务并仿写。
+以下任务均以 `example/main.xe` 作为源代码文件，以 Release 为例，编译成功后自动启动生成的程序。你可以参照这些任务并仿写。
 
 ### `Debug Xero`：
 ```json
