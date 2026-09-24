@@ -4,6 +4,7 @@
   - [快速入门 Getting-Started](./Getting-Started)
   - [技术路线 Roadmap](./Roadmap)
   - [版本发行日志 Release-Notes](./Release-Notes)
+  - [全文术语 Glossary](./Glossary)
 
 - 语言
   - [语言规范 Language-Specification](./Language-Specification)
