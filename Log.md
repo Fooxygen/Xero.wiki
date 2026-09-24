@@ -58,7 +58,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"undefined type '{}'"` | 未定义类型 `name` |
 | `[err]` | `"unresolved binding type '{}'"` | 未解析绑定类型 `T` |
 | `[err]` | `"redefinition of type '{}'"` | 重定义类型 `i32` |
-| `[err]` | `"invalid basic type '{}'"` | 无效的基础类型 `array[=i32=]` |
+| `[err]` | `"invalid basic type '{}'"` | 无效的基本类型 `array[=i32=]` |
 | `[err]` | `"invalid type parameter '{}'"` | 无效的参数化类型的参数 `i32` |
 | `[err]` | `"invalid float format '{}'"` | 无效的浮点数格式 `3.14.15926` |
 | `[err]` | `"numeric overflow '{}'"` | 数字 `3.9999999999999999999999999999999999` 溢出 |

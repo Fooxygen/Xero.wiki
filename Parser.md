@@ -1,13 +1,13 @@
-Parser（语法分析器）是 Xero 工具链的第二阶段。它消费 Lexer 产生的 `Token` 流，构建出 `Ast` 表达程序结构。
+语法分析 Parser 是 Xero 工具链的第二阶段。它消费 Lexer 产生的 `Token` 流，构建出 `Ast` 表达程序结构。
 
-## Shift-Reduce 语法分析
+## 语法分析 Shift-Reduce
 
 Xero 使用自底向上的 Shift-Reduce 分析引擎。核心操作只有两个：
 
 - **Shift**：移入，即读取下一个 `Token`，压入符号栈；遇到 `{` / `}` 时会折叠块作用域，把其中的符号包成 `BlockExpr`；
 - **Reduce**：规约，即匹配符号栈后缀的特定模式，替换为更高层的 `Ast` 节点；
 
-Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用规约规则直到无法再匹配。
+Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用语法规则直到无法再匹配。
 
 ## 语法规则
 
@@ -26,7 +26,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 #### Symbols
 其次是在大花括号内完成定义，通过 RuleAdd 函数。PATS 是 SymbolPattern 的初始化列表，TT 表示 TokenType，AT 表示 AstType。
 
-单独书写这两种 Type 时，会自动构造 SymbolPattern，被定义为单个匹配 Symbol；而使用 SymbolPattern({}) 构造的是必选多选一匹配 Symbol；使用 SymbolPattern::Opt({}) 构造的是可选多选一匹配 Symbol。
+单独书写这两种 Type 时，会自动构造 SymbolPattern，被定义为单个匹配 Symbol；而使用 SymbolPattern({}) 构造的是多选模式；使用 SymbolPattern::Opt({}) 构造的是可选模式。
 
 #### Reduce
 这里的 Lambda 函数提供下一个即将入栈的 `Token` 类型，在某些规则中被用于超前检查。
@@ -191,8 +191,8 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | - | - | - |
 | `for ( Id In Expr ) Stmt` | ForStmt | 遍历语句 |
 | `while ( Expr ) Stmt` | WhileStmt | 条件循环语句 |
-| `break ;` | LoopSignalStmt | 退出当前循环 |
-| `continue ;` | LoopSignalStmt | 跳过本次遍历 |
+| `break ;` | LoopSignalStmt | 跳出整个循环 |
+| `continue ;` | LoopSignalStmt | 跳过本次循环 |
 
 `if`、`elif`、`else`、`for`、`while` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
 
@@ -214,10 +214,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 每条规则可以附加前置（prefix）或后置（suffix）条件，控制规约的延迟：
 
-- **prefix_delay**：待规约序列之前的符号命中集合时，延迟规约；
-- **prefix_allow**：待规约序列之前的符号不在集合中时，延迟规约；
-- **suffix_delay**：下一个 `Token` 命中集合时，延迟规约；
-- **suffix_allow**：下一个 `Token` 不在集合中时，延迟规约。
+- **前缀延迟规约 `prefix_delay`**：待规约序列之前的符号命中集合时，延迟规约；
+- **前缀准许规约 `prefix_allow`**：待规约序列之前的符号不在集合中时，延迟规约；
+- **后缀延迟规约 `suffix_delay`**：下一个 `Token` 命中集合时，延迟规约；
+- **后缀准许规约 `suffix_allow`**：下一个 `Token` 不在集合中时，延迟规约。
 
 例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for`/`while` 关键字之后会延迟规约，保留括号以构成结构作用；此外在下一个 `Token` 为 `{` 或 `->` 时也会延迟。
 
@@ -227,13 +227,9 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 分析开始前，Parser 会先将 `Token` 流中的标识符重写为对应的关键字类型，使关键字更早地以正确的 `TokenType` 进入符号栈。
 
-### Token 转 Symbol
-
-Shift 时，字面量类 `Token` 会被转换为对应的 `Ast` 节点：`Id` → `IdExpr`、`true`/`false` → `BoolConst`、`Number` → `NumConst`、`Char` → `CharConst`、`String` → `StringConst`；其余 `Token` 保持原样。
-
 ### 收尾
 
-处理完所有 `Token` 后，Parser 把符号栈中剩余的 `Ast` 节点折叠为 `Program`；若存在无法规约的符号则报错。
+处理完所有 `Token` 后，Parser 把符号栈中剩余的 `Ast` 节点折叠为根节点 `Program`。若存在无法规约的符号则报错。
 
 ## 模式匹配
 
