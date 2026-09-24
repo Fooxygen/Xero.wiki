@@ -99,3 +99,58 @@
 | 方法调用 | Method Call | `MethodCallExpr` |
 | 方法签名 | Method Signature | `FnSign` |
 | 方法实现 | Method Implementation | `FnImpl` |
+
+## 工具链
+
+### 词法分析 Lexer
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 词法分析 | Lexical Analysis | `lexer::Lexer` |
+|  | Token | `Token` |
+|  | Token Stream | `Lexer::tokens_` |
+|  | Token Type | `Token::Type` |
+|  | Lexeme | `Token::lexeme_` |
+| 源码位置 | Source Location | `Loc` |
+| 行号 | Line | `Loc::line_` |
+| 列号 | Column | `Loc::col_` |
+|  | Token Scan | `Lexer::TokenNext` |
+|  | Token Generation | `Lexer::TokenGen` / `Lexer::TokensGen` |
+
+### 语法分析 Parser
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 语法分析 | Syntax Analysis | `parser::Parser` |
+| 移入 | Shift | `Parser::Shift` |
+| 规约 | Reduce | `Parser::ReduceTry` |
+| 符号 | Symbol | `parser::Symbol` |
+| 符号栈 | Symbol Stack | `Parser::symbols_` |
+| 符号模式 | Symbol Pattern | `parser::SymbolPattern` |
+| 语法规则 | Grammar Rule | `parser::Rule` |
+| 规约回调 | Reduce Callback | `Rule::ReduceCallback` |
+| 多选模式 | Alternative Pattern | `SymbolPattern({})` |
+| 可选模式 | Optional Pattern | `SymbolPattern::Opt({})` |
+| 前缀延迟规约 | Prefix Delay | `Rule::prefix_delay_` |
+| 前缀准许规约 | Prefix Allow | `Rule::prefix_allow_` |
+| 后缀延迟规约 | Suffix Delay | `Rule::suffix_delay_` |
+| 后缀准许规约 | Suffix Allow | `Rule::suffix_allow_` |
+| Token 重写 | Token Rewrite | `Parser::TokenRewrite` |
+| Token 转符号 | Token to Symbol | `Parser::Token2Symbol` |
+| 模式匹配 | Pattern Matching | `Rule::PatternsMatchTry` |
+| 移入位置 | Move Position | `Parser::move_positions_` |
+| 根节点 | Root Node | `Parser::root_` |
+| 块作用域 | Brace Scope | `Parser::scopes_brace_` |
+
+### 抽象语法树 Ast
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 抽象语法树节点 | Abstract Syntax Tree | `AstNode` |
+| 抽象语法树节点类型 | Node Type | `AstType` |
+| 表达式基类 | Expression Base | `Expr` |
+| 语句基类 | Statement Base | `Stmt` |
+| 字面量基类 | Literal Base | `Const` |
+| 语义类型 | Resolved Type | `resolved_type_` |
+| 类型兼容 | Type Compatibility | `IsAstTypeCompatible` |
+| 可视化输出 | Visualized Output | `AstNode::Print` |
