@@ -66,3 +66,36 @@
 | 转换方法 | Cast Method | `@cast` |
 | 赋值方法 | Assign Method | `@assign` |
 | 内部方法标记 | Internal Method Marker | `@` |
+
+#### 内存管理 Memory
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 内存方法 | Memory Method | `@copy` / `@release` |
+| 拷贝方法 | Copy Method | `@copy` |
+| 释放方法 | Release Method | `@release` |
+| 右值 | Right Value | 无 |
+| 左值 | Left Value | 无 |
+
+### 函数与方法 Fn-and-Method
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 函数 | Function | `sema::Fn` |
+| 函数签名 | Function Signature | `sema::FnSign` |
+| 函数表 | Function Table | `sema::FnTable` |
+| 函数调用方类型 | Function Caller Type | `FnSign::caller_type_` |
+| 函数返回类型 | Function Return Type | `FnSign::return_type_` |
+| 函数定长参数段 | Function Fixed Parameter Segment | `FnSign::params_type_fix_` |
+| 函数变长参数段 | Function Variadic Parameter Segment | `FnSign::params_type_var_` |
+| 函数修饰符 | Function Modifier | `FnModifier` |
+| 函数重载 | Function Overload | `Fn::SignAdd` / `Fn::SignLookup` |
+| 函数参数 | Function Argument | `Arg` |
+| 函数实现 | Function Implementation | `FnImpl` |
+| 原生函数实现 | Native Function Implementation | `NativeFnImpl` |
+| 语言函数实现 | Language Function Implementation | `LangFnImpl` |
+| 函数实现表 | Function Implementation Table | `FnImplTable` |
+| 方法 | Method | `MethodCallExpr` |
+| 方法调用 | Method Call | `MethodCallExpr` |
+| 方法签名 | Method Signature | `FnSign` |
+| 方法实现 | Method Implementation | `FnImpl` |
