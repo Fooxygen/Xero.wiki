@@ -1,6 +1,4 @@
-## 依赖
-
-### 构建
+## 构建
 
 | 类别 | 技术 | 版本 |
 | - | - | - |
@@ -9,70 +7,36 @@
 | 构建工具 | Ninja | 1.13.2 |
 | 编译工具链 | MinGW-w64 | 16.1.0 |
 
-### 依赖
+## 依赖
+
 | 模块 | 任务 | 版本 |
 | - | - | - |
-| LLVM | IR 优化、目标文件生成 | 22.1.8 |
+| LLVM | IR 优化、目标代码生成 | 22.1.8 |
+| toml++ | 配置文件解析 | 3.4.0 |
 
-## 编译与启动
+## 编译与运行
 
 > 暂只提供 **Visual Studio Code** 环境的参考步骤。
 
-Debug 与 Release 使用不同的 CMake 配置，分别输出到 `build-debug/` 与 `build-release/`。
+### 编译
 
-以下任务均以 `example/main.xe` 作为源代码文件，以 Release 为例，编译成功后自动启动生成的程序。你可以参照这些任务并仿写。
+分为 **Debug** 和 **Release** 预设。
 
-### `Debug Xero`：
-```json
-{
-    "label": "Debug Xero",
-    "type": "shell",
-    "command": [
-        "${workspaceFolder}/build-debug/bin/xero.exe",
-        "${workspaceFolder}/example/main.xe",
-        "&&",
-        "${workspaceFolder}/build-debug/bin/build/main/main.exe"
-    ],
-    "options": {
-        "cwd": "${workspaceFolder}/build-debug/bin",
-        "shell": {
-            "executable": "cmd.exe",
-            "args": ["/d", "/c"]
-        }
-    }
-}
-```
+可执行程序位于 `build-{xero-profile}/bin/xero.exe`
 
-### `Debug Xero (Token and Ast)`：
+### 运行
 
-需要输出 Token 流与抽象语法树时使用
+#### 编译示例项目
 
-```json
-{
-    "label": "Debug Xero (Token and Ast)",
-    "type": "shell",
-    "command": [
-        "${workspaceFolder}/build-debug/bin/xero.exe",
-        "${workspaceFolder}/example/main.xe",
-        "--tok",
-        "--ast",
-        "&&",
-        "${workspaceFolder}/build-debug/bin/build/main/main.exe"
-    ],
-    "options": {
-        "cwd": "${workspaceFolder}/build-debug/bin",
-        "shell": {
-            "executable": "cmd.exe",
-            "args": ["/d", "/c"]
-        }
-    }
-}
-```
+使用 `tasks.json` 中的任务：
+- **Xero Debug**：使用 **Debug** 预设的 Xero 编译示例项目；
+- **Xero Release**：使用 **Release** 预设的 Xero 编译示例项目；
 
-Release 版本对应 `Release Xero` 与 `Release Xero (Token and Ast)` 任务。
+#### 运行示例产物
 
-### 输出
+使用 `tasks.json` 中的任务：
+- **Example Debug**：快捷启动 `example/build/debug/example.exe`；
+- **Example Release**：快捷启动 `example/build/release/example.exe`；
 
-可执行文件位于 `build-release/bin/xero.exe`。
-
-编译产物输出到 `build-<config>/bin/build/main/main.exe`。
+> [!WARNING]
+> 项目配置文件里的 `profile` 决定优化级别与产物目录，与用哪个 Xero 预设编译无关。

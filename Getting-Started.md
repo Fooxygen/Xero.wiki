@@ -1,12 +1,27 @@
-本指南将带你完成 Xero 的构建并运行第一个程序（以编译为 Release 为例）。
+本指南将带你构建 Xero 工具链，并创建一个 Xero 项目。
 
-## 构建项目
+## 编译
 
-按照 [Development](./Development) 中的步骤编译 Xero。构建完成后可执行文件位于 `build-release/bin/xero.exe`。
+按照 [Development](./Development) 中的步骤构建 Xero 工具链。
 
-## 编写第一个程序
+## 项目结构
 
-创建一个 `.xe` 后缀的 Xero 源代码文件：
+```
+{proj}/
+├── main.xe                     # 源代码
+├── xero.project.toml           # 项目配置文件
+└── build/                      # 构建产物
+    └── {proj-profile}/
+        ├── ir/
+        │   └── {proj}.ll       # 中间文件
+        ├── obj/
+        │   └── {proj}.o        # 目标文件
+        └── {proj}.exe          # 可执行程序
+```
+
+## 编写一个程序
+
+编写以 `.xe` 为后缀的 Xero 源代码文件：
 
 ```
 fn main() {
@@ -19,13 +34,8 @@ fn main() {
 
 ## 运行
 
-运行 Xero 时以命令行参数传入源代码文件路径：
+以命令行参数传入项目配置文件的路径：
 
 ```
-./build-release/bin/xero.exe <path> [options]
+./build-{xero-profile}/bin/xero.exe <xero.project.toml>
 ```
-
-可通过选项输出调试信息：
-
-- `--tok` / `-t`：输出 Lexer 词法解析生成的 `Token` 流；
-- `--ast` / `-a`：输出 Parser 语法解析生成的抽象语法树；

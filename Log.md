@@ -20,8 +20,20 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `[err]` | `"empty file path"` | 文件路径为空 |
 | `[err]` | `"failed to open file '{}'"` | 打开文件失败 |
-| `[err]` | `"usage: xero.exe <file.xe> [--ast] [--tok]"` | 缺少命令行参数 |
+| `[err]` | `"usage: xero.exe <xero.project.toml>"` | 缺少命令行参数 |
 | `[err]` | `"unexpected error: {}"` | 未预期的异常 |
+
+## `Config`
+
+| 分类 | 信息 | 示例 |
+| - | - | - |
+| `[err]` | `"failed to parse {} as config of project: {}"` | 解析项目配置文件失败 |
+| `[err]` | `"project: field 'name' must not be empty"` | 项目名缺失或为空 |
+| `[err]` | `"project: field 'entry' must not be empty"` | 入口文件缺失或为空 |
+| `[err]` | `"project: field 'entry' must be an existing file"` | 入口文件不存在 |
+| `[err]` | `"project: field 'profile' must not be empty"` | 预设缺失或为空 |
+| `[err]` | `"project.profile: failed to find '{}'"` | 预设未在 `[profiles]` 中定义 |
+| `[err]` | `"project.build: field 'path' must not be empty"` | 产物路径缺失或为空 |
 
 ## `Lexer`
 
@@ -77,7 +89,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `[err]` | `"failed to lookup target: {}"` | 查找目标平台失败 |
 | `[err]` | `"empty file path"` | 输出文件路径为空 |
-| `[err]` | `"failed to open file '{}'"` | 打开文件失败 `build/main/obj/main.o` |
+| `[err]` | `"failed to open file '{}'"` | 打开文件失败 `build/{proj-profile}/obj/{proj}.o` |
 | `[err]` | `"failed to generate object code"` | 目标代码生成失败 |
 | `[err]` | `"failed to find g++"` | 找不到 `g++` 链接器 |
 | `[err]` | `"failed to link object file"` | 链接目标文件失败 |
@@ -93,4 +105,4 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"redefinition implementation of method {} for type '{}', signature is {}"` | 类型 `i32` 重复注册方法实现 `@minus`，签名是 `(i32, i32)` |
 | `[err]` | `"undefined implementation of function '{}', signature it attempts to obtain is {}"` | 未注册签名 `(i32, i32)` 的函数实现 |
 | `[err]` | `"cannot cast type from '{}' to '{}'"` | 无法从 `i64` 转换为 `i32` |
-| `[err]` | `"'break' or 'continue' outside of loop"` | `break` 或 `countinue` 不能位于循环外 |
+| `[err]` | `"'break' or 'continue' outside of loop"` | `break` 或 `continue` 不能位于循环外 |

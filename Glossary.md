@@ -1,6 +1,12 @@
 # 全文术语
 
-全文术语汇总 Wiki 各页面出现的术语。
+全文术语汇总 Wiki 各页面出现的术语、命令占位符。
+
+## 命令占位符
+
+- 均以 `{xero-profile}`，表示构建 Xero 工具链所使用的预设；
+- 均以 `{proj-profile}`，表示项目配置文件使用的预设；
+- 均以 `{proj}`，表示项目名称；
 
 ## 语言
 
@@ -74,8 +80,8 @@
 | 内存方法 | Memory Method | `@copy` / `@release` |
 | 拷贝方法 | Copy Method | `@copy` |
 | 释放方法 | Release Method | `@release` |
-| 右值 | Right Value | 无 |
-| 左值 | Left Value | 无 |
+| 右值 | Right Value |  |
+| 左值 | Left Value |  |
 
 ### 函数与方法 Fn-and-Method
 
@@ -177,4 +183,5 @@
 | IR 输出 | IR Output | `Backend::IROutput` |
 | IR 优化 | IR Optimization | `Optimizer::Run` |
 | 目标代码 | Object Code | `Backend::ObjectCodeOutput` |
+| 目标文件 | Object File |  |
 | 链接 | Link | `Xcompiler::Run` |
