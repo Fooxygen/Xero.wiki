@@ -1,6 +1,6 @@
 ## 依赖
 
-### 构建技术
+### 构建
 
 | 类别 | 技术 | 版本 |
 | - | - | - |
@@ -9,14 +9,14 @@
 | 构建工具 | Ninja | 1.13.2 |
 | 编译工具链 | MinGW-w64 | 16.1.0 |
 
-### 框架
+### 依赖
 | 模块 | 任务 | 版本 |
 | - | - | - |
 | LLVM | IR 优化、目标文件生成 | 22.1.8 |
 
 ## 编译与启动
 
-> 暂只提供 Visual Studio Code 环境的参考步骤。
+> 暂只提供 **Visual Studio Code** 环境的参考步骤。
 
 Debug 与 Release 使用不同的 CMake 配置，分别输出到 `build-debug/` 与 `build-release/`。
 
