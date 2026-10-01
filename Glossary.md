@@ -1,12 +1,12 @@
 # 全文术语
 
-全文术语汇总 Wiki 各页面出现的术语、命令占位符。
+全文术语汇总 Wiki 各页面出现的术语、占位符。
 
-## 命令占位符
+## 占位符
 
-- 均以 `{xero-profile}`，表示构建 Xero 工具链所使用的预设；
-- 均以 `{proj-profile}`，表示项目配置文件使用的预设；
-- 均以 `{proj}`，表示项目名称；
+- `{xero-profile}`：构建 Xero 工具链所使用的预设；
+- `{proj-profile}`：项目配置文件使用的预设；
+- `{proj}`：项目名称；
 
 ## 语言
 
@@ -172,11 +172,11 @@
 | 类型推断 | Type Inference | `Analyzer::Exec` |
 | 签名查找 | Signature Lookup | `Fn::SignLookup` |
 
-### 编译器 Xcompiler
+### 代码生成 Xcompiler
 
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
-| 编译器 | Xcompiler | `xcompiler::Xcompiler` |
+| 代码生成 | Xcompiler | `xcompiler::Xcompiler` |
 | 后端 | Backend | `xcompiler::Backend` |
 | 中间表示 | Intermediate Representation | `llvm::Module` |
 | IR 生成 | IR Generation | `IRGen::Exec` |

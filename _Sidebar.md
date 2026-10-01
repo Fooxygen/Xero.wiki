@@ -27,7 +27,7 @@
   - [语法分析 Parser](./Parser)
   - [抽象语法树 Ast](./Ast)
   - [语义分析 Sema](./Sema)
-  - [编译器 Xcompiler](./Xcompiler)
+  - [代码生成 Xcompiler](./Xcompiler)
   - [日志系统 Log](./Log)
   - [语法高亮 Syntax-Highlighting](./Syntax-Highlighting)
 

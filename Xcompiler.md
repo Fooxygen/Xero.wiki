@@ -1,10 +1,8 @@
 <img src="https://cdn.jsdelivr.net/gh/Fooxygen/Xero@main/docs/images/brand_xcompiler.png" style="margin=0">
 
-# 编译器
+# 代码生成
 
-编译器 Xcompiler 是 Xero 唯一的执行后端，基于 LLVM 构建。
-
-它接收 Sema 处理过的 `Ast` 与函数表，生成中间表示（IR），优化后产出目标代码，并链接为可执行程序。
+代码生成 Xcompiler 基于 LLVM 构建，接收 Sema 处理过的 `Ast` 与函数表，生成 IR，经 LLVM 优化后产出目标代码，并由链接器链接为可执行程序。
 
 ## 流水线
 
