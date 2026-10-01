@@ -1,5 +1,3 @@
-<img src="https://cdn.jsdelivr.net/gh/Fooxygen/Xero@main/docs/images/brand_xcompiler.png" style="margin=0">
-
 # 代码生成
 
 代码生成 Xcompiler 基于 LLVM 构建，接收 Sema 处理过的 `Ast` 与函数表，生成 IR，经 LLVM 优化后产出目标代码，并由链接器链接为可执行程序。
