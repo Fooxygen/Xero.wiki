@@ -6,18 +6,7 @@
 
 ## 项目结构
 
-```
-{proj}/
-├── main.xe                     # 源代码
-├── xero.project.toml           # 项目配置文件
-└── build/                      # 构建产物
-    └── {proj-profile}/
-        ├── ir/
-        │   └── {proj}.ll       # 中间文件
-        ├── obj/
-        │   └── {proj}.o        # 目标文件
-        └── {proj}.exe          # 可执行程序
-```
+请参阅 [项目结构](./ProjectStructure) 并建立相关文件和文件夹。
 
 ## 编写一个程序
 
@@ -59,8 +48,6 @@ print_ast    = false    # false
 ```
 
 配置中提供了预设 `debug` 和 `release`，`profile` 字段中已指定使用 `debug`。若要调试，可调整 `diag` 中字段的值。
-
-关于项目配置文件格式，请参阅 [项目]().
 
 ## 运行
 

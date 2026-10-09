@@ -1,0 +1,66 @@
+Xero 项目由项目根下的 `xero.project.toml` 配置，相对路径均以该文件所在目录为基准。配置分为基本、预设、构建与诊断四层。
+
+## 示例
+
+```
+name    = "example"
+profile = "debug"
+modules = [
+    "main.xe"
+]
+
+[profiles.debug]
+opt_level = "o0"
+
+[profiles.release]
+opt_level = "o3"
+
+[build]
+path    = "build"
+emit_ir = true
+
+[diag]
+print_tokens = false
+print_ast    = false
+```
+
+## 基本 Basic
+
+| 字段 | 说明 | 类型 | 默认值 |
+| - | - | - | - |
+| `name` | 项目名 | `string` | |
+| `profile` | 当前使用的预设 | `string` | |
+| `modules` | 参与编译的模块 | `array<string>` | |
+
+## 预设 Profile
+
+`profiles` 下的每个表为一个预设，表名即预设名，由 `profile` 选用。
+
+| 字段 | 说明 | 类型 | 默认值 |
+| - | - | - | - |
+| `opt_level` | 优化级别 | `string` | `o0` |
+
+### `opt_level` 的可选值
+
+| 值 | 说明 |
+| - | - |
+| `o0` | 不优化 |
+| `o1` | 轻度优化 |
+| `o2` | 中度优化 |
+| `o3` | 高度优化 |
+| `os` | 以体积为优先优化 |
+| `oz` | 更激进地以体积为优先优化 |
+
+## 构建 Build
+
+| 字段 | 说明 | 类型 | 默认值 |
+| - | - | - | - |
+| `path` | 产物目录 | `string` | |
+| `emit_ir` | 是否输出中间文件 | `bool` | `true` |
+
+## 诊断 Diag
+
+| 字段 | 说明 | 类型 | 默认值 |
+| - | - | - | - |
+| `print_tokens` | 是否打印 Token 流 | `bool` | `false` |
+| `print_ast` | 是否打印 Ast | `bool` | `false` |

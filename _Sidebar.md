@@ -6,6 +6,10 @@
   - [技术路线 Roadmap](./Roadmap)
   - [版本发行日志 Release-Notes](./Release-Notes)
 
+- 项目
+  - [项目结构 ProjectStructure](./ProjectStructure)
+  - [项目配置 ProjectConfig](./ProjectConfig)
+
 - 语言
   - [语言规范 Language-Specification](./Language-Specification)
   - [命名规范 Naming-Specification](./Naming-Specification)
