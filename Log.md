@@ -1,6 +1,6 @@
-Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时的状态信息。以下按模块列出所有实际出现的日志。
+Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时的状态信息。以下按流水线阶段列出所有实际出现的日志。
 
-日志输出会标注模块，错误与警告可附带源码位置（行列）。
+日志输出会标注流水线阶段，错误与警告可附带源码位置（行列）。
 
 ## 日志级别
 
@@ -12,7 +12,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `LogErr` | `[err]` | 错误 |
 | `LogDone` | ` done` | 阶段完成 |
 
-日志格式为 `[模块][行列][标签] 信息`；阶段完成日志省略行列与标签，输出为 `[模块] done`。各标签以不同颜色区分。
+日志格式为 `[阶段][行列][标签] 信息`，各标签以不同颜色区分。
 
 ## `File`
 
@@ -29,9 +29,9 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `[err]` | `"failed to parse {} as config of project: {}"` | 解析项目配置文件失败 |
 | `[err]` | `"project: field 'name' must not be empty"` | 项目名缺失或为空 |
-| `[err]` | `"project: field 'entry' must not be empty"` | 入口文件缺失或为空 |
-| `[err]` | `"project: field 'entry' must be an existing file"` | 入口文件不存在 |
-| `[err]` | `"project: field 'profile' must not be empty"` | 预设缺失或为空 |
+| `[err]` | `"project: field 'modules' must not be empty"` | 模块组缺失或为空 |
+| `[err]` | `"project.modules: '{}' is not an existing file"` | 模块不存在 |
+| `[err]` | `"project.modules: '{}' is already listed"` | 模块已列出 |
 | `[err]` | `"project.profile: failed to find '{}'"` | 预设未在 `[profiles]` 中定义 |
 | `[err]` | `"project.build: field 'path' must not be empty"` | 产物路径缺失或为空 |
 
@@ -82,6 +82,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `[err]` | `"cannot reference a non-referenceable value"` | 对字面量等不可引用值取引用 |
 | `[err]` | `"reference type must be initialized with a value"` | 引用类型声明未带初始值 |
 | `[err]` | `"cannot assign non-reference value to reference type '{}'"` | 用非标识符初始化引用类型 `i32&` |
+| `[err]` | `"parameter of function must be a declaration, not '{}'"` | 函数参数必须为声明式，而不是 `name` |
 
 ## `Xcompiler`
 

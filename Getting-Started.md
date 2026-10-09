@@ -32,6 +32,36 @@ fn main() {
 }
 ```
 
+## 编写项目配置文件
+
+编写以 `xero.project.toml` 为名称的项目配置文件：
+
+```
+name    = "example"
+profile = "debug"
+modules = [
+    "main.xe"
+]
+
+[profiles.debug]
+opt_level = "o0"        # "o0"
+
+[profiles.release]
+opt_level = "o3"
+
+[build]
+path    = "build"       # "build"
+emit_ir = true          # true
+
+[diag]
+print_tokens = false    # false
+print_ast    = false    # false
+```
+
+配置中提供了预设 `debug` 和 `release`，`profile` 字段中已指定使用 `debug`。若要调试，可调整 `diag` 中字段的值。
+
+关于项目配置文件格式，请参阅 [项目]().
+
 ## 运行
 
 以命令行参数传入项目配置文件的路径：
