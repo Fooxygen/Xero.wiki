@@ -54,5 +54,5 @@ print_ast    = false    # false
 以命令行参数传入项目配置文件的路径：
 
 ```
-./build-{xero-profile}/bin/xero.exe <xero.project.toml>
+./build-{xero-profile}/bin/xero.exe xero.project.toml
 ```

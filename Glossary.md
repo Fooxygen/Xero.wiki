@@ -8,41 +8,90 @@
 - `{proj-profile}`：项目配置文件使用的预设；
 - `{proj}`：项目名称；
 
+## 项目
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 项目 | Project | `ProjectConfig` |
+| 项目配置文件 | Project Config File | `xero.project.toml` |
+| 项目配置加载 | Project Config Load | `Config::ProjectConfigLoad` |
+| 项目根目录 | Project Root | `ProjectConfig::root_` |
+| 预设 | Profile | `ProjectConfig::Profile` |
+| 构建 | Build | `ProjectConfig::Build` |
+| 诊断 | Diagnostic | `ProjectConfig::Diag` |
+
 ## 语言
 
 ### 语言规范 Language-Specification
 
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
-| 语句 | Statement | `Stmt` |
 | 行注释 | Line Comment | `Lexer::TokenScanSingleComment` |
 | 块注释 | Block Comment | `Lexer::TokenScanMultiComment` |
-| 变量声明 | Variable Declaration | `DeclExpr` |
-| 变量赋值 | Variable Assignment | `AssignStmt` |
-| 函数调用 | Function Call | `FnCallExpr` |
-| 方法调用 | Method Call | `MethodCallExpr` |
-| 表达式语句 | Expression Statement | `ExprStmt` |
-| 块语句 | Block Statement | `BlockExpr` |
-| 条件语句 | Conditional Statement | `CondStmt` |
-| 遍历语句 | For Statement | `ForStmt` |
-| 循环语句 | Loop Control | `LoopSignalStmt` |
-| 跳出整个循环 | Break | `LoopSignal::Break` |
-| 跳过本次循环 | Continue | `LoopSignal::Continue` |
-| 函数 | Function | `Fn` |
-| 函数表达式 | Function Expression | `FnExpr` |
-| 返回语句 | Return Statement | `ReturnSignalStmt` |
-| 类型 | Type | `sema::Type` |
-| 字面量 | Literal | `Const` |
+| 关键字 | Keyword | `Token::Keyword` |
+| 标识符 | Identifier | `Token::Id` |
+| 类型定义 | Type | `sema::Type` |
+| 函数定义 | Function | `sema::Fn` |
 | 运算符 | Operator | `OperType` |
-| 算术运算符 | Arithmetic Operator | `ArithOper` |
-| 关系运算符 | Relational Operator | `RelationOper` |
-| 逻辑运算符 | Logical Operator | `LogicalOper` |
-| 范围运算符 | Range Operator | `RangeExpr` |
-| 选择运算符 | Selection Operator | `Pick` |
+| 算术运算符 | Arithmetic Operator | `Token::ArithOper` |
+| 关系运算符 | Relational Operator | `Token::RelationOper` |
+| 逻辑运算符 | Logical Operator | `Token::LogicalOper` |
+| 赋值运算符 | Assignment Operator | `Token::AssignOper` |
+| 范围运算符 | Range Operator | `Token::DotDot` / `Token::DotDotEq` |
+| 选择运算符 | Selection Operator | `OperType::Pick` |
 | 隐式类型提升 | Implicit Type Promotion | `TypeTable::Common` |
-| 标识符 | Identifier | `IdExpr` |
 | 作用域 | Scope | `VarTable` |
 | 迭代对象 | Iterable | `ForStmt::data_` |
+| 表达式 | Expression | `Expr` |
+| 字面量 | Literal | `Const` |
+| 语句 | Statement | `Stmt` |
+| 表达式列表 | Expression List | `Exprs` |
+| 块表达式 | Block Expression | `BlockExpr` |
+| 标识符表达式 | Identifier Expression | `IdExpr` |
+| 引用表达式 | Reference Expression | `RefExpr` |
+| 类型表达式 | Type Expression | `TypeExpr` |
+| 变量声明 | Variable Declaration | `DeclExpr` |
+| 运算表达式 | Operation Expression | `OperExpr` |
+| 范围表达式 | Range Expression | `RangeExpr` |
+| 数组字面量 | Array Literal | `ArrayExpr` |
+| 函数调用 | Function Call | `FnCallExpr` |
+| 方法调用 | Method Call | `MethodCallExpr` |
+| 函数表达式 | Function Expression | `FnExpr` |
+| 路径表达式 | Path Expression | `PathExpr` |
+| use 表达式 | Use Expression | `UseExpr` |
+| 数字字面量 | Number Literal | `NumConst` |
+| 布尔字面量 | Boolean Literal | `BoolConst` |
+| 字符字面量 | Character Literal | `CharConst` |
+| 字符串字面量 | String Literal | `StringConst` |
+| 表达式语句 | Expression Statement | `ExprStmt` |
+| 变量赋值 | Variable Assignment | `AssignStmt` |
+| 条件语句 | Conditional Statement | `CondStmt` |
+| 循环控制 | Loop Control | `LoopSignalStmt` |
+| 返回语句 | Return Statement | `ReturnSignalStmt` |
+| 遍历语句 | For Statement | `ForStmt` |
+| 循环语句 | While Statement | `WhileStmt` |
+| 根节点 | Program | `Program` |
+
+### 模块与包 Module-and-Package
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 模块 | Module | `context::Module` |
+| 模块文件 | Module File |  |
+| 模块名 | Module Name | `Module::name_` |
+| 模块全名 | Module Full Name | `Module::name_full_` |
+| 包 | Package |  |
+| 包文件夹 | Package Folder |  |
+| 包配置文件 | Package Config File | `xero.package.toml` |
+| 包名 | Package Name |  |
+| 命名空间 | Namespace | `Module::namespaces_` |
+| 命名空间文件夹 | Namespace Folder |  |
+| 访问路径 | Access Path | `Path` |
+| 完整访问路径 | Full Access Path | `PathExpr` |
+| 别名访问路径 | Alias Access Path | `Module::namespaces_alias_` |
+| 模块集合 | Module Set | `ProjectConfig::modules_` / `Context::modules_` |
+| 包集合 | Package Set | `ProjectConfig::packages_` |
+| 依赖 | Dependency | `context::Deps` |
 
 ### 类型
 
@@ -107,6 +156,16 @@
 | 方法实现 | Method Implementation | `FnImpl` |
 
 ## 工具链
+
+### 上下文 Context
+
+| 中文命名 | 英文命名 | 代码命名 |
+| - | - | - |
+| 上下文 | Context | `context::Context` |
+| 项目配置 | Config | `Config` |
+| 项目模块加载 | Project Modules Load | `Context::ModulesProjectLoad` |
+| 模块依赖加载 | Dependency Load | `Context::ModuleDependencyLoad` |
+| 函数表 | Function Table | `Context::fn_table_` |
 
 ### 词法分析 Lexer
 

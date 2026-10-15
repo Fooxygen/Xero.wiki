@@ -1,6 +1,4 @@
-Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时的状态信息。以下按流水线阶段列出所有实际出现的日志。
-
-日志输出会标注流水线阶段，错误与警告可附带源码位置（行列）。
+Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时的状态信息。以下按阶段列出所有实际出现的日志，其中错误与警告可附带源码位置。
 
 ## 日志级别
 
@@ -10,7 +8,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `LogInfo` | `info` | 普通 |
 | `LogWarn` | `warn` | 警告 |
 | `LogErr` | `error` | 错误 |
-| `LogBuild` |  | 阶段完成 |
+| `LogBuild` |  | 编译流水线阶段完成 |
 
 ## `File`
 
@@ -27,7 +25,6 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `error` | `"failed to parse {} as config of project: {}"` | 解析项目配置文件失败 |
 | `error` | `"project: field 'name' must not be empty"` | 项目名缺失或为空 |
-| `error` | `"project: field 'modules' must not be empty"` | 模块组缺失或为空 |
 | `error` | `"project.modules: '{}' is not an existing file"` | 模块不存在 |
 | `error` | `"project.modules: '{}' is already listed"` | 模块已列出 |
 | `error` | `"project.profile: failed to find '{}'"` | 预设未在 `[profiles]` 中定义 |

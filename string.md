@@ -26,6 +26,17 @@ s: string = "Line1\nLine2";
 
 ## 运算
 
+### 关系
+
+使用关系运算符 `==` `!=` `<` `>` `<=` `>=`，按码点序比较字符串内容，结果类型为 `bool`。
+
+```
+a: bool = "abc" == "abc";       # true
+b: bool = "abc" != "xyz";       # true
+c: bool = "abc" < "abd";        # true
+d: bool = "abc" >= "ab";        # true
+```
+
 ### 拼接
 
 使用加法运算符 `+`，将两个字符串连接为一个新字符串。

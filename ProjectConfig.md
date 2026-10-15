@@ -28,16 +28,16 @@ print_ast    = false    # false
 
 ```
 
-## 基本 Basic
+## 基本层 Basic
 
 | 字段 | 说明 | 类型 | 默认值 |
 | - | - | - | - |
-| `name` | 项目名 | `string` | |
-| `profile` | 当前使用的预设 | `string` | |
-| `packages` | 声明的包 | `array<string>` | |
-| `modules` | 参与编译的模块 | `array<string>` | |
+| `name` | 项目名 | `string` | 必填 |
+| `profile` | 使用的预设 | `string` | 必填 |
+| `packages` | 包集合 | `array<string>` | |
+| `modules` | 模块集合 | `array<string>` | 必填 |
 
-## 预设 Profile
+## 预设层 Profile
 
 `profiles` 下的每个表为一个预设，表名即预设名，由 `profile` 选用。
 
@@ -56,14 +56,14 @@ print_ast    = false    # false
 | `os` | 以体积为优先优化 |
 | `oz` | 更激进地以体积为优先优化 |
 
-## 构建 Build
+## 构建层 Build
 
 | 字段 | 说明 | 类型 | 默认值 |
 | - | - | - | - |
-| `path` | 产物目录 | `string` | |
+| `path` | 产物目录 | `string` | 必填 |
 | `emit_ir` | 是否输出中间文件 | `bool` | `true` |
 
-## 诊断 Diag
+## 诊断层 Diag
 
 | 字段 | 说明 | 类型 | 默认值 |
 | - | - | - | - |
