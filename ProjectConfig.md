@@ -3,25 +3,29 @@ Xero 项目由项目根下的 `xero.project.toml` 配置，相对路径均以该
 ## 示例
 
 ```
-name    = "example"
-profile = "debug"
-modules = [
+name     = "example"
+profile  = "debug"
+packages = [
+    "../lib/xero"
+]
+modules  = [
     "main.xe"
 ]
 
 [profiles.debug]
-opt_level = "o0"
+opt_level = "o0"        # "o0"
 
 [profiles.release]
 opt_level = "o3"
 
 [build]
-path    = "build"
-emit_ir = true
+path    = "build"       # "build"
+emit_ir = true          # true
 
 [diag]
-print_tokens = false
-print_ast    = false
+print_tokens = false    # false
+print_ast    = false    # false
+
 ```
 
 ## 基本 Basic
@@ -30,6 +34,7 @@ print_ast    = false
 | - | - | - | - |
 | `name` | 项目名 | `string` | |
 | `profile` | 当前使用的预设 | `string` | |
+| `packages` | 声明的包 | `array<string>` | |
 | `modules` | 参与编译的模块 | `array<string>` | |
 
 ## 预设 Profile

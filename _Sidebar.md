@@ -25,6 +25,9 @@
     - [字符串视图 stringview](./stringview)
     - [范围 range](./range)
   - [函数与方法 Fn-and-Method](./Fn-and-Method)
+  - 模块与包
+    - [模块 Module](./Module)
+    - [包 Package](./Package)
 
 - 工具链
   - [词法分析 Lexer](./Lexer)
