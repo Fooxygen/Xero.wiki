@@ -129,6 +129,9 @@
 | 内存方法 | Memory Method | `@copy` / `@release` |
 | 拷贝方法 | Copy Method | `@copy` |
 | 释放方法 | Release Method | `@release` |
+| 作用域释放槽 | Release Slot | `ReleaseSlot` |
+| 作用域释放栈 | Release Scope Stack | `release_scopes_` |
+| 作用域释放发射 | Release Emit | `ReleaseEmit` |
 | 右值 | Right Value |  |
 | 左值 | Left Value |  |
 
