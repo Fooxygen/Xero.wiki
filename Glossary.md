@@ -40,7 +40,9 @@
 | 范围运算符 | Range Operator | `Token::DotDot` / `Token::DotDotEq` |
 | 选择运算符 | Selection Operator | `OperType::Pick` |
 | 隐式类型提升 | Implicit Type Promotion | `TypeTable::Common` |
-| 作用域 | Scope | `VarTable` |
+| 匿名作用域 | Anonymous Scope | `Scope` |
+| 具名作用域 | Named Scope | `Namespace` |
+| 变量作用域 | Variable Scope | `VarScope` |
 | 迭代对象 | Iterable | `ForStmt::data_` |
 | 表达式 | Expression | `Expr` |
 | 字面量 | Literal | `Const` |
@@ -110,10 +112,11 @@
 | 类型转换集合 | Type Cast Set | `Type::casts_` |
 | 类型转换方法签名 | Type Cast Method Signature | `Type::casts_fnsign_` |
 | 类型转换图 | Type Cast Graph | `TypeTable::CastRecompute` |
-| 类型方法表 | Type Method Table | `FnTable` |
+| 类型方法表 | Type Method Table | `FnScope` |
 | 类型允许的参数数量 | Type Allowed Parameter Count | `BasicType::params_cnt_` |
 | 类型的参数绑定列表 | Type Parameter Binding List | `BasicType::params_binding_` |
 | 类型定义表 | Type Definition Table | `TypeTable` |
+| 类型作用域 | Type Scope | `TypeScope` |
 | 类型实现表 | Type Implementation Table | `TypeImplTable` |
 | 引用类型解包 | Reference Unwrap | `Type::ReferenceUnwrap` |
 | 内存方法 | Memory Method | `@copy` / `@release` |
@@ -141,7 +144,7 @@
 | - | - | - |
 | 函数 | Function | `sema::Fn` |
 | 函数签名 | Function Signature | `sema::FnSign` |
-| 函数表 | Function Table | `sema::FnTable` |
+| 函数作用域 | Function Scope | `sema::FnScope` |
 | 函数调用方类型 | Function Caller Type | `FnSign::caller_type_` |
 | 函数返回类型 | Function Return Type | `FnSign::return_type_` |
 | 函数定长参数段 | Function Fixed Parameter Segment | `FnSign::params_type_fix_` |
@@ -168,7 +171,7 @@
 | 项目配置 | Config | `Config` |
 | 项目模块加载 | Project Modules Load | `Context::ModulesProjectLoad` |
 | 模块依赖加载 | Dependency Load | `Context::ModuleDependencyLoad` |
-| 函数表 | Function Table | `Context::fn_table_` |
+| 函数作用域 | Function Scope | `Context::fn_scope_` |
 
 ### 词法分析 Lexer
 
@@ -229,9 +232,9 @@
 | - | - | - |
 | 语义分析 | Semantic Analysis | `sema::Analyzer` |
 | 语义分析器 | Analyzer | `sema::Analyzer` |
-| 变量表 | Variable Table | `sema::VarTable` |
+| 变量作用域 | Variable Scope | `sema::VarScope` |
 | 内置函数注册 | Builtin Function Registration | `Analyzer::BuiltinFnRegister` |
-| 类型推断 | Type Inference | `Analyzer::Exec` |
+| 类型推断 | Type Inference | `Analyzer::Process` |
 | 签名查找 | Signature Lookup | `Fn::SignLookup` |
 
 ### 代码生成 Xcompiler
@@ -240,8 +243,9 @@
 | - | - | - |
 | 代码生成 | Xcompiler | `xcompiler::Xcompiler` |
 | 后端 | Backend | `xcompiler::Backend` |
+| 槽位作用域 | Slot Scope | `xcompiler::SlotScope` |
 | 中间表示 | Intermediate Representation | `llvm::Module` |
-| IR 生成 | IR Generation | `IRGen::Exec` |
+| IR 生成 | IR Generation | `IRGen::Process` |
 | IR 输出 | IR Output | `Backend::IROutput` |
 | IR 优化 | IR Optimization | `Optimizer::Run` |
 | 目标代码 | Object Code | `Backend::ObjectCodeOutput` |
