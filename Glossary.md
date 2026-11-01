@@ -42,7 +42,8 @@
 | 隐式类型提升 | Implicit Type Promotion | `TypeTable::Common` |
 | 匿名作用域 | Anonymous Scope | `Scope` |
 | 具名作用域 | Named Scope | `Namespace` |
-| 变量作用域 | Variable Scope | `VarScope` |
+| 单段短名 | Short Name | |
+| 多段路径 | Qualified Path | |
 | 迭代对象 | Iterable | `ForStmt::data_` |
 | 表达式 | Expression | `Expr` |
 | 字面量 | Literal | `Const` |
@@ -89,8 +90,7 @@
 | 命名空间 | Namespace | `Module::namespaces_` |
 | 命名空间文件夹 | Namespace Folder |  |
 | 访问路径 | Access Path | `Path` |
-| 完整访问路径 | Full Access Path | `PathExpr` |
-| 别名访问路径 | Alias Access Path | `Module::namespaces_alias_` |
+| 命名空间别名 | Namespace Alias | `Module::namespaces_alias_` |
 | 模块集合 | Module Set | `ProjectConfig::modules_` / `Context::modules_` |
 | 包集合 | Package Set | `ProjectConfig::packages_` |
 | 依赖 | Dependency | `context::Deps` |
