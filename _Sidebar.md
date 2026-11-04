@@ -24,6 +24,7 @@
     - [字符串 string](./string)
     - [字符串视图 stringview](./stringview)
     - [范围 range](./range)
+    - [结构体 struct](./struct)
   - [函数与方法 Fn-and-Method](./Fn-and-Method)
   - 模块与包
     - [模块 Module](./Module)
