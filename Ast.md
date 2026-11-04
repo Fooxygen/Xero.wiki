@@ -18,11 +18,13 @@ AstNode
 │   ├── RefExpr          (引用表达式)
 │   ├── TypeExpr         (类型表达式)
 │   ├── DeclExpr         (变量声明)
+│   ├── StructExpr       (结构体声明)
 │   ├── OperExpr         (运算表达式)
 │   ├── RangeExpr        (范围表达式)
 │   ├── ArrayExpr        (数组字面量)
 │   ├── FnCallExpr       (函数调用)
 │   ├── MethodCallExpr   (方法调用)
+│   ├── FieldAccessExpr  (字段访问)
 │   └── FnExpr           (函数表达式)
 ├── Stmt                 (语句基类)
 │   ├── ExprStmt         (表达式语句)
@@ -49,11 +51,13 @@ AstNode
 | RefExpr | target | 对变量取得引用 | &x |
 | TypeExpr | basic_type, params, isReferred | 类型表达式 | array[=i32=] |
 | DeclExpr | id, bind_type, value | 带类型标注的变量声明 | x: i32 = 3 |
+| StructExpr | name, body | 结构体声明 | struct point { x: i32; } |
 | OperExpr | oper_type, lexpr, rexpr | 运算表达式 | x + y, -x, arr[0] |
 | RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
 | ArrayExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
 | FnCallExpr | callee, args, callee_fnsign | 函数调用，及解析出的签名 | println(x) |
 | MethodCallExpr | caller, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
+| FieldAccessExpr | base, field, field_index | 字段访问，及解析出的字段下标 | p.x |
 | FnExpr | name, return_type, params, body, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
 | ExprStmt | expr | 以语句形式出现的表达式 | s.len(); |
 | AssignStmt | target, value | 变量赋值 | x = 2, x += 1 |
@@ -79,6 +83,7 @@ AstNode
 | - | - |
 | TypeExpr | is_referred：是否为引用类型 |
 | FnCallExpr / MethodCallExpr | callee_fnsign：解析出的被调函数/方法签名 |
+| FieldAccessExpr | field_index：解析出的字段下标 |
 | FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
 | RangeExpr | iter_type：迭代器类型 |
 | ArrayExpr | elem_type：元素类型 |

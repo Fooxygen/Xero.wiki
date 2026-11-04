@@ -109,6 +109,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
 | `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
 | `Expr AssignOper Expr ;` | AssignStmt | 变量赋值与复合赋值 |
+| `Struct IdExpr BlockExpr` | StructExpr | 结构体声明 |
 
 #### 表达式列表
 
@@ -122,7 +123,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
-| `Expr . Id ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
+| `Expr . Id` | FieldAccessExpr | 字段访问 |
+| `FieldAccessExpr ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
+
+`Expr . Id` 总是先归约为 `FieldAccessExpr`；若其后紧跟 `(`，再升级为 `MethodCallExpr`。
 
 函数调用和方法调用作为独立语句时，会先归约为 `ExprStmt` 再参与执行。
 
