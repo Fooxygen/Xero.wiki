@@ -18,14 +18,18 @@ AstNode
 │   ├── RefExpr          (引用表达式)
 │   ├── TypeExpr         (类型表达式)
 │   ├── DeclExpr         (变量声明)
-│   ├── StructExpr       (结构体声明)
 │   ├── OperExpr         (运算表达式)
 │   ├── RangeExpr        (范围表达式)
-│   ├── ArrayExpr        (数组字面量)
+│   ├── ArrayLitExpr     (数组字面量)
+│   ├── FnExpr           (函数表达式)
 │   ├── FnCallExpr       (函数调用)
 │   ├── MethodCallExpr   (方法调用)
+│   ├── StructDeclExpr   (结构体声明)
 │   ├── FieldAccessExpr  (字段访问)
-│   └── FnExpr           (函数表达式)
+│   ├── StructLitExpr    (结构体字面量)
+│   ├── FieldInitExpr    (字段初始化项)
+│   ├── PathExpr         (路径表达式)
+│   └── UseExpr          (use 表达式)
 ├── Stmt                 (语句基类)
 │   ├── ExprStmt         (表达式语句)
 │   ├── AssignStmt       (变量赋值)
@@ -42,23 +46,27 @@ AstNode
 | 抽象语法树节点类型 | 字段 | 说明 | 示例 |
 | - | - | - | - |
 | Program | children | 根节点 | |
+| NumConst | value, resolved_value | 数字字面量，及解析后的数值（整型/浮点联合） | 42, 3.14 |
 | BoolConst | value | 布尔字面量 | true |
 | CharConst | codepoint, format | 字符字面量 | 'a' |
-| NumConst | value, resolved_value | 数字字面量，及解析后的数值（整型/浮点联合） | 42, 3.14 |
 | StringConst | value | 字符串字面量 | "hello" |
 | BlockExpr | children | 块表达式，作为函数体、条件和遍历主体 | |
 | IdExpr | name | 按名称引用变量 | x |
 | RefExpr | target | 对变量取得引用 | &x |
 | TypeExpr | basic_type, params, isReferred | 类型表达式 | array[=i32=] |
 | DeclExpr | id, bind_type, value | 带类型标注的变量声明 | x: i32 = 3 |
-| StructExpr | name, body | 结构体声明 | struct point { x: i32; } |
 | OperExpr | oper_type, lexpr, rexpr | 运算表达式 | x + y, -x, arr[0] |
 | RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
-| ArrayExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
+| ArrayLitExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
+| FnExpr | name, return_type, params, body, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
 | FnCallExpr | callee, args, callee_fnsign | 函数调用，及解析出的签名 | println(x) |
 | MethodCallExpr | caller, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
+| StructDeclExpr | name, body | 结构体声明 | struct point { x: i32; } |
 | FieldAccessExpr | base, field, field_index | 字段访问，及解析出的字段下标 | p.x |
-| FnExpr | name, return_type, params, body, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
+| StructLitExpr | lit_type, body | 结构体字面量 | point { x = 1 } |
+| FieldInitExpr | id, value | 字段初始化项 | x = 1 |
+| PathExpr | segments | 路径 | a::b::c |
+| UseExpr | path, alias | use 表达式 | use a::b |
 | ExprStmt | expr | 以语句形式出现的表达式 | s.len(); |
 | AssignStmt | target, value | 变量赋值 | x = 2, x += 1 |
 | CondStmt | cond, then, next | 条件语句 | if (x > 0) {} else {} |
@@ -82,11 +90,11 @@ AstNode
 | 节点 | 额外信息 |
 | - | - |
 | TypeExpr | is_referred：是否为引用类型 |
+| RangeExpr | iter_type：迭代器类型 |
+| ArrayLitExpr | elem_type：元素类型 |
+| FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
 | FnCallExpr / MethodCallExpr | callee_fnsign：解析出的被调函数/方法签名 |
 | FieldAccessExpr | field_index：解析出的字段下标 |
-| FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
-| RangeExpr | iter_type：迭代器类型 |
-| ArrayExpr | elem_type：元素类型 |
 
 本节只说明这些字段的存在；它们如何被填充，由 Sema 阶段完成。
 

@@ -25,13 +25,27 @@ struct node {
 }
 ```
 
-## 零值
+## 空值
 
-无初始值的结构体变量，所有字段写入零值：
+无初始值的结构体变量，所有字段写入空值：
 
 ```
 p: point;                   # x = 0, y = 0
 ```
+
+## 字面量
+
+```
+p: point = point { x = 1, y = 2 };
+```
+
+未列出的字段取空值：
+
+```
+p: point = point { x = 1 };     # y = 0
+```
+
+字段必须存在、不可重复。
 
 ## 字段访问
 
@@ -43,4 +57,33 @@ p.x = 1;
 p.y = 2;
 
 println(p.x);               # 1
+```
+
+## 方法声明
+
+在 struct 体内用 `fn` 声明：
+
+```
+struct point {
+    x: i32;
+    y: i32;
+
+    fn distance2() -> f32 {
+        return self.x * self.x + self.y * self.y;
+    }
+
+    fn move(dx: i32, dy: i32) {
+        self.x += dx;
+        self.y += dy;
+    }
+}
+```
+
+`self` 隐式存在，类型为结构体引用，无需写进参数列表。
+
+```
+p: point = point { x = 3, y = 4 };
+println(p.distance2());     # 25
+p.move(1, 1);
+println(p.x, p.y);          # 4 5
 ```

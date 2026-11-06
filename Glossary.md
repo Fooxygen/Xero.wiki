@@ -56,12 +56,16 @@
 | 变量声明 | Variable Declaration | `DeclExpr` |
 | 运算表达式 | Operation Expression | `OperExpr` |
 | 范围表达式 | Range Expression | `RangeExpr` |
-| 数组字面量 | Array Literal | `ArrayExpr` |
+| 数组字面量 | Array Literal | `ArrayLitExpr` |
 | 函数调用 | Function Call | `FnCallExpr` |
 | 方法调用 | Method Call | `MethodCallExpr` |
 | 函数表达式 | Function Expression | `FnExpr` |
 | 路径表达式 | Path Expression | `PathExpr` |
 | use 表达式 | Use Expression | `UseExpr` |
+| 结构体声明 | Struct Declaration | `StructDeclExpr` |
+| 结构体字面量 | Struct Literal | `StructLitExpr` |
+| 字段初始化项 | Field Initializer | `FieldInitExpr` |
+| 字段访问 | Field Access | `FieldAccessExpr` |
 | 数字字面量 | Number Literal | `NumConst` |
 | 布尔字面量 | Boolean Literal | `BoolConst` |
 | 字符字面量 | Character Literal | `CharConst` |
@@ -104,6 +108,8 @@
 | 类型语义层 | Type Semantic Layer | `sema::Type` |
 | 类型实现层 | Type Implementation Layer | `xcompiler::TypeImpl` |
 | 基本类型 | Basic Type | `sema::BasicType` |
+| 字段 | Field | `sema::Field` |
+| 结构体类型 | Struct Type | `sema::StructType` |
 | 参数化类型 | Parametric Type | `sema::ParametricType` |
 | 引用类型 | Reference Type | `sema::ReferenceType` |
 | 绑定类型 | Binding Type | `sema::BindingType` |

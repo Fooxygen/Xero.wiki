@@ -95,22 +95,6 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 >
 > 过长的 Symbol 使用简称或统一命名，如 `LogicalOper`；
 
-#### 声明与赋值
-
-| 模式 | 产生节点 | 说明 |
-| - | - | - |
-| `IdExpr [= Exprs? =]` | TypeExpr | 参数化类型表达式 |
-| `IdExpr &` | TypeExpr | 引用类型表达式 |
-| `IdExpr [= Exprs? =] &` | TypeExpr | 参数化引用类型表达式 |
-| `PathExpr [= Exprs? =]` | TypeExpr | 含路径的参数化类型表达式 |
-| `PathExpr &` | TypeExpr | 含路径的引用类型表达式 |
-| `PathExpr [= Exprs? =] &` | TypeExpr | 含路径的参数化引用类型表达式 |
-| `IdExpr : IdExpr` | DeclExpr | 变量声明（无初始值） |
-| `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
-| `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
-| `Expr AssignOper Expr ;` | AssignStmt | 变量赋值与复合赋值 |
-| `Struct IdExpr BlockExpr` | StructExpr | 结构体声明 |
-
 #### 表达式列表
 
 | 模式 | 产生节点 | 说明 |
@@ -118,15 +102,46 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `Expr , Expr` | Exprs | 构建表达式列表 |
 | `Exprs , Expr` | Exprs | 扩展表达式列表 |
 
+#### 路径
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `IdExpr :: IdExpr` | PathExpr | 构建路径 |
+| `PathExpr :: IdExpr` | PathExpr | 扩展路径 |
+
+#### use 语句
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `use IdExpr` | UseExpr | 引入模块 |
+| `use PathExpr` | UseExpr | 引入含路径的模块 |
+
+#### 声明与赋值
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `IdExpr &` | TypeExpr | 引用类型表达式 |
+| `IdExpr [= Exprs? =]` | TypeExpr | 参数化类型表达式 |
+| `IdExpr [= Exprs? =] &` | TypeExpr | 参数化引用类型表达式 |
+| `PathExpr &` | TypeExpr | 含路径的引用类型表达式 |
+| `PathExpr [= Exprs? =]` | TypeExpr | 含路径的参数化类型表达式 |
+| `PathExpr [= Exprs? =] &` | TypeExpr | 含路径的参数化引用类型表达式 |
+| `IdExpr : IdExpr` | DeclExpr | 变量声明（无初始值） |
+| `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
+| `IdExpr : PathExpr` | DeclExpr | 含路径的变量声明（无初始值） |
+| `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
+| `Expr AssignOper Expr ;` | AssignStmt | 变量赋值与复合赋值 |
+| `Struct IdExpr BlockExpr` | StructDeclExpr | 结构体声明 |
+| `<IdExpr, PathExpr> BlockExpr` | StructLitExpr | 结构体字面量 |
+
 #### 函数与方法
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
 | `Expr . Id` | FieldAccessExpr | 字段访问 |
+| `IdExpr = Expr` | FieldInitExpr | 字段初始化项 |
 | `FieldAccessExpr ( Exprs? )` | MethodCallExpr | 方法调用（零或无限多参数） |
-
-`Expr . Id` 总是先归约为 `FieldAccessExpr`；若其后紧跟 `(`，再升级为 `MethodCallExpr`。
+| `Id ( Exprs? )` | FnCallExpr | 函数调用（零或无限多参数） |
 
 函数调用和方法调用作为独立语句时，会先归约为 `ExprStmt` 再参与执行。
 
@@ -135,8 +150,15 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `fn Id? ( Exprs? ) -> <Id, TypeExpr> BlockExpr` | FnExpr | 函数表达式（声明返回类型） |
+| `fn Id? ( Exprs? ) -> PathExpr BlockExpr` | FnExpr | 函数表达式（含路径的返回类型） |
 | `fn Id? ( Exprs? ) BlockExpr` | FnExpr | 函数表达式（缺省返回类型） |
 | `return Expr? ;` | ReturnSignalStmt | 返回语句 |
+
+#### 引用
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `& Expr` | RefExpr | 对变量取得引用 |
 
 #### 表达式
 
@@ -154,33 +176,27 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `Expr <*, /> Expr` | OperExpr | 二元运算乘除（`Star` / `Slash`） |
 | `Expr <%, %%> Expr` | OperExpr | 二元运算取模（`ModT` / `ModF`） |
 | `Expr <+, -> Expr` | OperExpr | 二元运算加减（`Plus` / `Minus`） |
-| `- Expr` | OperExpr | 一元运算取负（`Neg`） |
-| `! Expr` | OperExpr | 一元逻辑非（`Not`） |
 | `Expr <RelationOper> Expr` | OperExpr | 二元关系运算（`Gt` / `Lt` / `Ge` / `Le` / `Eq` / `Neq`） |
 | `Expr <LogicalOper> Expr` | OperExpr | 二元逻辑运算（`And` / `Or`） |
+| `- Expr` | OperExpr | 一元运算取负（`Neg`） |
+| `! Expr` | OperExpr | 一元逻辑非（`Not`） |
 
 上表按运算符分类列举；实际实现中，所有二元运算由一条规则统一匹配，一元 `-` / `!` 由另一条规则匹配，再依运算符选择 `OperType`。
-
-#### 引用
-
-| 模式 | 产生节点 | 说明 |
-| - | - | - |
-| `& Expr` | RefExpr | 对变量取得引用 |
 
 #### 数组
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `[ Exprs? ]` | ArrayExpr | 数组字面量（零或无限多元素） |
+| `[ Exprs? ]` | ArrayLitExpr | 数组字面量（零或无限多元素） |
 
 #### 范围
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `Expr .. Expr` | RangeExpr | `[)` 左闭右开范围表达式 |
-| `Expr ..= Expr` | RangeExpr | `[]` 双闭范围表达式 |
 | `Expr .. Expr .. Expr` | RangeExpr | `[)` 左闭右开含步长范围表达式 |
 | `Expr .. Expr ..= Expr` | RangeExpr | `[]` 双闭含步长范围表达式 |
+| `Expr .. Expr` | RangeExpr | `[)` 左闭右开范围表达式 |
+| `Expr ..= Expr` | RangeExpr | `[]` 双闭范围表达式 |
 
 #### 逻辑语句
 
@@ -196,12 +212,18 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `for ( Id In Expr ) Stmt` | ForStmt | 遍历语句 |
-| `while ( Expr ) Stmt` | WhileStmt | 条件循环语句 |
 | `break ;` | LoopSignalStmt | 跳出整个循环 |
 | `continue ;` | LoopSignalStmt | 跳过本次循环 |
+| `for ( Id In Expr ) Stmt` | ForStmt | 遍历语句 |
+| `while ( Expr ) Stmt` | WhileStmt | 条件循环语句 |
 
 `if`、`elif`、`else`、`for`、`while` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
+
+#### 表达式语句
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `Expr ;` | ExprStmt | 以语句形式出现的表达式 |
 
 #### 语句
 
