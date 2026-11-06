@@ -139,8 +139,14 @@
 | 拷贝方法 | Copy Method | `@copy` |
 | 释放方法 | Release Method | `@release` |
 | 作用域释放槽 | Release Slot | `ReleaseSlot` |
-| 作用域释放栈 | Release Scope Stack | `release_scopes_` |
+| 变量释放栈 | Variable Release Stack | `release_var_scopes_` |
+| 临时值释放栈 | Value Release Stack | `release_val_scopes_` |
 | 作用域释放发射 | Release Emit | `ReleaseEmit` |
+| 生产点 | Production Site |  |
+| 所有权 | Ownership |  |
+| 借用 | Borrow | `ValBorrow` |
+| 接管 | Own | `ValOwn` |
+| 值拷贝 | Value Copy | `ValCopy` |
 | 右值 | Right Value |  |
 | 左值 | Left Value |  |
 

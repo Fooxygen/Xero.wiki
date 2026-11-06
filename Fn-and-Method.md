@@ -62,14 +62,6 @@
 
 方法实现不注册在全局表中，而是注册在对应类型的 TypeImpl 里，由 TypeImpl 把方法签名链接到唯一实现（详见 [类型系统](./Type)）。
 
-#### 值与引用
-
-实现层需区分值语义与引用语义：
-
-- 实参统一抽象为 `Arg`：引用类型的 `val` 是地址，反之是值；表达式的引用信息由 `resolved_type` 保留，再用 `ReferenceUnwrap()` 褪去。
-- 调用方必须可作为引用写入，临时值（如 `3.plus(2)`）由 `ValMaterialize` 开辟临时内存、实体化为引用。
-- 辅助函数：`IdResolve` 取标识符地址、`ValMaterialize` 开辟内存、`ExprLoad` 从表达式取值、`ArgRefMake` / `ArgLoad` / `ArgAddr` 在值与引用间转换 `Arg`。
-
 ## 注册函数与方法
 
 把一个函数或方法用起来，统一走两步：先在 Sema 层**注册签名**，再在 Xcompiler 层**绑定实现**。
