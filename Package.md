@@ -6,13 +6,14 @@
 
 ```
 xero/
-├── xero.package.toml       # 包配置文件
+├── xero.package.toml       # package configuration file
 ├── math.xe                 # xero::math
 ├── math/
-│   └── vector.xe           # xero::math::vector
-└── io/
-    ├── file.xe             # xero::io::file
-    └── console.xe          # xero::io::console
+│   └── linalg.xe           # xero::math::linalg
+├── io/
+│   ├── file.xe             # xero::io::file        (placeholder)
+│   └── console.xe          # xero::io::console     (placeholder)
+└── str.xe                  # xero::str
 ```
 
 ### 包名
