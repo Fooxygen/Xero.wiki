@@ -42,3 +42,6 @@
 
 - 已废除的特性
   - [解释器 Xengine](./Xengine)
+
+- Wiki
+  - [版本日志规范 Release-Notes-Specification](./Release-Notes-Specification)
