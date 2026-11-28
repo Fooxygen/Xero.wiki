@@ -7,12 +7,10 @@
 ```
 xero/
 ├── xero.package.toml       # package configuration file
+├── ascii.xe                # xero::ascii
 ├── math.xe                 # xero::math
 ├── math/
 │   └── linalg.xe           # xero::math::linalg
-├── io/
-│   ├── file.xe             # xero::io::file        (placeholder)
-│   └── console.xe          # xero::io::console     (placeholder)
 └── str.xe                  # xero::str
 ```
 
@@ -42,7 +40,8 @@ xero/
 例如：
 - `xero::math`：`math` 命名空间；
 - `xero::math::abs`：`math` 命名空间的 `abs` 函数；
-- `xero::math::vector::dot`：`vector` 命名空间的 `dot` 函数；
+- `xero::math::linalg`：`linalg` 命名空间；
+- `xero::math::linalg::vec2`：`linalg` 命名空间的 `vec2` 结构体；
 
 ## 声明
 
@@ -73,4 +72,4 @@ math::abs(-3);
 别名只作用于多段路径的首段：
 
 - `math::abs` 会展开为 `xero::math::abs`；
-- 单段短名 `math` 不会展开，仍按当前作用域、父作用域、内置类型或内置函数解析。
+- 单段短名 `math` 不会展开，仍按当前作用域、父作用域、内置类型或内置函数解析；

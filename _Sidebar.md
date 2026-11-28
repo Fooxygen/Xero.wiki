@@ -38,6 +38,12 @@
     - [模块 Module](./Module)
     - [包 Package](./Package)
 
+- 标准库
+  - [数学 Standard-math](./Standard-math)
+    - [线性代数 Standard-math-linalg](./Standard-math-linalg)
+  - [字符分类 Standard-ascii](./Standard-ascii)
+  - [字符串 Standard-str](./Standard-str)
+
 - 工具链
   - [上下文 Context](./Context)
   - [词法分析 Lexer](./Lexer)
