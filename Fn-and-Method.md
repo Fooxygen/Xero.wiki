@@ -1,5 +1,70 @@
 函数与方法由一个共同的机制支撑：**签名**由 Sema 层定义并注册，**实现**由 Xcompiler 层绑定。本节先讲语言层面的用法，再讲签名与实现机制，最后看两者如何协同。
 
+## 函数声明
+
+使用关键字 `fn` 声明函数表达式：
+
+```
+fn name(params) { ... }
+fn name(params) -> type { ... }
+```
+```
+fn plus(x: i32, y: i32) {
+    println(x + y);
+}
+
+fn add(a: i32, b: i32) -> i32 {
+    return a + b;
+}
+
+fn main() {
+    plus(5, 10);            # 调用函数，输出 15
+    println(add(1, 2));     # 调用函数，输出 3
+}
+```
+
+未声明函数名称的函数表达式，仅会返回函数对象，反之则以该名称写入当前所在作用域，同时返回函数对象。
+
+因此函数既可以直接存储于作用域中，也可显式保存至变量中。
+
+> [!WARNING]
+> `function` 类型在 Xcompiler 中尚未完成功能对齐。
+
+```
+say: function = fn (str: string) {
+    println("Hello, " + str);
+};
+```
+
+## 函数调用
+
+```
+fn(arg0, arg1, ...);
+```
+```
+println(x, y, x + y, s + s);
+```
+
+## 方法调用
+
+```
+expr.method(arg0, arg1, ...);
+```
+```
+s.len();
+println(s.len());
+```
+
+## 返回语句
+
+在函数体内使用 `return` 返回：
+
+```
+fn add(a: i32, b: i32) -> i32 {
+    return a + b;
+}
+```
+
 ## 签名与实现
 
 函数与方法由**签名**与**实现**共同描述：
