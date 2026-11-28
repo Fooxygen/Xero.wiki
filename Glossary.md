@@ -22,8 +22,6 @@
 
 ## 语言
 
-### 语言规范 Language-Specification
-
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
 | 行注释 | Line Comment | `Lexer::TokenScanSingleComment` |
@@ -54,6 +52,11 @@
 | 引用表达式 | Reference Expression | `RefExpr` |
 | 类型表达式 | Type Expression | `TypeExpr` |
 | 变量声明 | Variable Declaration | `DeclExpr` |
+| 常量声明 | Constant Declaration | `VarModifier::Const` |
+| 常量 | Constant | `VarModifier::Const` |
+| 模块常量 | Module Constant | `ModuleConstantScope` |
+| 局部常量 | Local Constant | `VarModifier::Const` |
+| 常量表达式 | Constant Expression | `Analyzer::ModuleConstantStructureCheck` |
 | 运算表达式 | Operation Expression | `OperExpr` |
 | 范围表达式 | Range Expression | `RangeExpr` |
 | 数组字面量 | Array Literal | `ArrayLitExpr` |
@@ -66,6 +69,12 @@
 | 结构体字面量 | Struct Literal | `StructLitExpr` |
 | 字段初始化项 | Field Initializer | `FieldInitExpr` |
 | 字段访问 | Field Access | `FieldAccessExpr` |
+| 枚举声明 | Enum Declaration | `EnumDeclExpr` |
+| 匹配分支 | Match Branch | `MatchBranchExpr` |
+| 模式 | Pattern | `Pattern` |
+| 常量模式 | Const Pattern | `ConstPattern` |
+| 通配模式 | Wildcard Pattern | `WildcardPattern` |
+| 结构体模式 | Struct Pattern | `StructPattern` |
 | 数字字面量 | Number Literal | `NumConst` |
 | 布尔字面量 | Boolean Literal | `BoolConst` |
 | 字符字面量 | Character Literal | `CharConst` |
@@ -73,6 +82,7 @@
 | 表达式语句 | Expression Statement | `ExprStmt` |
 | 变量赋值 | Variable Assignment | `AssignStmt` |
 | 条件语句 | Conditional Statement | `CondStmt` |
+| 匹配语句 | Match Statement | `MatchStmt` |
 | 循环控制 | Loop Control | `LoopSignalStmt` |
 | 返回语句 | Return Statement | `ReturnSignalStmt` |
 | 遍历语句 | For Statement | `ForStmt` |
@@ -110,13 +120,16 @@
 | 基本类型 | Basic Type | `sema::BasicType` |
 | 字段 | Field | `sema::Field` |
 | 结构体类型 | Struct Type | `sema::StructType` |
+| 枚举类型 | Enum Type | `sema::EnumType` |
+| 枚举变体 | Enum Variant | `sema::EnumVariant` |
 | 参数化类型 | Parametric Type | `sema::ParametricType` |
 | 引用类型 | Reference Type | `sema::ReferenceType` |
 | 绑定类型 | Binding Type | `sema::BindingType` |
 | 类型名称 | Type Name | `Type::name_` |
 | 类型参数 | Type Parameter | `ParametricType::params_` |
-| 类型转换集合 | Type Cast Set | `Type::casts_` |
-| 类型转换方法签名 | Type Cast Method Signature | `Type::casts_fnsign_` |
+| 无损转换集合 | Lossless Cast Set | `Type::casts_` |
+| 有损转换集合 | Lossy Cast Set | `Type::casts_lossy_` |
+| 显式类型转换 | Explicit Type Cast | `FnCallExpr::cast_type_` |
 | 类型转换图 | Type Cast Graph | `TypeTable::CastRecompute` |
 | 类型方法表 | Type Method Table | `FnScope` |
 | 类型允许的参数数量 | Type Allowed Parameter Count | `BasicType::params_cnt_` |
@@ -129,7 +142,7 @@
 | 打印方法 | Print Method | `@print` |
 | 转换方法 | Cast Method | `@cast` |
 | 赋值方法 | Assign Method | `@assign` |
-| 内部方法标记 | Internal Method Marker | `@` |
+| 类型协议方法 | Type Protocol Method | `@` |
 
 #### 内存管理 Memory
 
