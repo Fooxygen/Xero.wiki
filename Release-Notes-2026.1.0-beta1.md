@@ -1,9 +1,9 @@
 ## 2026.1.0 Beta 1
 
-> [!NOTE]
+> [!note]
 > 查看 [Github 上的原始文档](https://github.com/Fooxygen/Xero/releases/tag/2026.1.0-beta1)
 
-> [!CAUTION]
+> [!caution]
 > Beta 版本用于功能预览与反馈收集，可能包含未完成的功能与已知缺陷。本文档描述的语法与行为可能随后续 Beta 版本调整，请以最新版本的发行说明为准。
 
 2026.1.0 Beta 1 是 2026.1.0 的首个 Beta 版本，发布于 **2026 年 9 月 29 日**。基于 LLVM 的 Xcompiler 代码生成使 Xero 正式由解释器转为编译器；类型系统同步大幅重构，并引入项目配置文件。

@@ -1,6 +1,6 @@
 ## 2026.0.0
 
-> [!NOTE]
+> [!note]
 > 查看 [Github 上的原始文档](https://github.com/Fooxygen/Xero/releases/tag/2026.0.0)
 
 2026.0.0 是 Xero 的第一个正式版本，发布于 **2026 年 9 月 27 日**。此次发布版本与 2026.0.0 RC1 完全一致。

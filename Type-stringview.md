@@ -41,7 +41,7 @@ v: stringview = s[0..5];        # "Hello"
 v = "Wow";                      # s = "Wow Xero"
 ```
 
-> [!CAUTION]
+> [!caution]
 > `stringyview` 指向原字符串的一段，对视图的修改会影响原字符串。
 
 ### 比较

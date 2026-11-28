@@ -42,5 +42,5 @@
 - **Example Debug**：快捷启动 `example/build/debug/example.exe`；
 - **Example Release**：快捷启动 `example/build/release/example.exe`；
 
-> [!WARNING]
+> [!warning]
 > 项目配置文件里的 `profile` 决定优化级别与产物目录，与用哪个 Xero 预设编译无关。

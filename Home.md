@@ -4,11 +4,11 @@
 
 Xero 是一门静态类型编程语言。仓库主要包含其编译器。
 
-> [!NOTE]
+> [!note]
 > - 关于发展方向，请参阅 [技术路线](./Roadmap)；
 > - 关于各类术语、占位符，请参阅 [全文术语](./Glossary)；
 
-> [!IMPORTANT]
+> [!important]
 > Wiki 所展示的语言特性与实现，将紧随 Xero 最新的未发行变更而变化，可能与你所运行的版本有不同。
 
 ## 版本规则
@@ -28,16 +28,13 @@ Xero 的版本号以日历化版本规范 `YYYY.MINOR.MICRO` 为基础，并附�
 
 **示例程序**
 ```
-fn abs(x: i32) -> i32 {
-    if (x < 0) return -x;
-    return x;
-}
+use xero::math
 
 fn main() {
     r: i32 = 3;
 
     for (x in -r..=r) {
-        s: i32 = r - abs(x);
+        s: i32 = r - math::abs(x);
         
         for (y in 0..s) print(' ');
         print('O');

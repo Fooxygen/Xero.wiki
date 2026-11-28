@@ -4,115 +4,245 @@
 
 抽象语法树节点使用继承组织，基类按功能类别划分：
 
-下图按继承关系分组，不表示声明顺序。
-
 ```
 AstNode
-├── Expr                 (表达式基类)
-│   ├── Const            (字面量基类)
-│   │   ├── NumConst     (数字字面量)
-│   │   ├── BoolConst    (布尔字面量)
-│   │   ├── CharConst    (字符字面量)
-│   │   └── StringConst  (字符串字面量)
-│   ├── Pattern          (模式基类)
+├── Expr                    (表达式基类)
+│   ├── Const               (字面量基类)
+│   │   ├── NumConst        (数字字面量)
+│   │   ├── BoolConst       (布尔字面量)
+│   │   ├── CharConst       (字符字面量)
+│   │   └── StringConst     (字符串字面量)
+│   ├── Pattern             (模式基类)
 │   │   ├── ConstPattern    (常量模式)
 │   │   ├── WildcardPattern (通配模式)
 │   │   └── StructPattern   (结构体模式)
-│   ├── BlockExpr        (块表达式)
-│   │   └── Program      (根节点)
-│   ├── TypeExpr         (类型表达式)
-│   ├── DeclExpr         (变量与常量声明)
-│   ├── IdExpr           (变量引用)
-│   ├── RefExpr          (引用表达式)
-│   ├── OperExpr         (运算表达式)
-│   ├── RangeExpr        (范围表达式)
-│   ├── ArrayLitExpr     (数组字面量)
-│   ├── FnExpr           (函数表达式)
-│   ├── FnCallExpr       (函数调用)
-│   ├── MethodCallExpr   (方法调用)
-│   ├── StructDeclExpr   (结构体声明)
-│   ├── StructLitExpr    (结构体字面量)
-│   ├── FieldInitExpr    (字段初始化项)
-│   ├── FieldAccessExpr  (字段访问)
-│   ├── EnumDeclExpr     (枚举声明)
-│   ├── MatchBranchExpr  (匹配分支)
-│   ├── PathExpr         (路径表达式)
-│   └── UseExpr          (use 表达式)
-├── Stmt                 (语句基类)
-│   ├── ExprStmt         (表达式语句)
-│   ├── AssignStmt       (变量赋值)
-│   ├── CondStmt         (条件语句)
-│   ├── MatchStmt        (匹配语句)
-│   ├── LoopSignalStmt   (循环控制信号)
-│   ├── ReturnSignalStmt (返回信号)
-│   ├── ForStmt          (遍历语句)
-│   └── WhileStmt        (循环语句)
-└── Exprs                (逗号分隔的表达式列表)
+│   ├── BlockExpr           (块表达式)
+│   │   └── Program         (根节点表达式)
+│   ├── TypeExpr            (类型表达式)
+│   ├── DeclExpr            (变量与常量声明表达式)
+│   ├── IdExpr              (标识符表达式)
+│   ├── RefExpr             (引用表达式)
+│   ├── OperExpr            (运算表达式)
+│   ├── RangeExpr           (范围表达式)
+│   ├── ArrayLitExpr        (数组字面量表达式)
+│   ├── FnExpr              (函数表达式)
+│   ├── FnCallExpr          (函数调用表达式)
+│   ├── MethodCallExpr      (方法调用表达式)
+│   ├── StructDeclExpr      (结构体声明表达式)
+│   ├── StructLitExpr       (结构体字面量表达式)
+│   ├── FieldInitExpr       (字段初始化表达式)
+│   ├── FieldAccessExpr     (字段访问表达式)
+│   ├── EnumDeclExpr        (枚举声明表达式)
+│   ├── MatchBranchExpr     (匹配分支表达式)
+│   ├── PathExpr            (路径表达式)
+│   └── UseExpr             (模块引用表达式)
+├── Stmt                    (语句基类)
+│   ├── ExprStmt            (表达式语句)
+│   ├── AssignStmt          (赋值语句)
+│   ├── CondStmt            (条件语句)
+│   ├── MatchStmt           (匹配语句)
+│   ├── LoopSignalStmt      (循环信号语句)
+│   ├── ReturnSignalStmt    (返回信号语句)
+│   ├── ForStmt             (遍历语句)
+│   └── WhileStmt           (循环语句)
+└── Exprs                   (逗号分隔的表达式列表)
 ```
 
 ## 节点说明
 
-| 节点类型 | 字段 | 说明 | 示例 |
-| - | - | - | - |
-| Exprs | exprs | 逗号分隔的表达式列表 | a, b, c |
-| BlockExpr | children | 块表达式，作为函数体、条件和遍历主体 | |
-| TypeExpr | basic_type, params, isReferred | 类型表达式 | array[=i32=] |
-| DeclExpr | id, bind_type, value, modifier | 带类型标注的变量或常量声明 | x: i32 = 3, const y: i32 = 3 |
-| IdExpr | name | 按名称引用变量 | x |
-| RefExpr | target | 对变量取得引用 | &x |
-| OperExpr | oper_type, lexpr, rexpr | 运算表达式 | x + y, -x, arr[0] |
-| RangeExpr | lexpr, rexpr, step, is_closed, iter_type | 范围表达式 | 0..3.2..5 |
-| ArrayLitExpr | elems, elem_type | 数组字面量，及推断的元素类型 | [1, 2, 3] |
-| FnExpr | name, return_type, params, body, ret_resolved_type, fnsign | 函数表达式，及返回类型与签名 | fn (x: i32) {} |
-| FnCallExpr | callee, args, callee_fnsign, cast_type | 函数调用，及解析出的签名或转换目标类型 | println(x), i64(x) |
-| MethodCallExpr | caller, callee, args, callee_fnsign | 方法调用，及解析出的签名 | str.len() |
-| StructDeclExpr | name, body | 结构体声明 | struct point { x: i32; } |
-| StructLitExpr | lit_type, body | 结构体字面量 | point { x = 1 } |
-| FieldInitExpr | id, value | 字段初始化项 | x = 1 |
-| FieldAccessExpr | base, field, field_index | 字段访问，及解析出的字段下标 | p.x |
-| EnumDeclExpr | name, body | 枚举声明 | enum color { red; } |
-| MatchBranchExpr | pattern, body | 匹配分支 | point { } => { ... } |
-| PathExpr | segments | 路径 | a::b::c |
-| UseExpr | path, alias | use 表达式 | use a::b |
-| NumConst | value, resolved_value | 数字字面量，及解析后的数值 | 42, 3.14 |
-| BoolConst | value | 布尔字面量 | true |
-| CharConst | codepoint, format | 字符字面量 | 'a' |
-| StringConst | value | 字符串字面量 | "hello" |
-| ConstPattern | value | 常量模式 | 0, 'a', color::red |
-| WildcardPattern | — | 通配模式 | _, else |
-| StructPattern | lit_type, fields | 结构体模式 | point { x = 0, y = _ } |
-| ExprStmt | expr | 以语句形式出现的表达式 | s.len(); |
-| AssignStmt | target, value | 变量赋值 | x = 2, x += 1 |
-| CondStmt | cond, then, next | 条件语句 | if (x > 0) {} else {} |
-| MatchStmt | target, body | 匹配语句 | match (x) { ... } |
-| LoopSignalStmt | signal | 循环控制信号 | break;, continue; |
-| ReturnSignalStmt | value | 返回信号 | return x; |
-| ForStmt | iter, data, body | 遍历语句 | for (i in 0..5) {} |
-| WhileStmt | cond, body | 循环语句 | while (x < 5) {} |
-| Program | children | 根节点 | |
+每个节点都带有如下的固定语义信息：
 
-## 语义信息
+- `resolved_type`：节点解析出的最终类型；
+- `loc`：节点在源代码中的行列位置；
 
-每个抽象语法树节点都携带一些由**后续的 Sema 阶段**填充的信息（详见 [Sema](./Sema)）：
+额外语义信息将在下方给出。
 
-### 统一信息
+### 表达式基类 Expr
 
-- 语义类型 resolved_type：表达式解析出的最终类型；
-- loc：节点在源代码中的行列位置；
+#### 字面量基类 Const
 
-### 部分节点额外信息
+##### 数字字面量 NumConst
 
-| 节点 | 额外信息 |
-| - | - |
-| TypeExpr | is_referred：是否为引用类型 |
-| RangeExpr | iter_type：迭代器类型 |
-| ArrayLitExpr | elem_type：元素类型 |
-| FnExpr | fnsign：函数签名、ret_resolved_type：返回类型 |
-| FnCallExpr | callee_fnsign：解析出的函数/方法签名、cast_type：显式转换目标类型 |
-| MethodCallExpr | callee_fnsign：解析出的方法签名 |
-| FieldAccessExpr | field_index：解析出的字段下标 |
+- `value_`：原始文本；
+- `resolved_value_`：解析后的数值；
 
-本节只说明这些字段的存在；它们如何被填充，由 Sema 阶段完成。
+##### 布尔字面量 BoolConst
+
+- `value_`：布尔值；
+
+##### 字符字面量 CharConst
+
+- `codepoint_`：Unicode 码点；
+- `format_`：原始文本；
+
+##### 字符串字面量 StringConst
+
+- `value_`：原始文本；
+
+#### 模式基类 Pattern
+
+##### 常量模式 ConstPattern
+
+- `value_`：常量表达式；
+
+##### 通配模式 WildcardPattern
+
+##### 结构体模式 StructPattern
+
+- `lit_type_`：结构体类型；
+- `fields_`：结构体字段模式列表；
+
+#### 块表达式 BlockExpr
+
+- `children_`：子节点列表；
+
+##### 根节点表达式 Program
+
+#### 类型表达式 TypeExpr
+
+- `basic_type_`：基本类型；
+- `params_`：类型参数列表；
+- `is_referred_`：是否为引用类型；
+
+#### 变量与常量声明表达式 DeclExpr
+
+- `id_`：标识符；
+- `bind_type_`：声明类型；
+- `value_`：初始值；
+- `modifier_`：变量修饰符；
+
+#### 标识符表达式 IdExpr
+
+- `module_const_decl_`：引用的模块常量声明；
+
+#### 引用表达式 RefExpr
+
+- `target_`：被引用的表达式；
+
+#### 运算表达式 OperExpr
+
+- `oper_type_`：运算类型；
+- `lexpr_`：左操作数；
+- `rexpr_`：右操作数；
+
+#### 范围表达式 RangeExpr
+
+- `lexpr_`：左端点；
+- `rexpr_`：右端点；
+- `step_`：步长；
+- `is_closed_`：是否为双闭区间；
+- `iter_type_`：迭代元素类型；
+
+#### 数组字面量表达式 ArrayLitExpr
+
+- `elems_`：元素列表；
+- `elem_type_`：元素类型；
+
+#### 函数表达式 FnExpr
+
+- `return_type_`：返回类型；
+- `params_`：形参列表；
+- `body_`：函数体；
+- `ret_resolved_type_`：解析后的返回类型；
+- `fnsign_`：解析后的函数签名；
+
+#### 函数调用表达式 FnCallExpr
+
+- `callee_`：被调函数；
+- `args_`：实参列表；
+- `callee_fnsign_`：解析后的函数签名；
+- `cast_type_`：用于显式转换时的目标类型；
+
+#### 方法调用表达式 MethodCallExpr
+
+- `caller_`：调用方；
+- `callee_`：被调方法；
+- `args_`：实参列表；
+- `callee_fnsign_`：解析后的方法签名；
+
+#### 结构体声明表达式 StructDeclExpr
+
+- `body_`：结构体成员；
+
+#### 结构体字面量表达式 StructLitExpr
+
+- `lit_type_`：结构体类型；
+- `body_`：结构体字段初始化项；
+
+#### 字段初始化表达式 FieldInitExpr
+
+- `id_`：字段名；
+- `value_`：字段值；
+
+#### 字段访问表达式 FieldAccessExpr
+
+- `base_`：访问对象；
+- `field_`：字段名；
+- `field_index_`：字段下标；
+
+#### 枚举声明表达式 EnumDeclExpr
+
+- `body_`：枚举成员；
+
+#### 匹配分支表达式 MatchBranchExpr
+
+- `pattern_`：分支模式；
+- `body_`：分支体；
+
+#### 路径表达式 PathExpr
+
+- `segments_`：路径段列表；
+- `resolved_target_`：解析目标；
+
+#### 模块引用表达式 UseExpr
+
+- `path_`：引用路径；
+- `alias_`：命名空间别名；
+
+### 语句基类 Stmt
+
+#### 表达式语句 ExprStmt
+
+- `expr_`：表达式；
+
+#### 赋值语句 AssignStmt
+
+- `target_`：赋值目标；
+- `value_`：赋值结果；
+
+#### 条件语句 CondStmt
+
+- `cond_`：条件表达式；
+- `then_`：条件成立分支；
+- `next_`：后续条件分支；
+
+#### 匹配语句 MatchStmt
+
+- `target_`：匹配目标；
+- `body_`：分支列表；
+
+#### 循环信号语句 LoopSignalStmt
+
+- `signal_`：`break` 或 `continue`；
+
+#### 返回信号语句 ReturnSignalStmt
+
+- `value_`：返回值；
+
+#### 遍历语句 ForStmt
+
+- `iter_`：迭代变量；
+- `data_`：迭代对象；
+- `body_`：循环体；
+
+#### 循环语句 WhileStmt
+
+- `cond_`：循环条件；
+- `body_`：循环体；
+
+### 逗号分隔的表达式列表 Exprs
+
+- `exprs_`：表达式列表；
 
 ## 类型兼容
 

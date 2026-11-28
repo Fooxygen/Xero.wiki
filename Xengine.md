@@ -1,6 +1,6 @@
 # 解释器
 
-> [!WARNING]
+> [!warning]
 > 自 **2026.1.0 Snapshot** 起，Xengine 解释器不再编译与维护，Xero 由解释器转为编译器，由 Xcompiler 代码生成取代。
 >
 > 下方所述功能曾在 Xengine 中实现，相关能力将在 Xcompiler 中逐步补全，故予以保留以作参考。

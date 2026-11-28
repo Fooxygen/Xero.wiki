@@ -1,17 +1,18 @@
 ## for 语句
 
-`range`、`array`、`arrayview`、`string`、`stringview` 可作为迭代对象。
-
 ```
 for (id in iterable) { ... }
 ```
+
+`range`、`array`、`arrayview`、`string`、`stringview` 可作为迭代对象。以 `range` 为例：
+
 ```
 for (i in 0..15)        { println(i); }
 for (i in 0..=15)       { println(i); }
 for (i in 0..3.2..5)    { println(i); }
 ```
 
-在 `for` 循环体内可以使用 `break` 和 `continue` 控制循环流程：
+循环体内可以使用 `break` 和 `continue` 控制循环流程：
 
 - `break`：立即退出当前循环；
 - `continue`：跳过本次遍历的剩余部分，直接进入下一次遍历；
@@ -23,7 +24,9 @@ for (i in 0..10) {
 }
 ```
 
-在循环外使用 `break` 或 `continue` 是非法的。
+> [!important]
+> 在循环外使用 `break` 或 `continue` 是非法的。下文的 while 语句也是同样的限制。
+
 
 ## while 语句
 
