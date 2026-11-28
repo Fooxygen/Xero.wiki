@@ -16,7 +16,7 @@ Xero 的 `Token` 类型采用层级结构，便于灵活的模式匹配：
 
 ```
 Undefined
-├── Unsemantic      (标点)
+├── Unsemantic
 │   ├── Colon       (:)
 │   ├── Semicolon   (;)
 │   ├── LParen      (()
@@ -34,31 +34,33 @@ Undefined
 │   ├── Quote       (")
 │   ├── QuoteSingle (')
 │   ├── Arrow       (->)
-│   └── Amper       (&)
-├── Semantic        (字面量)
-│   ├── Id          (标识符)
-│   ├── Number      (数字字面量)
-│   ├── Char        (字符字面量)
-│   └── String      (字符串字面量)
-├── ArithOper       (算术运算符)
+│   ├── FatArrow    (=>)
+│   ├── Amper       (&)
+│   └── ColonColon  (::)
+├── Semantic
+│   ├── Id
+│   ├── Number
+│   ├── Char
+│   └── String
+├── ArithOper
 │   ├── Plus        (+)
 │   ├── Minus       (-)
 │   ├── Star        (*)
 │   ├── Slash       (/)
 │   ├── ModT        (%)
 │   └── ModF        (%%)
-├── RelationOper    (关系运算符)
+├── RelationOper
 │   ├── Gt          (>)
 │   ├── Lt          (<)
 │   ├── Ge          (>=)
 │   ├── Le          (<=)
 │   ├── Eq          (==)
 │   └── Neq         (!=)
-├── LogicalOper     (逻辑运算符)
+├── LogicalOper
 │   ├── And         (&&)
 │   ├── Or          (||)
 │   └── Not         (!)
-├── AssignOper      (赋值运算符)
+├── AssignOper
 │   ├── Assign      (=)
 │   ├── PlusAssign  (+=)
 │   ├── MinusAssign (-=)
@@ -66,17 +68,23 @@ Undefined
 │   ├── SlashAssign (/=)
 │   ├── ModTAssign  (%=)
 │   └── ModFAssign  (%%=)
-└── Keyword         (关键字)
+└── Keyword
+    ├── Use         (use)
+    ├── As          (as)
     ├── True        (true)
     ├── False       (false)
     ├── If          (if)
     ├── Elif        (elif)
     ├── Else        (else)
+    ├── Match       (match)
     ├── In          (in)
     ├── For         (for)
     ├── While       (while)
     ├── Break       (break)
     ├── Continue    (continue)
     ├── Return      (return)
-    └── Fn          (fn)
+    ├── Fn          (fn)
+    ├── Struct      (struct)
+    ├── Enum        (enum)
+    └── Const       (const)
 ```

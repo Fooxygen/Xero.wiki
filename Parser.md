@@ -41,7 +41,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 当返回值涉及非 AstNode 类型时（如 nullptr），应该手动标记返回类型 `-> ASTNODE`.
 
 ```
-// └─ fn id?(exprs?) -> <id, typeexpr> blockexpr -> fnexpr
+// └─ fn id?(exprs?) ->? <id, typeexpr, pathexpr>? blockexpr -> fnexpr
 {
     RuleAdd(
         PATS_INIT{
@@ -50,37 +50,62 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
             TT::LParen,
             SymbolPattern::Opt({ AT::Expr, AT::Exprs }),
             TT::RParen,
-            TT::Arrow,
-            SymbolPattern({ AT::IdExpr, AT::TypeExpr }),
+            SymbolPattern::Opt(TT::Arrow),
+            SymbolPattern::Opt({ AT::IdExpr, AT::TypeExpr, AT::PathExpr }),
             AT::BlockExpr
         },
         [this](auto) -> ASTNODE {
+            // Name
             std::string name = "";
-            if (!IsOptPatternEmpty(2))
+            if (!IsOptPatternEmpty(2)) {
                 name = Move<IdExpr>(2)->name_;
-
-            if (IsPattern(7, AT::IdExpr)) {
-                return std::make_unique<FnExpr>(
-                    name,
-                    std::make_unique<TypeExpr>(
-                        Move<IdExpr>(7)->name_,
-                        nullptr,
-                        false
-                    ),
-                    Pack2Exprs(*this, 4),
-                    Move<BlockExpr>(8)
-                );
-            }
-            if (IsPattern(7, AT::TypeExpr)) {
-                return std::make_unique<FnExpr>(
-                    name,
-                    Move<TypeExpr>(7),
-                    Pack2Exprs(*this, 4),
-                    Move<BlockExpr>(8)
-                );
             }
 
-            return nullptr;
+            // Params
+            auto params = Pack2Exprs(*this, 4);
+            for (auto& param : params->exprs_) {
+                if (param->type_ != AT::DeclExpr) {
+                    throw LogErr(LogStage::Parser, std::format(
+                        "parameter of function must be a declaration, not '{}'",
+                        param->TypeName()
+                    ), param->loc_);
+                }
+            }
+
+            // Return Type
+            bool has_arrow       = !IsOptPatternEmpty(6);
+            bool has_return_type = !IsOptPatternEmpty(7);
+            std::unique_ptr<TypeExpr> return_type = nullptr;
+
+            if (has_arrow && !has_return_type) {
+                throw LogErr(LogStage::Parser, "return type expected after '->'", PatternLocGet(6));
+            }
+            if (!has_arrow && has_return_type) {
+                throw LogErr(LogStage::Parser, "function return type must follow '->'", PatternLocGet(7));
+            }
+            
+            if (has_return_type) {
+                if      (IsPattern(7, AT::IdExpr)) {
+                    return_type = std::make_unique<TypeExpr>(
+                        Move<IdExpr>(7)->name_, nullptr, false
+                    );
+                }
+                else if (IsPattern(7, AT::TypeExpr)) {
+                    return_type = Move<TypeExpr>(7);
+                }
+                else if (IsPattern(7, AT::PathExpr)) {
+                    return_type = std::make_unique<TypeExpr>(
+                        PathGet(Move<PathExpr>(7)), nullptr, false
+                    );
+                }
+            }
+
+            return std::make_unique<FnExpr>(
+                name,
+                std::move(return_type),
+                std::move(params),
+                Move<BlockExpr>(8)
+            );
         }
     );
 }
@@ -130,8 +155,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
 | `IdExpr : PathExpr` | DeclExpr | 含路径的变量声明（无初始值） |
 | `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
+| `const DeclExpr ;` | DeclExpr | 常量声明 |
 | `Expr AssignOper Expr ;` | AssignStmt | 变量赋值与复合赋值 |
 | `Struct IdExpr BlockExpr` | StructDeclExpr | 结构体声明 |
+| `Enum IdExpr BlockExpr` | EnumDeclExpr | 枚举声明 |
 | `<IdExpr, PathExpr> BlockExpr` | StructLitExpr | 结构体字面量 |
 
 #### 函数与方法
@@ -149,10 +176,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
-| `fn Id? ( Exprs? ) -> <Id, TypeExpr> BlockExpr` | FnExpr | 函数表达式（声明返回类型） |
-| `fn Id? ( Exprs? ) -> PathExpr BlockExpr` | FnExpr | 函数表达式（含路径的返回类型） |
-| `fn Id? ( Exprs? ) BlockExpr` | FnExpr | 函数表达式（缺省返回类型） |
+| `fn Id? ( Exprs? ) ->? <Id, TypeExpr, PathExpr>? BlockExpr` | FnExpr | 函数表达式，返回类型可省略 |
 | `return Expr? ;` | ReturnSignalStmt | 返回语句 |
+
+Parser 会校验参数必须是 `DeclExpr`；`->` 之后必须有返回类型，返回类型也不能脱离 `->` 单独出现。
 
 #### 引用
 
@@ -219,6 +246,16 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 
 `if`、`elif`、`else`、`for`、`while` 接受任意 `Stmt` 或 `BlockExpr`，当不是 `BlockExpr` 时会被包装为 `BlockExpr`。
 
+#### 匹配语句
+
+| 模式 | 产生节点 | 说明 |
+| - | - | - |
+| `match ( Expr ) BlockExpr` | MatchStmt | 模式匹配语句 |
+| `Expr => BlockExpr` | MatchBranchExpr | 分支；左侧表达式转换为模式 |
+| `else => BlockExpr` | MatchBranchExpr | 通配分支 |
+
+`Expr => BlockExpr` 的左侧先按普通表达式解析，再由 `Pack2Pattern` 转换：`_` 转为 `WildcardPattern`，结构体字面量转为 `StructPattern`，其余转为 `ConstPattern`。
+
 #### 表达式语句
 
 | 模式 | 产生节点 | 说明 |
@@ -246,9 +283,9 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 - **前缀延迟规约 `prefix_delay`**：待规约序列之前的符号命中集合时，延迟规约；
 - **前缀准许规约 `prefix_allow`**：待规约序列之前的符号不在集合中时，延迟规约；
 - **后缀延迟规约 `suffix_delay`**：下一个 `Token` 命中集合时，延迟规约；
-- **后缀准许规约 `suffix_allow`**：下一个 `Token` 不在集合中时，延迟规约。
+- **后缀准许规约 `suffix_allow`**：下一个 `Token` 不在集合中时，延迟规约；
 
-例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for`/`while` 关键字之后会延迟规约，保留括号以构成结构作用；此外在下一个 `Token` 为 `{` 或 `->` 时也会延迟。
+例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for` 等关键字之后会延迟规约，保留括号以构成结构作用；此外在下一个 `Token` 为 `{` 或 `->` 时也会延迟。
 
 一元运算符（`-` `!`）在前一个符号是表达式时会延迟规约，避免 `x - y` 被错误解析为 `x -y`。
 
