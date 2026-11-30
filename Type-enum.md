@@ -66,9 +66,9 @@ println(c.is_warm());           # true
 | `@eq` | 相等比较 |
 | `@neq` | 不等比较 |
 | `@cast` | 显式转换为 `i32` 或 `i64` |
-| `@print` | 输出枚举值 |
+| `@print` | 输出变体名 |
 
-除 `@print` 外，在枚举内重新声明这些方法会报错。
+在枚举内重新声明这些方法会报错。
 
 ## 比较与转换
 
@@ -88,24 +88,8 @@ l: i64 = i64(color::blue);      # 2
 
 ## 打印
 
-默认输出：
+输出变体名：
 
 ```
-println(color::red);            # color::red
-```
-
-枚举内可以覆盖 `@print`：
-
-```
-enum color {
-    red;
-    green;
-    blue;
-
-    fn @print() {
-        if   (self == color::red)   print("Red");
-        elif (self == color::green) print("Green");
-        else                        print("Blue");
-    }
-}
+println(color::red);            # red
 ```
