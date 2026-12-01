@@ -72,8 +72,8 @@
 | 枚举声明 | Enum Declaration | `EnumDeclExpr` |
 | 匹配分支 | Match Branch | `MatchBranchExpr` |
 | 模式 | Pattern | `Pattern` |
+| 其他模式 | Any Pattern | `AnyPattern` |
 | 常量模式 | Const Pattern | `ConstPattern` |
-| 通配模式 | Wildcard Pattern | `WildcardPattern` |
 | 结构体模式 | Struct Pattern | `StructPattern` |
 | 数字字面量 | Number Literal | `NumConst` |
 | 布尔字面量 | Boolean Literal | `BoolConst` |

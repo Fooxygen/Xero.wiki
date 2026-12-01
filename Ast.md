@@ -13,8 +13,8 @@ AstNode
 │   │   ├── CharConst       (字符字面量)
 │   │   └── StringConst     (字符串字面量)
 │   ├── Pattern             (模式基类)
+│   │   ├── AnyPattern      (其他模式)
 │   │   ├── ConstPattern    (常量模式)
-│   │   ├── WildcardPattern (通配模式)
 │   │   └── StructPattern   (结构体模式)
 │   ├── BlockExpr           (块表达式)
 │   │   └── Program         (根节点表达式)
@@ -81,11 +81,11 @@ AstNode
 
 #### 模式基类 Pattern
 
+##### 其他模式 AnyPattern
+
 ##### 常量模式 ConstPattern
 
 - `value_`：常量表达式；
-
-##### 通配模式 WildcardPattern
 
 ##### 结构体模式 StructPattern
 

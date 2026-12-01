@@ -252,9 +252,7 @@ Parser 会校验参数必须是 `DeclExpr`；`->` 之后必须有返回类型，
 | - | - | - |
 | `match ( Expr ) BlockExpr` | MatchStmt | 模式匹配语句 |
 | `Expr => BlockExpr` | MatchBranchExpr | 分支；左侧表达式转换为模式 |
-| `else => BlockExpr` | MatchBranchExpr | 通配分支 |
-
-`Expr => BlockExpr` 的左侧先按普通表达式解析，再由 `Pack2Pattern` 转换：`_` 转为 `WildcardPattern`，结构体字面量转为 `StructPattern`，其余转为 `ConstPattern`。
+| `else => BlockExpr` | MatchBranchExpr | 其他分支 |
 
 #### 表达式语句
 
