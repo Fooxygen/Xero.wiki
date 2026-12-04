@@ -16,7 +16,8 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `error` | `"empty file path"` | 文件路径为空 |
 | `error` | `"failed to open file '{}'"` | 打开文件失败 |
-| `error` | `"usage: xero.exe <xero.project.toml> [options]"` | 缺少命令行参数 |
+| `error` | `"empty config of project"` | 未提供项目配置 |
+| `error` | `"unknown option '{}', try '--help'"` | 未知的命令行选项 |
 | `error` | `"unexpected error: {}"` | 未预期的异常 |
 
 ## `Config`
@@ -25,10 +26,23 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `error` | `"failed to parse {} as config of project: {}"` | 解析项目配置文件失败 |
 | `error` | `"project: field 'name' must not be empty"` | 项目名缺失或为空 |
+| `error` | `"project.packages: '{}' is not an existing directory"` | 包目录不存在 |
+| `error` | ``"project.packages: '{}' is not a package, missing `{}`"`` | 缺少包配置文件 |
+| `warn` | `"project.packages: '{}' is already listed"` | 包已列出，跳过 |
+| `error` | `"project: field 'modules' must not be empty"` | 模块集合缺失或为空 |
 | `error` | `"project.modules: '{}' is not an existing file"` | 模块不存在 |
+| `error` | ``"project.modules: '{}' is not a file with the extension name `.xe`"`` | 模块扩展名不是 `.xe` |
 | `error` | `"project.modules: '{}' is already listed"` | 模块已列出 |
+| `error` | `"project: field 'profile' must not be empty"` | 预设名缺失或为空 |
 | `error` | `"project.profile: failed to find '{}'"` | 预设未在 `[profiles]` 中定义 |
-| `error` | `"project.build: field 'path' must not be empty"` | 产物路径缺失或为空 |
+| `error` | `"project.profile: invalid optimization level '{}'"` | 优化级别非法 |
+
+## `Context`
+
+| 分类 | 信息 | 示例 |
+| - | - | - |
+| `error` | `"redefinition of alias '{}' in same module"` | 同模块内重复定义别名 |
+| `error` | `"unhandled ast node '{}' while scanning dependencies"` | 依赖扫描遇到未处理的 Ast 节点 |
 
 ## `Lexer`
 
@@ -38,46 +52,104 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `error` | `"unclosed single quotes of char"` | 字符字面量未闭合 |
 | `error` | `"unknown escape '{}'"` | 未知的转义序列 |
 | `error` | `"unclosed double quotes of string"` | 字符串字面量未闭合 |
-| `error` | `"invalid utf8 leading byte 0x{:02x}"` | UTF-8 首字节非法 |
-| `error` | `"invalid unicode codepoint U+{:X}"` | UTF-8 码点越界 |
-| `error` | `"invalid utf8 sequence"` | UTF-8 字节序列非法 |
 | `warn` | `"undefined print name for TokenType"` | 有 TokenType 未定义打印名称 |
+| `error` | `"invalid utf8 leading byte 0x{:02x}"` | UTF-8 首字节非法 |
+| `error` | `"invalid utf8 sequence"` | UTF-8 字节序列非法 |
 
 ## `Parser`
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
 | `error` | `"invalid rule pattern index"` | 无效的规则模式下标 |
-| `error` | `"reduce failed with '{}' symbols unprocessed"` | 规约失败，存在 5 个未能规约的符号 |
+| `error` | `"reduce failed with '{}' symbols unprocessed"` | 规约失败，存在未能规约的符号 |
 | `error` | `"unclosed brace"` | 花括号未闭合 |
+| `error` | `"unexpected token '{}'"` | 意外的 Token |
+| `error` | `"parameter of function must be a declaration, not '{}'"` | 函数参数必须为声明式 |
+| `error` | `"return type expected after '->'"` | `->` 后缺少返回类型 |
+| `error` | `"function return type must follow '->'"` | 返回类型必须跟在 `->` 之后 |
+| `error` | `"struct field must end with ';'"` | 结构体字段缺少分号 |
+| `error` | `"invalid struct member"` | 非法的结构体成员 |
+| `error` | `"struct literal cannot mix named and unnamed fields"` | 结构体字面量不能混用具名与匿名字段 |
+| `error` | `"enum variant must end with ';'"` | 枚举变体缺少分号 |
+| `error` | `"invalid enum member"` | 非法的枚举成员 |
+| `error` | `"enum must have at least one variant"` | 枚举至少需要一个变体 |
+| `error` | `"invalid match branch"` | 非法的匹配分支 |
+| `error` | `"unexpected semicolon after struct declaration"` | 结构体声明后多余分号 |
+| `error` | `"unexpected semicolon after enum declaration"` | 枚举声明后多余分号 |
 
 ## `Sema`
 
 | 分类 | 信息 | 示例 |
 | - | - | - |
 | `error` | `"empty variable declared name"` | 变量声明名称为空 |
-| `error` | `"redefinition of variable '{}' in same scope"` | 在当前作用域内重复定义变量 `x` |
-| `error` | `"undefined variable '{}'"` | 未定义变量 `i` |
-| `error` | `"undefined identifier '{}'"` | 未定义标识符 `name` |
-| `error` | `"undefined function '{}'"` | 未定义函数 `get` |
-| `error` | `"undefined signature {} for function '{}'"` | 函数 `add` 未定义签名 `(i32, i32)` |
-| `error` | `"undefined signature {} for method '{}'"` | 方法 `len` 未定义签名 `(i32)` |
-| `error` | `"undefined type '{}'"` | 未定义类型 `name` |
-| `error` | `"unresolved binding type '{}'"` | 未解析绑定类型 `T` |
-| `error` | `"redefinition of type '{}'"` | 重定义类型 `i32` |
-| `error` | `"invalid basic type '{}'"` | 无效的基本类型 `array[=i32=]` |
-| `error` | `"invalid type parameter '{}'"` | 无效的参数化类型的参数 `i32` |
-| `error` | `"invalid float format '{}'"` | 无效的浮点数格式 `3.14.15926` |
-| `error` | `"numeric overflow '{}'"` | 数字 `3.9999999999999999999999999999999999` 溢出 |
-| `error` | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `char` |
-| `error` | `"type '{}' expects {} type parameter(s), got {}"` | 类型 `array` 期望 `1` 个参数，取得 `2` 个参数 |
-| `error` | `"'left bound type of range' must be compatible with 'right bound type of range'"` | 范围的左右边界类型不兼容 |
-| `error` | `"'step type of range' must be compatible with 'boundary type of range'"` | 范围的步长类型与边界类型不兼容 |
-| `error` | `"'condition' must be 'bool', not '{}'"` | 条件必须是 `bool`，而不是 `i32` |
-| `error` | `"cannot reference a non-referenceable value"` | 对字面量等不可引用值取引用 |
+| `error` | `"redefinition of variable '{}' in same scope"` | 同作用域内重复定义变量 |
+| `error` | `"undefined variable '{}'"` | 未定义变量 |
+| `error` | `"redefinition of constant '{}' in same scope"` | 同作用域内重复定义常量 |
+| `error` | `"undefined identifier '{}'"` | 未定义标识符 |
+| `error` | `"undefined function '{}'"` | 未定义函数 |
+| `error` | `"undefined signature {} of function '{}'"` | 函数未定义该签名 |
+| `error` | `"ambiguous signature {} of function '{}'"` | 函数签名存在歧义 |
+| `error` | `"undefined signature {} of method '{}'"` | 方法未定义该签名 |
+| `error` | `"ambiguous signature {} of method '{}'"` | 方法签名存在歧义 |
+| `error` | `"undefined method '{}'"` | 未定义方法 |
+| `error` | `"function must have a name"` | 函数必须有名字 |
+| `error` | `"undefined type '{}'"` | 未定义类型 |
+| `error` | `"redefinition of type '{}'"` | 重复定义类型 |
+| `error` | `"invalid basic type '{}'"` | 无效的基本类型 |
+| `error` | `"invalid type parameter '{}'"` | 无效的类型参数 |
+| `error` | `"type '{}' expects {} type parameters, got {}"` | 参数化类型参数数量不符 |
+| `error` | `"redefinition of field '{}' in type '{}'"` | 类型中重复定义字段 |
+| `error` | `"redefinition of variant '{}' in enum '{}'"` | 枚举中重复定义变体 |
+| `error` | `"redefinition of built-in method '{}' in enum '{}'"` | 枚举中重复定义内建方法 |
+| `error` | `"enum '{}' expects at most {} variants, got {}"` | 枚举变体数量超过上限 |
+| `error` | `"module constant cannot have a reference type"` | 模块常量不能使用引用类型 |
+| `error` | `"initializer of module constant must be a constant expression"` | 模块常量初始化必须是常量表达式 |
+| `error` | `"unsupported module constant type '{}'"` | 不支持的模块常量类型 |
+| `error` | `"unsupported module variable"` | 不支持的模块变量 |
+| `error` | `"constant must have an initializer"` | 常量必须带初始化 |
+| `error` | `"cannot make type '{}' compatible with '{}'"` | 类型不兼容 |
+| `error` | `"struct '{}' with reference field must be initialized with a struct literal"` | 含引用字段的结构体必须用结构体字面量初始化 |
+| `error` | `"reference field '{}' of struct '{}' must be initialized"` | 引用字段必须初始化 |
+| `error` | `"cannot assign non-reference value to reference type '{}'"` | 不能用非引用值初始化引用类型 |
 | `error` | `"reference type must be initialized with a value"` | 引用类型声明未带初始值 |
-| `error` | `"cannot assign non-reference value to reference type '{}'"` | 用非标识符初始化引用类型 `i32&` |
-| `error` | `"parameter of function must be a declaration, not '{}'"` | 函数参数必须为声明式，而不是 `name` |
+| `error` | `"cannot make a reference to constant '{}'"` | 不能引用常量 |
+| `error` | `"cannot make a reference to a non-referenceable value"` | 不能引用不可引用的值 |
+| `error` | `"left bound type '{}' must be compatible with right bound type '{}'"` | 范围的左右边界类型不兼容 |
+| `error` | `"step type '{}' must be compatible with boundary type '{}'"` | 范围的步长类型与边界类型不兼容 |
+| `error` | `"invalid callee '{}'"` | 无效的被调用者 |
+| `error` | `"cannot cast type from '{}' to '{}'"` | 类型转换失败 |
+| `error` | `"type protocol method '{}' cannot be called directly"` | 类型协议方法不能直接调用 |
+| `error` | `"struct declaration must be at module scope"` | 结构体必须在模块作用域声明 |
+| `error` | `"enum declaration must be at module scope"` | 枚举必须在模块作用域声明 |
+| `error` | `"cyclic definition of struct '{}' by value"` | 结构体按值循环定义 |
+| `error` | `"type of struct literal must be a struct type, not '{}'"` | 结构体字面量的类型必须是结构体 |
+| `error` | `"base of field access must be a struct type, not '{}'"` | 字段访问的基类型必须是结构体 |
+| `error` | `"struct literal of type '{}' expects at most {} fields, got {}"` | 结构体字面量字段过多 |
+| `error` | `"undefined field '{}' in type '{}'"` | 类型中未定义字段 |
+| `error` | `"duplicate field '{}' in struct literal of type '{}'"` | 结构体字面量中重复字段 |
+| `error` | `"ambiguous path '{}'"` | 路径存在歧义 |
+| `error` | `"undefined variant '{}' in enum '{}'"` | 枚举中未定义变体 |
+| `error` | `"undefined member '{}' in type '{}'"` | 类型中未定义成员 |
+| `error` | `"invalid float format '{}'"` | 无效的浮点数格式 |
+| `error` | `"numeric overflow '{}'"` | 数值溢出 |
+| `error` | `"cannot assign to constant '{}'"` | 不能给常量赋值 |
+| `error` | `"cannot assign to enum variant '{}'"` | 不能给枚举变体赋值 |
+| `error` | `"'condition' must be 'bool', not '{}'"` | 条件必须是 `bool` |
+| `warn` | `"unreachable pattern"` | 匹配模式不可达 |
+| `error` | `"match on type '{}' must have an 'else' pattern"` | 匹配缺少 `else` 分支 |
+| `error` | `"duplicate match pattern"` | 重复的匹配模式 |
+| `error` | `"match expects {} patterns, got {}"` | 匹配模式数量不符 |
+| `error` | `"match target must be an enum, scalar, or struct type, not '{}'"` | 匹配目标类型不支持 |
+| `error` | `"type '{}' must be iterable"` | 类型不可迭代 |
+| `error` | `"match pattern must be an enum variant"` | 匹配模式必须是枚举变体 |
+| `error` | `"match pattern must be a 'bool' literal"` | 匹配模式必须是 `bool` 字面量 |
+| `error` | `"match pattern must be a 'char' literal"` | 匹配模式必须是 `char` 字面量 |
+| `error` | `"match pattern must be an integer literal"` | 匹配模式必须是整数字面量 |
+| `error` | `"constant pattern must match an enum or scalar type, not '{}'"` | 常量模式的目标类型不支持 |
+| `error` | `"struct pattern of type '{}' expects at most {} fields, got {}"` | 结构体模式字段过多 |
+| `error` | `"duplicate field '{}' in struct pattern of type '{}'"` | 结构体模式中重复字段 |
+| `error` | `"struct pattern must match a struct type, not '{}'"` | 结构体模式的目标不是结构体 |
+| `error` | `"invalid match pattern"` | 无效的匹配模式 |
 
 ## `Xcompiler`
 
@@ -85,20 +157,33 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `error` | `"failed to lookup target: {}"` | 查找目标平台失败 |
 | `error` | `"empty file path"` | 输出文件路径为空 |
-| `error` | `"failed to open file '{}'"` | 打开文件失败 `build/{proj-profile}/obj/{proj}.o` |
+| `error` | `"failed to open file '{}'"` | 打开文件失败 |
 | `error` | `"failed to generate object code"` | 目标代码生成失败 |
 | `error` | `"failed to find g++"` | 找不到 `g++` 链接器 |
 | `error` | `"failed to link object file"` | 链接目标文件失败 |
-| `error` | `"undefined type '{}'"` | 未定义类型 `char` |
-| `error` | `"cannot make type '{}' compatible with '{}'"` | 类型 `i32` 无法兼容类型 `string` |
-| `error` | `"undefined function '{}'"` | 未定义函数 `foo` |
-| `error` | `"undefined variable '{}'"` | 未定义变量 `x` |
-| `error` | `"undefined type with implementation '{}'"` | 实现 `i32` 未关联语义类型 |
-| `error` | `"undefined implementation of type '{}'"` | 类型 `array` 未绑定实现 |
-| `error` | `"undefined implementation of method {} for type '{}', signature it attempts to obtain is {}"` | 类型 `i32` 未注册方法 `@plus` 的实现，尝试获取的签名是 `(i32, i32)` |
-| `error` | `"unsupported method '{}'"` | 方法 `@foo` 没有可用的实现 |
-| `error` | `"redefinition implementation of function '{}', signature is {}"` | 重复注册函数 `add` 的实现，签名是 `(i32, i32)` |
-| `error` | `"redefinition implementation of method {} for type '{}', signature is {}"` | 类型 `i32` 重复注册方法实现 `@minus`，签名是 `(i32, i32)` |
-| `error` | `"undefined implementation of function '{}', signature it attempts to obtain is {}"` | 未注册签名 `(i32, i32)` 的函数实现 |
-| `error` | `"cannot cast type from '{}' to '{}'"` | 无法从 `i64` 转换为 `i32` |
-| `error` | `"'break' or 'continue' outside of loop"` | `break` 或 `continue` 不能位于循环外 |
+| `error` | `"undefined type '{}'"` | 未定义类型 |
+| `error` | `"unresolved binding type '{}'"` | 未解析的绑定类型 |
+| `error` | `"undefined function '{}'"` | 未定义函数 |
+| `error` | `"undefined method '{}'"` | 未定义方法 |
+| `error` | `"undefined variable '{}'"` | 未定义变量 |
+| `error` | `"undefined identifier '{}'"` | 未定义标识符 |
+| `error` | `"cannot make type '{}' compatible with '{}'"` | 类型不兼容 |
+| `error` | `"undefined implementation of type '{}'"` | 类型未绑定实现 |
+| `error` | `"redefinition implementation of function '{}', signature is {}"` | 重复注册函数实现 |
+| `error` | `"undefined implementation of function '{}', signature it attempts to obtain is {}"` | 未注册函数实现 |
+| `error` | `"redefinition implementation of method {} for type '{}', signature is {}"` | 重复注册方法实现 |
+| `error` | `"undefined implementation of method {} for type '{}', signature it attempts to obtain is {}"` | 未注册方法实现 |
+| `error` | `"undefined implementation of method '{}' for type '{}'"` | 方法未绑定实现 |
+| `error` | `"undefined implementation of method '@print' for type '{}'"` | 类型缺少 `@print` 实现 |
+| `error` | `"cannot cast type from '{}' to '{}'"` | 类型转换失败 |
+| `error` | `"unsupported module variable"` | 不支持的模块变量 |
+| `error` | `"cannot assign to a non-referenceable value"` | 不能给不可引用的值赋值 |
+| `error` | `"'break' or 'continue' outside of loop"` | `break` 或 `continue` 位于循环外 |
+| `error` | `"invalid match pattern"` | 无效的匹配模式 |
+| `error` | `"cyclic definition of module constant '{}'"` | 模块常量循环定义 |
+| `error` | `"cannot cast module constant from '{}' to '{}'"` | 模块常量转换失败 |
+| `error` | `"identifier '{}' is not a module constant"` | 标识符不是模块常量 |
+| `error` | `"path is not a module constant or enum variant"` | 路径不是模块常量或枚举变体 |
+| `error` | `"expression '{}' is not a module constant expression"` | 表达式不是模块常量表达式 |
+| `error` | `"invalid module constant expression"` | 无效的模块常量表达式 |
+| `error` | `"unsupported operator '{}' in module constant expression"` | 模块常量表达式不支持该运算符 |
