@@ -16,7 +16,7 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | - | - | - |
 | `error` | `"empty file path"` | 文件路径为空 |
 | `error` | `"failed to open file '{}'"` | 打开文件失败 |
-| `error` | `"usage: xero.exe <xero.project.toml>"` | 缺少命令行参数 |
+| `error` | `"usage: xero.exe <xero.project.toml> [options]"` | 缺少命令行参数 |
 | `error` | `"unexpected error: {}"` | 未预期的异常 |
 
 ## `Config`

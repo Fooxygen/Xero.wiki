@@ -5,9 +5,6 @@ Xero 项目由项目根下的 `xero.project.toml` 配置，相对路径均以该
 ```
 name     = "example"
 profile  = "debug"
-packages = [
-    "../lib/xero"
-]
 modules  = [
     "main.xe"
 ]

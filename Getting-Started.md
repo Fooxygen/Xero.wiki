@@ -51,8 +51,14 @@ print_ast    = false    # false
 
 ## 运行
 
-以命令行参数传入项目配置文件的路径：
+以命令行参数传入项目配置文件的路径，可附加选项：
 
 ```
 ./build-{xero-profile}/bin/xero.exe xero.project.toml
 ```
+
+| 选项 | 说明 |
+| - | - |
+| `--help` | 显示帮助 |
+| `--no-banner` | 隐藏版本横幅 |
+| `--no-highlight` | 隐藏输出高亮 |
