@@ -25,14 +25,17 @@ print_ast    = false    # false
 
 ```
 
+> [!important]
+> 默认值注释若为空，则表示为必填字段。
+
 ## 基本层 Basic
 
 | 字段 | 说明 | 类型 | 默认值 |
 | - | - | - | - |
-| `name` | 项目名 | `string` | 必填 |
-| `profile` | 使用的预设 | `string` | 必填 |
+| `name` | 项目名 | `string` | |
+| `profile` | 使用的预设 | `string` | |
 | `packages` | 包集合 | `array<string>` | |
-| `modules` | 模块集合 | `array<string>` | 必填 |
+| `modules` | 模块集合 | `array<string>` | |
 
 ## 预设层 Profile
 
@@ -57,7 +60,7 @@ print_ast    = false    # false
 
 | 字段 | 说明 | 类型 | 默认值 |
 | - | - | - | - |
-| `path` | 产物目录 | `string` | 必填 |
+| `path` | 产物目录 | `string` | |
 | `emit_ir` | 是否输出中间文件 | `bool` | `true` |
 
 ## 诊断层 Diag

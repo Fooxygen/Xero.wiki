@@ -6,7 +6,7 @@
 
 ## 项目结构
 
-请参阅 [项目结构](./ProjectStructure) 并建立相关文件和文件夹。
+请参阅 [项目结构](./ProjectStructure) 并建立相关目录与文件。
 
 ## 编写一个程序
 
@@ -54,7 +54,7 @@ print_ast    = false    # false
 以命令行参数传入项目配置文件的路径，可附加选项：
 
 ```
-./build-{xero-profile}/bin/xero.exe xero.project.toml
+./build-{xero-profile}/bin/xero.exe xero.project.toml [options]
 ```
 
 | 选项 | 说明 |

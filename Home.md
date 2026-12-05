@@ -17,10 +17,10 @@ Xero 的版本号以日历化版本规范 `YYYY.MINOR.MICRO` 为基础，并附�
 
 | 通道 | 标识 | 示例 | 定义 |
 | - | - | - | - |
-| Snapshot | Snapshot (`BuildDate`) | 2026.0.0 Snapshot (Jun 21 2026) | 主线的即时状态，用于提前体验最新进展与变化 |
-| Beta | Beta `BuildNumber` | 2026.0.0 Beta 0 | 功能趋于收束，重点转向稳定性与问题修正 |
-| RC | RC `BuildNumber` | 2026.0.0 RC 1 | 版本趋于成熟，只进行必要的缺陷修复 |
-| Release | - | 2026.0.0 | 面向所有用户的正式版本，提供完整、可靠的使用体验 |
+| Snapshot | Snapshot (`BuildDate`) | 2026.0.0 Snapshot (Jun 21 2026) | 主线即时状态，提前体验最新变更 |
+| Beta | Beta `BuildNumber` | 2026.0.0 Beta 0 | 功能预览反馈，测试阶段性功能实现 |
+| RC | RC `BuildNumber` | 2026.0.0 RC 1 | 版本趋于成熟，转向稳定性与问题修正 |
+| Release | - | 2026.0.0 | 正式发行版本，提供完整可靠的使用体验 |
 
 你可查看 [版本发行日志](./Release-Notes) 来获取版本动态。
 
@@ -62,7 +62,7 @@ O     O
 ## 相关链接
 
 - [GitHub 仓库](https://github.com/Fooxygen/Xero)
-- [报告 Bug 或提建议](https://github.com/Fooxygen/Xero/issues)
+- [报告漏洞或请求特性](https://github.com/Fooxygen/Xero/issues)
 
 ## 许可证
 
