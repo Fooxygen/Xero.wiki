@@ -246,7 +246,7 @@ AstNode
 
 ## 类型兼容
 
-抽象语法树节点通过 isAstTypeCompatible 支持层级类型判断。这使得 Parser 的模式匹配可以使用宽泛的类别匹配，同时保留具体的节点类型信息。
+抽象语法树节点通过 `AstNode::IsTypeCompatible` 支持层级类型判断。这使得 Parser 的模式匹配可以使用宽泛的类别匹配，同时保留具体的节点类型信息。
 
 ## 可视化输出
 

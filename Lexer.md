@@ -4,6 +4,8 @@
 
 Lexer 逐字符扫描源码，将字符序列组合成有意义的 Token。每个 Token 记录其所在的源码位置（行号和列号），用于精确的错误报告。
 
+扫描标识符时，Lexer 会直接识别关键字并生成对应的 Token 类型。
+
 ## Token 类型体系
 
 Xero 的每个 Token 携带三个信息：
@@ -29,8 +31,6 @@ Undefined
 │   ├── DotDot      (..)
 │   ├── DotDotEq    (..=)
 │   ├── Comma       (,)
-│   ├── Quote       (")
-│   ├── QuoteSingle (')
 │   ├── Arrow       (->)
 │   ├── FatArrow    (=>)
 │   ├── Amper       (&)

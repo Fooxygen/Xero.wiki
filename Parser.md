@@ -24,7 +24,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 首先在注释写出用 AstNode 命名表示的规则，每个 Symbol 之间应该有 1 个空格的间隔。
 
 #### Symbols
-其次是在大花括号内完成定义，通过 RuleAdd 函数。PATS 是 SymbolPattern 的初始化列表，TT 表示 TokenType，AT 表示 AstType。
+其次是在大花括号内完成定义，通过 RuleAdd 函数。PATS 是 SymbolPattern 的初始化列表，TT 表示 TokenType，AT 表示 AstNode::Type。
 
 单独书写这两种 Type 时，会自动构造 SymbolPattern，被定义为单个匹配 Symbol；而使用 SymbolPattern({}) 构造的是多选模式；使用 SymbolPattern::Opt({}) 构造的是可选模式。
 
@@ -286,10 +286,6 @@ Parser 会校验参数必须是 `DeclExpr`；`->` 之后必须有返回类型，
 例如 `( Expr )` 拆括号规则在 `if`/`elif`/`for` 等关键字之后会延迟规约，保留括号以构成结构作用；此外在下一个 `Token` 为 `{` 或 `->` 时也会延迟。
 
 一元运算符（`-` `!`）在前一个符号是表达式时会延迟规约，避免 `x - y` 被错误解析为 `x -y`。
-
-### Token 重写
-
-分析开始前，Parser 会先将 `Token` 流中的标识符重写为对应的关键字类型，使关键字更早地以正确的 `TokenType` 进入符号栈。
 
 ### 收尾
 

@@ -231,7 +231,6 @@
 | 前缀准许规约 | Prefix Allow | `Rule::prefix_allow_` |
 | 后缀延迟规约 | Suffix Delay | `Rule::suffix_delay_` |
 | 后缀准许规约 | Suffix Allow | `Rule::suffix_allow_` |
-| Token 重写 | Token Rewrite | `Parser::TokenRewrite` |
 | Token 转符号 | Token to Symbol | `Parser::Token2Symbol` |
 | 模式匹配 | Pattern Matching | `Rule::PatternsMatchTry` |
 | 移入位置 | Move Position | `Parser::move_positions_` |
@@ -243,12 +242,12 @@
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
 | 抽象语法树节点 | Abstract Syntax Tree | `AstNode` |
-| 抽象语法树节点类型 | Node Type | `AstType` |
+| 抽象语法树节点类型 | Node Type | `AstNode::Type` |
 | 表达式基类 | Expression Base | `Expr` |
 | 语句基类 | Statement Base | `Stmt` |
 | 字面量基类 | Literal Base | `Const` |
 | 语义类型 | Resolved Type | `resolved_type_` |
-| 类型兼容 | Type Compatibility | `IsAstTypeCompatible` |
+| 类型兼容 | Type Compatibility | `AstNode::IsTypeCompatible` |
 | 可视化输出 | Visualized Output | `AstNode::Print` |
 
 ### 语义分析 Sema
