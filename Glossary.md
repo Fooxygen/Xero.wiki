@@ -168,14 +168,14 @@
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
 | 函数 | Function | `sema::Fn` |
-| 函数签名 | Function Signature | `sema::FnSign` |
+| 函数重载 | Function Overload | `sema::FnOverload` |
 | 函数作用域 | Function Scope | `sema::FnScope` |
-| 函数调用方类型 | Function Caller Type | `FnSign::caller_type_` |
-| 函数返回类型 | Function Return Type | `FnSign::return_type_` |
-| 函数定长参数段 | Function Fixed Parameter Segment | `FnSign::params_type_fix_` |
-| 函数变长参数段 | Function Variadic Parameter Segment | `FnSign::params_type_var_` |
+| 函数调用方类型 | Function Caller Type | `FnOverload::caller_type_` |
+| 函数返回类型 | Function Return Type | `FnOverload::return_type_` |
+| 函数定长参数段 | Function Fixed Parameter Segment | `FnOverload::params_type_fix_` |
+| 函数变长参数段 | Function Variadic Parameter Segment | `FnOverload::params_type_var_` |
 | 函数修饰符 | Function Modifier | `FnModifier` |
-| 函数重载 | Function Overload | `Fn::SignAdd` / `Fn::SignLookup` |
+| 重载注册 | Overload Add | `Fn::OverloadAdd` |
 | 函数参数 | Function Argument | `Arg` |
 | 函数实现 | Function Implementation | `FnImpl` |
 | 原生函数实现 | Native Function Implementation | `NativeFnImpl` |
@@ -183,7 +183,7 @@
 | 函数实现表 | Function Implementation Table | `FnImplTable` |
 | 方法 | Method | `MethodCallExpr` |
 | 方法调用 | Method Call | `MethodCallExpr` |
-| 方法签名 | Method Signature | `FnSign` |
+| 方法重载 | Method Overload | `sema::FnOverload` |
 | 方法实现 | Method Implementation | `FnImpl` |
 
 ## 工具链
@@ -259,7 +259,7 @@
 | 变量作用域 | Variable Scope | `sema::VarScope` |
 | 内置函数注册 | Builtin Function Registration | `Analyzer::BuiltinFnRegister` |
 | 类型推断 | Type Inference | `Analyzer::Process` |
-| 签名查找 | Signature Lookup | `Fn::SignLookup` |
+| 重载查找 | Overload Lookup | `Fn::OverloadLookup` |
 
 ### 代码生成 Xcompiler
 

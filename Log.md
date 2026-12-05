@@ -87,10 +87,10 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `error` | `"redefinition of constant '{}' in same scope"` | 同作用域内重复定义常量 |
 | `error` | `"undefined identifier '{}'"` | 未定义标识符 |
 | `error` | `"undefined function '{}'"` | 未定义函数 |
-| `error` | `"undefined signature {} of function '{}'"` | 函数未定义该签名 |
-| `error` | `"ambiguous signature {} of function '{}'"` | 函数签名存在歧义 |
-| `error` | `"undefined signature {} of method '{}'"` | 方法未定义该签名 |
-| `error` | `"ambiguous signature {} of method '{}'"` | 方法签名存在歧义 |
+| `error` | `"undefined overload {} of function '{}'"` | 函数未定义该重载 |
+| `error` | `"ambiguous overload {} of function '{}'"` | 函数重载存在歧义 |
+| `error` | `"undefined overload {} of method '{}'"` | 方法未定义该重载 |
+| `error` | `"ambiguous overload {} of method '{}'"` | 方法重载存在歧义 |
 | `error` | `"undefined method '{}'"` | 未定义方法 |
 | `error` | `"function must have a name"` | 函数必须有名字 |
 | `error` | `"undefined type '{}'"` | 未定义类型 |
@@ -169,10 +169,10 @@ Xero 的日志系统使用 `log.hpp` 中的 `Log` 类及其子类输出运行时
 | `error` | `"undefined identifier '{}'"` | 未定义标识符 |
 | `error` | `"cannot make type '{}' compatible with '{}'"` | 类型不兼容 |
 | `error` | `"undefined implementation of type '{}'"` | 类型未绑定实现 |
-| `error` | `"redefinition implementation of function '{}', signature is {}"` | 重复注册函数实现 |
-| `error` | `"undefined implementation of function '{}', signature it attempts to obtain is {}"` | 未注册函数实现 |
-| `error` | `"redefinition implementation of method {} for type '{}', signature is {}"` | 重复注册方法实现 |
-| `error` | `"undefined implementation of method {} for type '{}', signature it attempts to obtain is {}"` | 未注册方法实现 |
+| `error` | `"redefinition implementation of function '{}', overload is {}"` | 重复注册函数重载实现 |
+| `error` | `"undefined implementation of function '{}', overload it attempts to obtain is {}"` | 未注册函数重载实现 |
+| `error` | `"redefinition implementation of method {} for type '{}', overload is {}"` | 重复注册方法重载实现 |
+| `error` | `"undefined implementation of method {} for type '{}', overload it attempts to obtain is {}"` | 未注册方法重载实现 |
 | `error` | `"undefined implementation of method '{}' for type '{}'"` | 方法未绑定实现 |
 | `error` | `"undefined implementation of method '@print' for type '{}'"` | 类型缺少 `@print` 实现 |
 | `error` | `"cannot cast type from '{}' to '{}'"` | 类型转换失败 |

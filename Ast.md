@@ -143,14 +143,14 @@ AstNode
 - `return_type_`：返回类型；
 - `params_`：形参列表；
 - `body_`：函数体；
-- `ret_resolved_type_`：解析后的返回类型；
-- `fnsign_`：解析后的函数签名；
+- `return_resolved_type_`：解析后的返回类型；
+- `overload_`：解析后的函数重载；
 
 #### 函数调用表达式 FnCallExpr
 
 - `callee_`：被调函数；
 - `args_`：实参列表；
-- `callee_fnsign_`：解析后的函数签名；
+- `callee_overload_`：解析后的函数重载；
 - `cast_type_`：用于显式转换时的目标类型；
 
 #### 方法调用表达式 MethodCallExpr
@@ -158,7 +158,7 @@ AstNode
 - `caller_`：调用方；
 - `callee_`：被调方法；
 - `args_`：实参列表；
-- `callee_fnsign_`：解析后的方法签名；
+- `callee_overload_`：解析后的方法重载；
 
 #### 结构体声明表达式 StructDeclExpr
 
