@@ -127,7 +127,9 @@ p: a::b::point;
 
 - `Init()`：注册全部内置类型、各类型方法与转换方法；
 - `Lookup(name)`：按名称查询类型，未找到会抛异常；
-- `Set(type)`：注册一个基本、参数化、引用或用户定义类型，重复注册会抛异常；
+- `BasicTypeSet(name, params_binding_name)`：注册基本类型；
+- `StructTypeSet(name)`：注册结构体类型；
+- `EnumTypeSet(name)`：注册枚举类型；
 - `ParametricTypeGet(type, params)`：构造或查找参数化类型，校验参数个数；
 - `ReferenceTypeGet(type)`：构造或查找引用类型，引用类型的名称为被引用类型名追加 `&`；
 
@@ -142,17 +144,18 @@ p: a::b::point;
 - `Lookup(type)`：按语义类型取实现，未绑定抛异常；
 - `Cast(...)`：按转换表生成转换 IR；
 
-## 显式类型转换
+## 构造与转换
 
-使用 `T(expr)` 将表达式转换为目标类型：
+类型名可以像函数一样调用，用于构造值或执行显式转换：
 
 ```
+n: i32 = i32();
 i: i64 = i64(42);
 f: f32 = f32(3.14);
 e: i32 = i32(color::red);
 ```
 
-能否转换取决于源类型是否具备指向目标类型的转换方法。
+调用时优先匹配 `@make` 构造；无匹配构造且只有一个参数时，按转换方法执行显式转换。结构体与枚举默认提供无参 `@make`。
 
 ## 协议方法
 
@@ -161,16 +164,17 @@ e: i32 = i32(color::red);
 > [!important]
 > 类型协议方法由内部机制调用，不能手动调用。
 
-| 协议 | 方法 |
+| 协议类 | 协议方法 |
 | - | - |
+| 构造 | `@make` |
+| 转换 | `@cast` |
 | 内存 | `@copy` `@release` |
 | 打印 | `@print` |
-| 转换 | `@cast` |
 | 赋值 | `@assign` |
 | 算术 | `@plus` `@minus` `@star` `@slash` `@modt` `@modf` `@neg` |
 | 比较 | `@eq` `@neq` `@lt` `@le` `@gt` `@ge` |
 | 逻辑 | `@and` `@or` `@not` |
-| 选择 | `@pick` |
+| 容器 | `@pick` |
 
 ### 内存方法
 
