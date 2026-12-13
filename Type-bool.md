@@ -11,14 +11,6 @@ c: bool = false;
 
 ## 运算
 
-`bool` 支持关系运算和逻辑运算：
-
-```
-x: bool = true == false;            # false
-y: bool = true != false;            # true
-z: bool = !true;                    # false
-```
-
 ### 关系
 
 使用关系运算符 `==` `!=`，比较两个布尔值，结果仍为 `bool`。
