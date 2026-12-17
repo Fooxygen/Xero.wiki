@@ -36,9 +36,20 @@ p: a::b::color = a::b::color::red;
 color::red = color::blue;       # 错误：不能给变体赋值
 ```
 
+## 运算
+
+### 关系
+
+使用关系运算符 `==` `!=`，比较两个枚举变体，结果类型为 `bool`：
+
+```
+a: bool = color::red == color::red;     # true
+b: bool = color::red != color::blue;    # true
+```
+
 ## 方法
 
-在枚举体内用 `fn` 声明方法，`self` 隐式存在，类型为枚举引用：
+在 `enum` 体内用 `fn` 声明方法，`self` 隐式存在，类型为枚举引用，无需写进参数列表：
 
 ```
 enum color {
@@ -70,16 +81,9 @@ println(c.is_warm());           # true
 
 在枚举内重新声明这些方法会报错。
 
-## 比较与转换
+## 转换
 
-枚举支持 `==` 与 `!=`：
-
-```
-a: bool = color::red == color::red;     # true
-b: bool = color::red != color::blue;    # true
-```
-
-转换为整数使用显式类型转换：
+`enum` 可以显式转换为 `i32` 或 `i64`：
 
 ```
 i: i32 = i32(color::green);     # 1
