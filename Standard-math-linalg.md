@@ -13,7 +13,7 @@ use xero::math::linalg
 v: linalg::vec2 = linalg::vec2 { x = 1.0, y = 2.0 };
 ```
 
-无初始值的 `vec2` 字段为 `0.0`。
+无初值的 `vec2` 字段为 `0.0`。
 
 ## 打印
 

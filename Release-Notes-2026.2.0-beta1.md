@@ -1,5 +1,7 @@
 ## 2026.2.0 Beta 1
 
+[« 2026.1.0](./Release-Notes-2026.1.0) | [2026.2.0 Beta 2 »](./Release-Notes-2026.2.0-beta2)
+
 > [!note]
 > 查看 [Github 上的原始文档](https://github.com/Fooxygen/Xero/releases/tag/2026.2.0-beta1)
 

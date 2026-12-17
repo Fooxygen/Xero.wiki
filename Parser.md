@@ -152,10 +152,10 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `PathExpr [= Exprs? =]` | TypeExpr | 含路径的参数化类型表达式 |
 | `PathExpr [= Exprs? =] &` | TypeExpr | 含路径的参数化引用类型表达式 |
 | `.( Exprs )` | TypeExpr | 元组类型表达式 |
-| `IdExpr : IdExpr` | DeclExpr | 变量声明（无初始值） |
-| `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初始值） |
-| `IdExpr : PathExpr` | DeclExpr | 含路径的变量声明（无初始值） |
-| `DeclExpr = Expr` | DeclExpr | 变量声明（附加初始值） |
+| `IdExpr : IdExpr` | DeclExpr | 变量声明（无初值） |
+| `IdExpr : TypeExpr` | DeclExpr | 变量声明（无初值） |
+| `IdExpr : PathExpr` | DeclExpr | 含路径的变量声明（无初值） |
+| `DeclExpr = Expr` | DeclExpr | 变量声明（附加初值） |
 | `IdExpr := Expr` | DeclExpr | 推断声明 |
 | `Exprs := Expr` | DeclExpr | 元组解构声明 |
 | `const DeclExpr ;` | DeclExpr | 常量声明 |

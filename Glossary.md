@@ -86,11 +86,11 @@
 
 ### 函数与方法 Fn-and-Method
 
-#### 函数定义 Function
+#### 函数 Function
 
 | 中文命名 | 英文命名 | 代码命名 |
 | - | - | - |
-| 函数定义 | Function | `sema::Fn` |
+| 函数 | Function | `sema::Fn` |
 | 函数作用域 | Function Scope | `sema::FnScope` |
 | 函数调用 | Function Call | `FnCallExpr` |
 | 函数参数 | Function Argument | `Arg` |
