@@ -81,6 +81,12 @@ array[=i32=][=i32=]         # 参数化类型不能再作为主体
 - 变体索引表：名称到下标的映射；
 - 方法表：内建协议方法与用户方法都登记于此；
 
+### 元组类型 TupleType
+
+由固定数量和顺序的元素类型组成：
+
+- 元素类型列表；
+
 ### 参数化类型 ParametricType
 
 - 对应的基本类型；
@@ -130,6 +136,7 @@ p: a::b::point;
 - `BasicTypeSet(name, params_binding_name)`：注册基本类型；
 - `StructTypeSet(name)`：注册结构体类型；
 - `EnumTypeSet(name)`：注册枚举类型；
+- `TupleTypeGet(elems)`：构造或查找元组类型；
 - `ParametricTypeGet(type, params)`：构造或查找参数化类型，校验参数个数；
 - `ReferenceTypeGet(type)`：构造或查找引用类型，引用类型的名称为被引用类型名追加 `&`；
 

@@ -52,6 +52,8 @@
 | 引用表达式 | Reference Expression | `RefExpr` |
 | 类型表达式 | Type Expression | `TypeExpr` |
 | 变量声明 | Variable Declaration | `DeclExpr` |
+| 推断声明 | Inferred Declaration | `Token::ColonAssign` |
+| 元组解构 | Tuple Destructuring | `DeclExpr::tuple_ids_` |
 | 常量声明 | Constant Declaration | `VarModifier::Const` |
 | 常量 | Constant | `VarModifier::Const` |
 | 模块常量 | Module Constant | `ModuleConstantScope` |
@@ -60,6 +62,7 @@
 | 运算表达式 | Operation Expression | `OperExpr` |
 | 范围表达式 | Range Expression | `RangeExpr` |
 | 数组字面量 | Array Literal | `ArrayLitExpr` |
+| 元组字面量 | Tuple Literal | `TupleLitExpr` |
 | 函数调用 | Function Call | `FnCallExpr` |
 | 方法调用 | Method Call | `MethodCallExpr` |
 | 函数表达式 | Function Expression | `FnExpr` |
@@ -122,6 +125,7 @@
 | 结构体类型 | Struct Type | `sema::StructType` |
 | 枚举类型 | Enum Type | `sema::EnumType` |
 | 枚举变体 | Enum Variant | `sema::EnumVariant` |
+| 元组类型 | Tuple Type | `sema::TupleType` |
 | 参数化类型 | Parametric Type | `sema::ParametricType` |
 | 引用类型 | Reference Type | `sema::ReferenceType` |
 | 绑定类型 | Binding Type | `sema::BindingType` |

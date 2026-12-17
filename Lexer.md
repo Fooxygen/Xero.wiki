@@ -30,6 +30,7 @@ Undefined
 │   ├── Dot         (.)
 │   ├── DotDot      (..)
 │   ├── DotDotEq    (..=)
+│   ├── ColonAssign (:=)
 │   ├── Comma       (,)
 │   ├── Arrow       (->)
 │   ├── FatArrow    (=>)

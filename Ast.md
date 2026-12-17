@@ -33,6 +33,7 @@ AstNode
 │   ├── FieldInitExpr       (字段初始化表达式)
 │   ├── FieldAccessExpr     (字段访问表达式)
 │   ├── EnumDeclExpr        (枚举声明表达式)
+│   ├── TupleLitExpr        (元组字面量表达式)
 │   ├── MatchBranchExpr     (匹配分支表达式)
 │   ├── PathExpr            (路径表达式)
 │   └── UseExpr             (模块引用表达式)
@@ -101,13 +102,15 @@ AstNode
 #### 类型表达式 TypeExpr
 
 - `basic_type_`：基本类型；
+- `tuple_types_`：元组元素类型列表；
 - `params_`：类型参数列表；
 - `is_referred_`：是否为引用类型；
 
 #### 变量与常量声明表达式 DeclExpr
 
 - `id_`：标识符；
-- `bind_type_`：声明类型；
+- `tuple_ids_`：元组解构目标列表；
+- `decl_type_`：声明类型；
 - `value_`：初始值；
 - `modifier_`：变量修饰符；
 
@@ -183,6 +186,10 @@ AstNode
 #### 枚举声明表达式 EnumDeclExpr
 
 - `body_`：枚举成员；
+
+#### 元组字面量表达式 TupleLitExpr
+
+- `elems_`：元素列表；
 
 #### 匹配分支表达式 MatchBranchExpr
 
@@ -278,7 +285,7 @@ Program
                    └── ExprStmt
                        └── [expr] DeclExpr
                                   └── [id] x
-                                  └── [bind_type] TypeExpr
+                                  └── [decl_type] TypeExpr
                                                   └── [basic_type] i32
                                                   └── [is_referred] false
                                   └── [value] NumConst
@@ -286,7 +293,7 @@ Program
                    └── ExprStmt
                        └── [expr] DeclExpr
                                   └── [id] y
-                                  └── [bind_type] TypeExpr
+                                  └── [decl_type] TypeExpr
                                                   └── [basic_type] f64
                                                   └── [is_referred] false
                                   └── [value] NumConst
