@@ -36,7 +36,7 @@ AstNode
 │   ├── TupleLitExpr        (元组字面量表达式)
 │   ├── MatchBranchExpr     (匹配分支表达式)
 │   ├── PathExpr            (路径表达式)
-│   └── UseExpr             (模块引用表达式)
+│   └── UseExpr             (模块引入表达式)
 ├── Stmt                    (语句基类)
 │   ├── ExprStmt            (表达式语句)
 │   ├── AssignStmt          (赋值语句)
@@ -108,10 +108,10 @@ AstNode
 
 #### 变量与常量声明表达式 DeclExpr
 
-- `id_`：标识符；
-- `tuple_ids_`：元组解构目标列表；
+- `id_`：声明目标；
+- `tuple_ids_`：元组解构的声明目标列表；
 - `decl_type_`：声明类型；
-- `value_`：初始值；
+- `value_`：声明初值；
 - `modifier_`：变量修饰符；
 
 #### 标识符表达式 IdExpr
@@ -201,7 +201,7 @@ AstNode
 - `segments_`：路径段列表；
 - `resolved_target_`：解析目标；
 
-#### 模块引用表达式 UseExpr
+#### 模块引入表达式 UseExpr
 
 - `path_`：引用路径；
 - `alias_`：命名空间别名；

@@ -134,7 +134,7 @@ Parser 逐个处理 `Token`。每移入一个 `Token` 后，反复尝试应用�
 | `IdExpr :: IdExpr` | PathExpr | 构建路径 |
 | `PathExpr :: IdExpr` | PathExpr | 扩展路径 |
 
-#### use 语句
+#### 模块引入表达式
 
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
@@ -257,7 +257,7 @@ Parser 会校验参数必须是 `DeclExpr`；`->` 之后必须有返回类型，
 | 模式 | 产生节点 | 说明 |
 | - | - | - |
 | `match ( Expr ) BlockExpr` | MatchStmt | 模式匹配语句 |
-| `Expr => BlockExpr` | MatchBranchExpr | 分支；左侧表达式转换为模式 |
+| `Expr => BlockExpr` | MatchBranchExpr | 分支；表达式转换为匹配模式 |
 | `else => BlockExpr` | MatchBranchExpr | 其他分支 |
 
 #### 表达式语句
