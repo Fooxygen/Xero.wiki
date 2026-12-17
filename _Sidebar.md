@@ -10,7 +10,7 @@
   - [项目配置 ProjectConfig](./ProjectConfig)
 
 - 语言
-  - [命名规范 Naming-Specification](./Naming-Specification)
+  - [代码规范 Code-Specification](./Code-Specification)
   - [注释 Comment](./Comment)
   - [表达式与语句 Expression-and-Statement](./Expression-and-Statement)
   - [变量与常量 Variable-and-Constant](./Variable-and-Constant)
