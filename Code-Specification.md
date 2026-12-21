@@ -14,7 +14,7 @@ Xero 的代码遵循统一的命名、排版、注释与导入规范，目标是
 
 - 多个单词用 `_` 连接：`find_first`、`take_prefix`；
 - 布尔值使用 `is_` / `has_` 前缀：`is_empty`、`has_prefix`；
-- 可使用常用缩写：`str`、`cnt`、`len`、`cap`；
+- 可使用常用缩写：`str`、`cnt`、`len`；
 
 ## 排版
 

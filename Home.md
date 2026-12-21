@@ -15,12 +15,12 @@ Xero 是一门静态类型编程语言。仓库主要包含其编译器。
 
 Xero 的版本号以日历化版本规范 `YYYY.MINOR.MICRO` 为基础，并附加通道标识。
 
-| 通道 | 标识 | 示例 | 定义 |
-| - | - | - | - |
-| Snapshot | Snapshot (`BuildDate`) | 2026.0.0 Snapshot (Jun 21 2026) | 主线即时状态，提前体验最新变更 |
-| Beta | Beta `BuildNumber` | 2026.0.0 Beta 0 | 功能预览反馈，测试阶段性功能实现 |
-| RC | RC `BuildNumber` | 2026.0.0 RC 1 | 版本趋于成熟，转向稳定性与问题修正 |
-| Release | - | 2026.0.0 | 正式发行版本，提供完整可靠的使用体验 |
+| 通道 | 标识 | 示例 | 定义 | 最新版本 |
+| - | - | - | - | - |
+| Snapshot | Snapshot (`BuildDate`) | 2026.0.0 Snapshot (Jun 21 2026) | 主线即时状态，体验最新变更 | |
+| Beta | Beta `BuildNumber` | 2026.0.0 Beta 0 | 功能预览反馈，阶段功能实现 | [2027.0.0 Beta 1](./Release-Notes-2027.0.0-beta1)
+| RC | RC `BuildNumber` | 2026.0.0 RC 1 | 版本趋于成熟，持续提升稳定性 | [2026.2.0 RC 1](./Release-Notes-2026.2.0-rc1)
+| Release | - | 2026.0.0 | 正式发行版本 | [2026.2.0](./Release-Notes-2026.2.0)
 
 你可查看 [版本发行日志](./Release-Notes) 来获取版本动态。
 

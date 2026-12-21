@@ -154,6 +154,26 @@
 
 ### 类型系统 Type
 
+#### 内置类型 Builtin Types
+
+| 中文命名 | 类型名 | 英文命名 | 代码命名 |
+| - | - | - | - |
+| 无值类型 | `none` | None Type | `sema::TypeTable::none_` |
+| 布尔类型 | `bool` | Bool Type | `sema::TypeTable::bool_` |
+| 字节类型 | `byte` | Byte Type | `sema::TypeTable::byte_` |
+| 32 位整数类型 | `i32` | 32-bit Integer Type | `sema::TypeTable::i32_` |
+| 64 位整数类型 | `i64` | 64-bit Integer Type | `sema::TypeTable::i64_` |
+| 32 位浮点类型 | `f32` | 32-bit Float Type | `sema::TypeTable::f32_` |
+| 64 位浮点类型 | `f64` | 64-bit Float Type | `sema::TypeTable::f64_` |
+| 字符类型 | `char` | Character Type | `sema::TypeTable::char_` |
+| 字符串类型 | `string` | String Type | `sema::TypeTable::string_` |
+| 字符串视图类型 | `stringview` | String View Type | `sema::TypeTable::stringview_` |
+| 数组类型 | `array` | Array Type | `sema::TypeTable::array_` |
+| 数组视图类型 | `arrayview` | Array View Type | `sema::TypeTable::arrayview_` |
+| 范围类型 | `range` | Range Type | `sema::TypeTable::range_` |
+| 内存持有类型 | `mem` | Memory Holding Type | `sema::TypeTable::mem_` |
+| 内存视图类型 | `memview` | Memory View Type | `sema::TypeTable::memview_` |
+
 #### 类型结构 Type Structure
 
 | 中文命名 | 英文命名 | 代码命名 |
@@ -166,6 +186,8 @@
 | 枚举类型 | Enum Type | `sema::EnumType` |
 | 枚举变体 | Enum Variant | `sema::EnumVariant` |
 | 元组类型 | Tuple Type | `sema::TupleType` |
+| 内存持有类型 | Memory Holding Type | `sema::TypeTable::mem_` |
+| 内存视图类型 | Memory View Type | `sema::TypeTable::memview_` |
 | 类型名称 | Type Name | `Type::name_` |
 | 类型参数 | Type Parameter | `ParametricType::params_` |
 
@@ -212,6 +234,7 @@
 | 类型允许的参数数量 | Type Allowed Parameter Count | `BasicType::params_cnt_` |
 | 类型的参数绑定列表 | Type Parameter Binding List | `BasicType::params_binding_` |
 | 类型协议方法 | Type Protocol Method | `@` |
+| 构造方法 | Make Method | `@make` |
 | 打印方法 | Print Method | `@print` |
 | 转换方法 | Cast Method | `@cast` |
 | 赋值方法 | Assign Method | `@assign` |
